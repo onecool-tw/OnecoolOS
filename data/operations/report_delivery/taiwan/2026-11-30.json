@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-11-30",
-  "generated_at": "2026-11-30T10:07:35Z",
-  "execution_slot": "18:00",
-  "execution_status": "PARTIAL",
+  "generated_at": "2026-11-30T19:01:55+08:00",
+  "execution_slot": "19:00",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
+  "writeback_status": "VERIFIED",
   "delivery_evidence_sha256": null,
-  "private_evidence_sha256": "72158451079feb2a1c12c6fcfc977c6db5466fab45716e9d04bc3dbf5f470f83",
+  "private_evidence_sha256": "bbcceab4364d0b4a265049fa5f97b41a5acc9a00d350b20fc0931438b08de44e",
   "expected_as_of": "2026-11-30",
   "actual_data_as_of": {
     "screen": "2026-11-30",
@@ -20,7 +20,7 @@
   "market_pressure_status": "CURRENT",
   "market_pressure_readback": "VERIFIED",
   "snapshot_hash": "3781be7d1ade5c33ff6428c7da3ed8821f7d580ac71a2a944d1e907df74f0904",
-  "snapshot_verification": "SOURCE_PROJECTION_VERIFIED_PENDING_19_FINAL_RECHECK",
+  "snapshot_verification": "VERIFIED",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -28,14 +28,16 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-11-30T19:01:55+08:00",
+      "evidence_sha256": "c18c8f000930a2bc7c1da79f56ccc02642bc22afcfc9803b4356bbe9ea08f107",
+      "snapshot_hash": "3781be7d1ade5c33ff6428c7da3ed8821f7d580ac71a2a944d1e907df74f0904"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-11-30T19:01:55+08:00",
+      "evidence_sha256": "27667f180cb6a47885767f1c44b5d3eb2c935fbcbb194b38120d4ee7b024d3df",
+      "snapshot_hash": "3781be7d1ade5c33ff6428c7da3ed8821f7d580ac71a2a944d1e907df74f0904"
     }
   },
   "completed_steps": [
@@ -46,15 +48,17 @@
     "Verified regression baseline and current code hashes",
     "Saved private recovery checkpoint",
     "Existing Screen recovery completed with current price/valuation and Maintain background CTA success",
-    "Re-read current final context/Snapshot joins and asia READY"
+    "Re-read current final context/Snapshot joins and asia READY",
+    "Verified final producer completions and current formal sources",
+    "Verified same-period median/MAD, prior formal report continuity and ranking boundary",
+    "Saved and fully read back final owner report artifact",
+    "Re-read unchanged final Snapshot before email",
+    "Final version dedup query and successful email provider acknowledgement"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "19:00 recheck latest scheduled producer completions and final Snapshot version",
-    "Temporal/MAD review using verified prior artifact and final ranking sensitivity",
-    "Official news review and complete owner report artifact save/readback",
-    "19:00 conversation and final-version email deduplication/delivery"
+    "Observe actual conversation acknowledgement if later available; absence does not authorize resend"
   ],
-  "next_action": "19:00 resume temporal/final-version report verification after re-reading latest producers and sources. Reuse verified same-day pressure without rewriting. Preserve prior formal report values instead of intermediate cache revisions. Email and conversation intentionally not delivered in 18:00 slot.",
-  "slot_policy": "SILENT_BACKGROUND_NO_EMAIL"
+  "next_action": "No further email or artifact recreation for this final Snapshot. Conversation remains UNKNOWN because this executor cannot observe its own final message delivery.",
+  "slot_policy": "19:00_UNIFIED_DELIVERY"
 }
