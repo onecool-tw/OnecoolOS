@@ -55,6 +55,7 @@ TWD_SERIES = {
     "秘魯股市": ("^SPBLPGPT", "PENTWD=X"),
     "哥倫比亞": ("^COLCAP", "COPTWD=X"),
     "巴西股市": ("^BVSP", "BRLTWD=X"),
+    "墨西哥": ("^MXX", "MXNTWD=X"),
     # Europe
     "荷蘭股市": ("^AEX", "EURTWD=X"),
     "波蘭股市": ("^WIG", "PLNTWD=X"),
@@ -135,6 +136,7 @@ STOCKQ_EXACT_INDEX_CHARTS = {
     "NZSE50FG": ("NZSE50FG", "紐西蘭指數"),
     "^SPBLPGPT": ("IGBVL", "秘魯指數"),
     "^COLCAP": ("COLCAP", "哥倫比亞指數"),
+    "^MXX": ("MEXBOL", "墨西哥指數"),
 }
 
 
@@ -185,7 +187,7 @@ def _fetch_stockq_exact_index(symbol: str) -> list[DailyBar]:
 
 
 def _fetch_local_market(symbol: str, bootstrapper: YahooHistoryBootstrapper):
-    if symbol in {"DFMGI", "NZSE50FG", "IPSA"}:
+    if symbol in {"DFMGI", "NZSE50FG", "IPSA", "^MXX"}:
         return _fetch_stockq_exact_index(symbol), "STOCKQ_EXACT_INDEX_CHART_PUBLISHED_PRECISION"
     try:
         return bootstrapper.fetch_adjusted_daily(symbol), "YAHOO"
@@ -242,6 +244,7 @@ TRIANGULAR_TWD_FX = {
     ),
     "PENTWD=X": (("USDPEN=X", "USDTWD=X", True),),
     "COPTWD=X": (("USDCOP=X", "USDTWD=X", True),),
+    "MXNTWD=X": (("USDMXN=X", "USDTWD=X", True),),
     # Try local-currency-per-USD pairs first because Yahoo publishes these
     # more consistently.  The third field means the first series must be
     # inverted before multiplying by USD/TWD.
@@ -261,7 +264,7 @@ REQUIRED_TWD_FX_SYMBOLS = {
     "AUDTWD=X", "CADTWD=X", "CHFTWD=X", "INRTWD=X",
     "IDRTWD=X", "MYRTWD=X", "PHPTWD=X",
     "THBTWD=X", "SGDTWD=X", "JPYTWD=X", "KRWTWD=X", "HKDTWD=X",
-    "HUFTWD=X",
+    "HUFTWD=X", "MXNTWD=X",
 }
 
 

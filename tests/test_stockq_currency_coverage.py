@@ -46,6 +46,7 @@ def test_current_stockq_names_and_currency_groups_are_mapped() -> None:
         "南韓": ("^KS11", "KRWTWD=X"),
         "香港恆生": ("^HSI", "HKDTWD=X"),
         "匈牙利": ("^BUX", "HUFTWD=X"),
+        "墨西哥": ("^MXX", "MXNTWD=X"),
     }
 
     for market, series in expected.items():
