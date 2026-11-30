@@ -1,16 +1,16 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-11-30",
-  "generated_at": "2026-11-30T10:02:02Z",
+  "generated_at": "2026-11-30T10:07:35Z",
   "execution_slot": "18:00",
   "execution_status": "PARTIAL",
   "delivery_status": "PREPARED",
   "writeback_status": "UNKNOWN",
   "delivery_evidence_sha256": null,
-  "private_evidence_sha256": "3e555ec0e6adb4138d0a4d84d09bbc26c7ba6e7b634e44ea3bce204cf89ce95e",
+  "private_evidence_sha256": "72158451079feb2a1c12c6fcfc977c6db5466fab45716e9d04bc3dbf5f470f83",
   "expected_as_of": "2026-11-30",
   "actual_data_as_of": {
-    "screen": "2026-11-27",
+    "screen": "2026-11-30",
     "taiwan_cta": "2026-11-30",
     "asia_cta": "2026-11-30",
     "market_pressure": "2026-11-30",
@@ -19,8 +19,8 @@
   },
   "market_pressure_status": "CURRENT",
   "market_pressure_readback": "VERIFIED",
-  "snapshot_hash": "1202bfbc5c15bdc105d21cde43d27d105c377e93f28925923a4fe13b4192086e",
-  "snapshot_verification": "UPDATE_INCOMPLETE",
+  "snapshot_hash": "3781be7d1ade5c33ff6428c7da3ed8821f7d580ac71a2a944d1e907df74f0904",
+  "snapshot_verification": "SOURCE_PROJECTION_VERIFIED_PENDING_19_FINAL_RECHECK",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -44,18 +44,17 @@
     "Validated official spot derivatives institutional flows and official volatility cache",
     "Persisted one formal same-day RED and verified SSOT and Snapshot pressure readback",
     "Verified regression baseline and current code hashes",
-    "Saved private recovery checkpoint"
+    "Saved private recovery checkpoint",
+    "Existing Screen recovery completed with current price/valuation and Maintain background CTA success",
+    "Re-read current final context/Snapshot joins and asia READY"
   ],
-  "failed_steps": [
-    "Screen refresh source was not ready in latest completed recovery attempt; prior dated screen preserved"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "Current Screen and valuation with final recovery producer evidence",
-    "Resolve prior-period screen score revision before comparison",
-    "Final Snapshot and cross-file date verification",
-    "Owner report artifact save and full readback",
+    "19:00 recheck latest scheduled producer completions and final Snapshot version",
+    "Temporal/MAD review using verified prior artifact and final ranking sensitivity",
+    "Official news review and complete owner report artifact save/readback",
     "19:00 conversation and final-version email deduplication/delivery"
   ],
-  "next_action": "19:00 resume latest existing Screen recovery (including final 18:32 retry) and final validation. Reuse same-day verified formal pressure without recomputation or rewrite. Final Email remains blocked until all gates pass.",
+  "next_action": "19:00 resume temporal/final-version report verification after re-reading latest producers and sources. Reuse verified same-day pressure without rewriting. Preserve prior formal report values instead of intermediate cache revisions. Email and conversation intentionally not delivered in 18:00 slot.",
   "slot_policy": "SILENT_BACKGROUND_NO_EMAIL"
 }
