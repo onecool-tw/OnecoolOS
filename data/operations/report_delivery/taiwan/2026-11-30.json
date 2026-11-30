@@ -1,0 +1,61 @@
+{
+  "report_id": "taiwan",
+  "report_date": "2026-11-30",
+  "generated_at": "2026-11-30T10:02:02Z",
+  "execution_slot": "18:00",
+  "execution_status": "PARTIAL",
+  "delivery_status": "PREPARED",
+  "writeback_status": "UNKNOWN",
+  "delivery_evidence_sha256": null,
+  "private_evidence_sha256": "3e555ec0e6adb4138d0a4d84d09bbc26c7ba6e7b634e44ea3bce204cf89ce95e",
+  "expected_as_of": "2026-11-30",
+  "actual_data_as_of": {
+    "screen": "2026-11-27",
+    "taiwan_cta": "2026-11-30",
+    "asia_cta": "2026-11-30",
+    "market_pressure": "2026-11-30",
+    "official_volatility": "2026-11-30",
+    "margin": "2026-11-27"
+  },
+  "market_pressure_status": "CURRENT",
+  "market_pressure_readback": "VERIFIED",
+  "snapshot_hash": "1202bfbc5c15bdc105d21cde43d27d105c377e93f28925923a4fe13b4192086e",
+  "snapshot_verification": "UPDATE_INCOMPLETE",
+  "channels": {
+    "conversation": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "email": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "artifact": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    }
+  },
+  "completed_steps": [
+    "Read main formal sources and contracts",
+    "Verified actual Dashboard and Screen producer steps",
+    "Validated official spot derivatives institutional flows and official volatility cache",
+    "Persisted one formal same-day RED and verified SSOT and Snapshot pressure readback",
+    "Verified regression baseline and current code hashes",
+    "Saved private recovery checkpoint"
+  ],
+  "failed_steps": [
+    "Screen refresh source was not ready in latest completed recovery attempt; prior dated screen preserved"
+  ],
+  "pending_steps": [
+    "Current Screen and valuation with final recovery producer evidence",
+    "Resolve prior-period screen score revision before comparison",
+    "Final Snapshot and cross-file date verification",
+    "Owner report artifact save and full readback",
+    "19:00 conversation and final-version email deduplication/delivery"
+  ],
+  "next_action": "19:00 resume latest existing Screen recovery (including final 18:32 retry) and final validation. Reuse same-day verified formal pressure without recomputation or rewrite. Final Email remains blocked until all gates pass.",
+  "slot_policy": "SILENT_BACKGROUND_NO_EMAIL"
+}
