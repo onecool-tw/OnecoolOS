@@ -163,3 +163,15 @@ def test_world_mining_broad_peer_group_is_context_only() -> None:
     assert result.peer_scope == "broad_natural_resources"
     assert result.strategy_match == "PARTIAL"
     assert result.decision_use == "CONTEXT_ONLY"
+
+
+def test_empty_reported_cohort_rejects_populated_percentiles():
+    html = HTML.replace(
+        '<div>績效表現', '<div>同組別排名： 贏過0%(0/0)</div><div>績效表現'
+    )
+    item = parse_cnyes_peer_ranking(html, fund_code='B16019', source_url='https://example.test')
+    assert item.as_of == '2026-07-17'
+    assert item.data_quality == 'PARTIAL'
+    assert item.decision_use == 'CONTEXT_ONLY'
+    assert (item.percentile_3m, item.percentile_6m, item.percentile_1y) == (None, None, None)
+    assert item.peer_average_1y is None

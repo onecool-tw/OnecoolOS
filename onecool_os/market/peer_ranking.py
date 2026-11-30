@@ -105,7 +105,7 @@ class CnyesPeerRankingClient:
         if match is None:
             return result
         return replace(result, category=match.group(1).strip(),
-                       reason=f"Morningstar category confirmed in same-share-class profile: {profile_url}; ranking cohort not independently verified.")
+                       reason=f"{result.reason} Morningstar category confirmed in same-share-class profile: {profile_url}; ranking cohort not independently verified.")
 
 
 def cnyes_fund_url(fund_code: str, fund_name: str) -> str:
@@ -157,6 +157,20 @@ def parse_cnyes_peer_ranking(
     rank_section = _section(text, "贏過N%基金", "歷史淨值")
     peer_values = _numbers(peer_section)
     rank_values = [int(value) for value in re.findall(r"(-?\d+(?:\.\d+)?)\s*%", rank_section)]
+
+    empty_cohort = re.search(r"同組別排名[：:]\s*贏過\s*0\s*%\s*[(（]\s*0\s*/\s*0\s*[)）]", text)
+    explicit_ranks = re.search(r"同組排名\s+(.*?)\s*贏過N%基金", text)
+    if as_of and empty_cohort and explicit_ranks and not explicit_ranks.group(1).strip():
+        return PeerRanking(
+            fund_code=fund_code, fund_name=name,
+            source="cnyes_morningstar_published", source_url=source_url,
+            category=category, as_of=as_of,
+            percentile_3m=None, percentile_6m=None, percentile_1y=None,
+            peer_average_3m=None, peer_average_6m=None, peer_average_1y=None,
+            data_quality="PARTIAL", ranking_band="UNKNOWN",
+            reason="Published cohort is 0/0 and the rank row is empty; ranking and peer averages withheld.",
+            strategy_match="UNKNOWN", decision_use="CONTEXT_ONLY",
+        )
 
     if not as_of or len(peer_values) < 5 or len(rank_values) < 5:
         raise ValueError(f"Incomplete Cnyes peer ranking for {fund_code}.")
@@ -211,7 +225,7 @@ def refresh_peer_rankings(
             if old and old.get("data_quality") != "UNKNOWN":
                 age_days = _age_days(old.get("as_of"))
                 quality = (
-                    "LAST_KNOWN_VALID"
+                    ("PARTIAL" if old.get("data_quality") == "PARTIAL" else "LAST_KNOWN_VALID")
                     if age_days is not None and age_days <= LAST_KNOWN_VALID_DAYS
                     else "STALE"
                 )
