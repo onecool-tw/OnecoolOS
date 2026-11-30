@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-11-30T20:39:51.225548+00:00",
+  "generated_at": "2026-11-30T21:31:15.112544+00:00",
   "taipei_date": "2026-12-01",
-  "status": "READY",
+  "status": "BLOCKED",
   "scope_status": {
-    "morning": "READY",
+    "morning": "BLOCKED",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "SAFE",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 21,
-    "partial": 0,
-    "blocked": 0
+    "ready": 19,
+    "partial": 1,
+    "blocked": 1
   },
   "modules": [
     {
@@ -82,7 +82,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-11-27",
+      "observed_as_of": "2026-11-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -110,11 +110,11 @@
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
-      "observed_as_of": "2026-11-27",
+      "status": "PARTIAL",
+      "reason": "assessment complete 70/70; validated 62, rule-excluded 5, validation-failed 3",
+      "observed_as_of": "2026-11-30",
       "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "美股日報"
       ]
@@ -124,9 +124,9 @@
       "label": "US Portfolio Scores",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
-      "observed_as_of": "2026-11-27",
+      "status": "BLOCKED",
+      "reason": "data_status is not ready",
+      "observed_as_of": "2026-11-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -373,8 +373,39 @@
       ]
     }
   ],
-  "issues": [],
-  "recovery_workflows": [],
-  "issue_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "issues": [
+    {
+      "module_id": "us_breakout_scan",
+      "label": "US Breakout Scan",
+      "scope": "morning",
+      "critical": true,
+      "status": "PARTIAL",
+      "reason": "assessment complete 70/70; validated 62, rule-excluded 5, validation-failed 3",
+      "observed_as_of": "2026-11-30",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": false,
+      "impacted_reports": [
+        "美股日報"
+      ]
+    },
+    {
+      "module_id": "us_portfolio_scores",
+      "label": "US Portfolio Scores",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "data_status is not ready",
+      "observed_as_of": "2026-11-30",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "美股日報"
+      ]
+    }
+  ],
+  "recovery_workflows": [
+    "update-market-dashboard.yml"
+  ],
+  "issue_fingerprint": "0aeda86fd55bda941aea17ad8ef357c198eb3e39cd4e5603ac379452f73c235d",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
