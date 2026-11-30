@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-11-30T08:50:28.751016+00:00",
+  "generated_at": "2026-11-30T08:52:01.300140+00:00",
   "taipei_date": "2026-11-30",
   "status": "BLOCKED",
   "scope_status": {
@@ -70,9 +70,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 14,
+    "ready": 16,
     "partial": 0,
-    "blocked": 7
+    "blocked": 5
   },
   "modules": [
     {
@@ -168,9 +168,9 @@
       "label": "Taiwan 0050/2330 CTA",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "0050 Dashboard date/CTA missing or invalid; expected 2026-11-30; 2330 Dashboard date/CTA missing or invalid; expected 2026-11-30",
-      "observed_as_of": "2026-11-27",
+      "status": "READY",
+      "reason": "current Dashboard authority",
+      "observed_as_of": "2026-11-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -250,9 +250,9 @@
       "label": "Japan/Korea CTA freshness",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "1306 CURRENT as_of 2026-11-27 expected 2026-11-30; 069500 CURRENT as_of 2026-11-27 expected 2026-11-30",
-      "observed_as_of": "2026-11-27",
+      "status": "READY",
+      "reason": "both local-market CTAs current",
+      "observed_as_of": "2026-11-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -375,20 +375,6 @@
   ],
   "issues": [
     {
-      "module_id": "taiwan_market_cta",
-      "label": "Taiwan 0050/2330 CTA",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "0050 Dashboard date/CTA missing or invalid; expected 2026-11-30; 2330 Dashboard date/CTA missing or invalid; expected 2026-11-30",
-      "observed_as_of": "2026-11-27",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
       "module_id": "taiwan_standalone_cta",
       "label": "Standalone Taiwan 0050/2330 CTA",
       "scope": "asia",
@@ -455,28 +441,12 @@
       "impacted_reports": [
         "台股日報"
       ]
-    },
-    {
-      "module_id": "asia_country_cta",
-      "label": "Japan/Korea CTA freshness",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "1306 CURRENT as_of 2026-11-27 expected 2026-11-30; 069500 CURRENT as_of 2026-11-27 expected 2026-11-30",
-      "observed_as_of": "2026-11-27",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報",
-        "基金週報"
-      ]
     }
   ],
   "recovery_workflows": [
-    "update-market-dashboard.yml",
     "update-taiwan-cta.yml",
     "update-taiwan-stock-screen.yml"
   ],
-  "issue_fingerprint": "91fb3cb7bb93afffffbe8d42d597d4360c41659ff44051edd5071362a05500fa",
+  "issue_fingerprint": "77b3d833c08982802f1e8c1d2fe0db915a472c1cfdd7c08ce20386f1aece8f44",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
