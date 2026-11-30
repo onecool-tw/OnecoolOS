@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-11-30T08:52:01.300140+00:00",
+  "generated_at": "2026-11-30T08:56:14.012532+00:00",
   "taipei_date": "2026-11-30",
   "status": "BLOCKED",
   "scope_status": {
@@ -70,9 +70,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 16,
+    "ready": 17,
     "partial": 0,
-    "blocked": 5
+    "blocked": 4
   },
   "modules": [
     {
@@ -236,9 +236,9 @@
       "label": "Taiwan official pressure inputs",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "pressure_inputs_wrong_requested_date; margin_not_current; volatility_not_current",
-      "observed_as_of": "2026-11-27",
+      "status": "READY",
+      "reason": "official input dates/statuses ready",
+      "observed_as_of": "2026-11-30",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -427,26 +427,12 @@
       "impacted_reports": [
         "台股日報"
       ]
-    },
-    {
-      "module_id": "taiwan_pressure_inputs",
-      "label": "Taiwan official pressure inputs",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "pressure_inputs_wrong_requested_date; margin_not_current; volatility_not_current",
-      "observed_as_of": "2026-11-27",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
     }
   ],
   "recovery_workflows": [
     "update-taiwan-cta.yml",
     "update-taiwan-stock-screen.yml"
   ],
-  "issue_fingerprint": "77b3d833c08982802f1e8c1d2fe0db915a472c1cfdd7c08ce20386f1aece8f44",
+  "issue_fingerprint": "276d86701ef70cba11a3cfa4eb79815da76044da520ce0157b6d63ccd0ad7fef",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
