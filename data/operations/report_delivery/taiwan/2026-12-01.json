@@ -1,0 +1,47 @@
+{
+  "report_id": "taiwan",
+  "report_date": "2026-12-01",
+  "generated_at": "2026-12-01T18:02:00+08:00",
+  "execution_slot": "18:00",
+  "execution_status": "PARTIAL",
+  "delivery_status": "PREPARED",
+  "writeback_status": "UNKNOWN",
+  "delivery_evidence_sha256": null,
+  "expected_as_of": "2026-12-01",
+  "actual_data_as_of": {
+    "screen": "2026-11-30",
+    "market_pressure": "2026-11-30"
+  },
+  "market_pressure_status": "PENDING_CURRENT_INPUTS",
+  "channels": {
+    "conversation": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "email": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "artifact": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    }
+  },
+  "completed_steps": [
+    "Read current main SSOT Snapshot health and producer evidence"
+  ],
+  "failed_steps": [
+    "Official input cache incomplete and requested prior session; must recover current-session inputs"
+  ],
+  "pending_steps": [
+    "Existing source recovery and current-session date verification",
+    "Formal market pressure evaluation persistence and readback",
+    "Snapshot final verification",
+    "19:00 report artifact and final email gates"
+  ],
+  "next_action": "Use existing health recovery for Dashboard and Screen; poll actual producer steps and re-read current official input cache. Do not use Nov30 pressure or CTA as Dec1 data. 19:00 resumes first missing step.",
+  "slot_policy": "SILENT_BACKGROUND_NO_EMAIL"
+}
