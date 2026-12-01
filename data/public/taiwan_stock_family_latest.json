@@ -25,7 +25,7 @@
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "a7e7f2b31c1b77139b024a9eca19dd7e8d728d49b44b6f696a2cbb18737b9dc1"
+      "sha256": "2491f0044caacc9d9f70fe5c5d52d8becded15c175accece62229ae73f9105e2"
     }
   },
   "source_generated_at": {
@@ -56,14 +56,14 @@
   },
   "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "market_pressure": {
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-01",
     "status": "CURRENT",
     "light": "RED",
     "action": "PAUSE_NEW_EXPOSURE",
     "reason": [
-      "Retain RED under the existing sustained-release rule; no new model or thresholds. Official 2026-11-30 TAIEX41119.55 rose1811.47(+4.61%), above39308.08; volume12258192143 and turnoverTWD1044.433bn increased from8674737476 and694.661bn. Same-day VERIFIED LAST_1_MIN_AVG44.34 improved from51.93. A rebound, lower volatility and renewed institutional buying do not jointly establish sustained release while foreign TX net-short OI worsened again.",
-      "December2026 TX general session08:45-13:45 last41282 (settlement41250 is separate), basis+162.45 versus spot, improved from+54.92. Foreign TX all-month OI long8387/short118370/net-109983 worsened2480contracts from-107503; daily trading net-2454 is a separate flow, not OI change. TXO volume/OI PCR97.56/60.44% versus82.07/46.67%. Institutions net+TWD52.882bn (foreign+34.287bn, investment+11.602bn, dealers+6.993bn) versus-21.304bn prior. VERIFIED11/27 financingTWD430.172bn fell4.312bn; short balance184790transaction units rose11169, accepted official publication lag.",
-      "Release tests: closing-new-low test passes, volatility improves, basis and PCR improve; simultaneous derivatives improvement fails because foreign TX net shorts expanded. Continuous two-session all-condition improvement is not established. Month-end/MSCI-related volume attribution, intraday range, breadth and securities-lending pressure remain unverified and cannot support release. Therefore no downgrade to YELLOW; PAUSE_NEW_EXPOSURE remains required."
+      "Retain RED under the existing sustained-release rule. Official2026-12-01 TAIEX41540.04 rose420.49(+1.02%) from41119.55; volume12604360605 versus12258192143, turnoverTWD1042.833bn versus1044.433bn. VERIFIED same-day LAST_1_MIN_AVG42.46 improved from44.34. Continued rebound and lower volatility do not satisfy joint release conditions while foreign futures OI and basis worsen.",
+      "December2026 TX general08:45-13:45 session last41542 (settlement41536 separate), basis+1.96 versus+162.45 prior. Foreign TX all-month OI long8143/short118727/net-110584 worsened601contracts from-109983; daily trading net-568 is separate, not OI change. TXO volume/OI PCR115.84/72.42% versus97.56/60.44%. Institutions net+TWD25.731bn versus52.882bn, foreign+1.698bn, investment+23.833bn, dealers+0.200bn. VERIFIED11/30 financingTWD431.065bn rose0.893bn; short balance188175transaction units rose3385, accepted official publication lag.",
+      "Release evidence: no new closing low and volatility improvement observed, but derivatives pressure improvement fails as foreign net shorts expand and positive basis collapses. Two consecutive all-condition improvement sessions are not established; turnover near month-end/MSCI-adjusted prior session cannot independently prove volume-pressure improvement. Intraday range, breadth and securities lending remain unverified and cannot release RED. No new thresholds, CTA changes or ranking changes; PAUSE_NEW_EXPOSURE required."
     ],
     "confirmed_inputs": {
       "spot": true,
@@ -75,13 +75,13 @@
       "foreign_futures_oi": true
     },
     "input_data_as_of": {
-      "spot": "2026-11-30",
-      "futures": "2026-11-30",
-      "pcr": "2026-11-30",
-      "volatility": "2026-11-30",
-      "institutional_flow": "2026-11-30",
-      "margin": "2026-11-27",
-      "foreign_futures_oi": "2026-11-30"
+      "spot": "2026-12-01",
+      "futures": "2026-12-01",
+      "pcr": "2026-12-01",
+      "volatility": "2026-12-01",
+      "institutional_flow": "2026-12-01",
+      "margin": "2026-11-30",
+      "foreign_futures_oi": "2026-12-01"
     },
     "previous_light": "RED",
     "changed": false,
@@ -90,17 +90,15 @@
   },
   "market_pressure_freshness": {
     "expected_as_of": "2026-12-01",
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-01",
     "source_status": "CURRENT",
-    "status": "STALE_LAST_KNOWN",
-    "same_day_current": false,
+    "status": "CURRENT",
+    "same_day_current": true,
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "MARKET_PRESSURE_AS_OF_MISMATCH"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
