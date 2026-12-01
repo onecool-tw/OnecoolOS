@@ -1,7 +1,7 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-01",
-  "generated_at": "2026-12-01T18:02:00+08:00",
+  "generated_at": "2026-12-01T10:12:21+00:00",
   "execution_slot": "18:00",
   "execution_status": "PARTIAL",
   "delivery_status": "PREPARED",
@@ -9,10 +9,14 @@
   "delivery_evidence_sha256": null,
   "expected_as_of": "2026-12-01",
   "actual_data_as_of": {
-    "screen": "2026-11-30",
-    "market_pressure": "2026-11-30"
+    "screen": "2026-12-01",
+    "taiwan_cta": "2026-12-01",
+    "asia_cta": "2026-12-01",
+    "market_pressure": "2026-12-01",
+    "volatility": "2026-12-01",
+    "margin": "2026-11-30"
   },
-  "market_pressure_status": "PENDING_CURRENT_INPUTS",
+  "market_pressure_status": "CURRENT",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -31,17 +35,26 @@
     }
   },
   "completed_steps": [
-    "Read current main SSOT Snapshot health and producer evidence"
+    "Read main SSOT Snapshot health contracts and actual recovery_workflow mappings",
+    "Existing Dashboard and Screen recovery completed including Maintain background CTA",
+    "Official spot futures foreign OI PCR institutional flow and same-day VERIFIED volatility validated; margin accepted dated lag",
+    "Formal Dec1 RED persisted once with successful persistence workflow and exact SSOT/Snapshot readback",
+    "Snapshot CTA/ranking/valuation/date joins and regression code hashes verified",
+    "Private recovery checkpoint saved"
   ],
-  "failed_steps": [
-    "Official input cache incomplete and requested prior session; must recover current-session inputs"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "Existing source recovery and current-session date verification",
-    "Formal market pressure evaluation persistence and readback",
-    "Snapshot final verification",
-    "19:00 report artifact and final email gates"
+    "Fresh health after completed source recovery",
+    "19:00 final source and Snapshot version recheck",
+    "Temporal/MAD ranking boundary and official news review",
+    "Full owner report artifact save and complete readback",
+    "Final Snapshot email deduplication and delivery",
+    "Conversation delivery acknowledgement"
   ],
-  "next_action": "Use existing health recovery for Dashboard and Screen; poll actual producer steps and re-read current official input cache. Do not use Nov30 pressure or CTA as Dec1 data. 19:00 resumes first missing step.",
-  "slot_policy": "SILENT_BACKGROUND_NO_EMAIL"
+  "next_action": "19:00 reuse verified Dec1 CURRENT RED without recomputation or rewrite. Resume first pending final validation/report step using private checkpoint; re-read producer completions and sources, preserve Nov30 formal artifact values for prior-period comparisons. No report or email delivered in18:00 slot.",
+  "slot_policy": "SILENT_BACKGROUND_NO_EMAIL",
+  "market_pressure_readback": "VERIFIED",
+  "snapshot_verification": "SOURCE_PROJECTION_VERIFIED_PENDING_19_FINAL_RECHECK",
+  "snapshot_hash": "6ec7528a9fb3420d235969a4458951a398fb40fba6d640318b69e582b1f45f18",
+  "private_evidence_sha256": "3184c9dabf9577c6ae4efa3f8f7a303eb6612dde87e19eece97673a305c4d24c"
 }
