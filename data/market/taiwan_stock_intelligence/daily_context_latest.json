@@ -19,13 +19,18 @@
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
   "market_pressure_input_readiness": {
-    "status": "READY",
+    "status": "UPDATE_INCOMPLETE",
     "expected_as_of": "2026-11-30",
-    "issues": [],
+    "issues": [
+      "margin_fetch_failed",
+      "margin_not_current",
+      "volatility_published_parse_failed",
+      "volatility_not_current"
+    ],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "module": "Onecool Taiwan Stock Daily Context",
-  "generated_at": "2026-11-30T23:39:09.096520+00:00",
+  "generated_at": "2026-12-01T03:50:34.661615+00:00",
   "source_policy": "LATEST_SUCCESSFUL_SCREEN_WITH_EXPLICIT_DATE",
   "screen_as_of": "2026-11-30",
   "screen_business_day_lag": 0,
@@ -69,41 +74,27 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-11-30T23:38:55.688133+00:00",
+    "generated_at": "2026-12-01T03:50:16.569144+00:00",
     "requested_as_of": "2026-11-30",
-    "status": "READY",
-    "attempts_used": 1,
-    "issues": [],
+    "status": "UPDATE_INCOMPLETE",
+    "attempts_used": 3,
+    "issues": [
+      "margin:FETCH_FAILED",
+      "volatility:PUBLISHED_PARSE_FAILED"
+    ],
     "sources": {
       "margin": {
-        "status": "VERIFIED",
-        "as_of": "2026-11-30",
-        "metrics": {
-          "融資(交易單位)": {
-            "previous": 8724916.0,
-            "current": 8711811.0,
-            "change": -13105.0
-          },
-          "融券(交易單位)": {
-            "previous": 184790.0,
-            "current": 188175.0,
-            "change": 3385.0
-          },
-          "融資金額(仟元)": {
-            "previous": 430171978.0,
-            "current": 431064581.0,
-            "change": 892603.0
-          }
-        },
-        "error": null,
+        "status": "FETCH_FAILED",
+        "as_of": null,
+        "metrics": {},
+        "error": "RemoteDisconnected",
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261130&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "VERIFIED",
-        "as_of": "2026-11-30",
-        "value": 44.34,
-        "value_basis": "LAST_1_MIN_AVG",
-        "error": null,
+        "status": "PUBLISHED_PARSE_FAILED",
+        "as_of": null,
+        "value": null,
+        "error": "VIX_LAST_1_MIN_AVG_NOT_PARSED",
         "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261130",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
@@ -113,7 +104,7 @@
   "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "candidate_cta_cache": {
     "screen_as_of": "2026-11-30",
-    "generated_at": "2026-11-30T23:39:05.001586+00:00",
+    "generated_at": "2026-12-01T03:50:30.588208+00:00",
     "requested_count": 200,
     "coverage": {
       "current": 200,
@@ -450,7 +441,7 @@
           "spread_pct": 22.21367,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-11-30T23:39:05.001586+00:00",
+        "last_attempt_at": "2026-12-01T03:50:30.588208+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -770,7 +761,7 @@
           "spread_pct": 18.496783,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-11-30T23:39:05.001586+00:00",
+        "last_attempt_at": "2026-12-01T03:50:30.588208+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -1085,7 +1076,7 @@
           "spread_pct": 5.878622,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-11-30T23:39:05.001586+00:00",
+        "last_attempt_at": "2026-12-01T03:50:30.588208+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -1406,7 +1397,7 @@
           "spread_pct": 8.009029,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-11-30T23:39:05.001586+00:00",
+        "last_attempt_at": "2026-12-01T03:50:30.588208+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -1722,7 +1713,7 @@
           "spread_pct": 17.607786,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-11-30T23:39:05.001586+00:00",
+        "last_attempt_at": "2026-12-01T03:50:30.588208+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"

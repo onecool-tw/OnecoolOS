@@ -1,41 +1,27 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Taiwan Official Market Pressure Inputs",
-  "generated_at": "2026-11-30T23:38:55.688133+00:00",
+  "generated_at": "2026-12-01T03:50:16.569144+00:00",
   "requested_as_of": "2026-11-30",
-  "status": "READY",
-  "attempts_used": 1,
-  "issues": [],
+  "status": "UPDATE_INCOMPLETE",
+  "attempts_used": 3,
+  "issues": [
+    "margin:FETCH_FAILED",
+    "volatility:PUBLISHED_PARSE_FAILED"
+  ],
   "sources": {
     "margin": {
-      "status": "VERIFIED",
-      "as_of": "2026-11-30",
-      "metrics": {
-        "融資(交易單位)": {
-          "previous": 8724916.0,
-          "current": 8711811.0,
-          "change": -13105.0
-        },
-        "融券(交易單位)": {
-          "previous": 184790.0,
-          "current": 188175.0,
-          "change": 3385.0
-        },
-        "融資金額(仟元)": {
-          "previous": 430171978.0,
-          "current": 431064581.0,
-          "change": 892603.0
-        }
-      },
-      "error": null,
+      "status": "FETCH_FAILED",
+      "as_of": null,
+      "metrics": {},
+      "error": "RemoteDisconnected",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261130&selectType=MS&response=json"
     },
     "volatility": {
-      "status": "VERIFIED",
-      "as_of": "2026-11-30",
-      "value": 44.34,
-      "value_basis": "LAST_1_MIN_AVG",
-      "error": null,
+      "status": "PUBLISHED_PARSE_FAILED",
+      "as_of": null,
+      "value": null,
+      "error": "VIX_LAST_1_MIN_AVG_NOT_PARSED",
       "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261130",
       "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
     }
