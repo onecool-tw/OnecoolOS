@@ -25,7 +25,7 @@
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "module": "Onecool Taiwan Stock Daily Context",
-  "generated_at": "2026-12-01T10:03:34.932274+00:00",
+  "generated_at": "2026-12-01T11:05:52.453533+00:00",
   "source_policy": "LATEST_SUCCESSFUL_SCREEN_WITH_EXPLICIT_DATE",
   "screen_as_of": "2026-12-01",
   "screen_business_day_lag": 0,
@@ -69,7 +69,7 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-01T10:03:10.443600+00:00",
+    "generated_at": "2026-12-01T11:04:37.185036+00:00",
     "requested_as_of": "2026-12-01",
     "status": "READY",
     "attempts_used": 1,
@@ -116,7 +116,7 @@
   "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "candidate_cta_cache": {
     "screen_as_of": "2026-12-01",
-    "generated_at": "2026-12-01T10:03:21.966125+00:00",
+    "generated_at": "2026-12-01T11:04:48.688470+00:00",
     "requested_count": 200,
     "coverage": {
       "current": 200,
@@ -153,170 +153,23 @@
       "pe": 7.86,
       "pb": 2.65,
       "financial_quality": {
-        "version": "onecool_tw_financial_quality_v2",
-        "status": "REVIEW",
-        "label": "需留意",
+        "version": "onecool_tw_financial_quality_v1",
+        "status": "INSUFFICIENT_DATA",
+        "label": "資料不足",
         "as_of": "2026Q3",
-        "observed_at": "2026-11-30T10:05:11.891986+00:00",
-        "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-        "source_sha256": "1dc516a8ef0e8f4ae3522612ef3e044395fe1e808e3bcca1509d9c16cc2e6daf",
-        "scope": "CONSOLIDATED_THREE_STATEMENTS",
-        "period_basis": "YEAR_TO_DATE",
+        "source_snapshot_date": "1151201",
+        "scope": "THREE_STATEMENTS_UNVERIFIED",
+        "period_basis": "SOURCE_REPORTED_CUMULATIVE",
         "ranking_effect": "NONE",
-        "point_in_time_backtest_eligible": false,
-        "evidence": {
-          "profit": {
-            "concept": "ifrs-full:ProfitLoss",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 69454895000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "revenue": {
-            "concept": "ifrs-full:Revenue",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 180427134000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "operating_profit": {
-            "concept": "ifrs-full:ProfitLossFromOperatingActivities",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 85313499000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "nonoperating_profit": {
-            "concept": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 1254472000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "pretax_profit": {
-            "concept": "ifrs-full:ProfitLossBeforeTax",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 86567971000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "cashflow": {
-            "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 81540282000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "prior_revenue": {
-            "concept": "ifrs-full:Revenue",
-            "start": "2025-01-01",
-            "end": "2025-09-30",
-            "value": 62781097000.0,
-            "unit": "TWD",
-            "context_id": "From20250101To20250930"
-          },
-          "assets": {
-            "concept": "ifrs-full:Assets",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 336300892000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "opening_assets": {
-            "concept": "ifrs-full:Assets",
-            "start": "",
-            "end": "2025-12-31",
-            "value": 192192067000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20251231"
-          },
-          "equity": {
-            "concept": "ifrs-full:Equity",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 225538376000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "opening_equity": {
-            "concept": "ifrs-full:Equity",
-            "start": "",
-            "end": "2025-12-31",
-            "value": 114130131000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20251231"
-          },
-          "liabilities": {
-            "concept": "ifrs-full:Liabilities",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 110762516000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "inventory": {
-            "concept": "ifrs-full:Inventories",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 29383761000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "prior_inventory": {
-            "concept": "ifrs-full:Inventories",
-            "start": "",
-            "end": "2025-09-30",
-            "value": 25250563000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20250930"
-          },
-          "receivables": {
-            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 49248486000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "prior_receivables": {
-            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
-            "start": "",
-            "end": "2025-09-30",
-            "value": 13268416000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20250930"
-          }
-        },
-        "missing_checks": [],
-        "flags": [
-          "RECEIVABLES_GROWTH"
+        "missing_checks": [
+          "official_xbrl_unavailable"
         ],
-        "metrics": {
-          "operating_cashflow_twd": 81540282000.0,
-          "cashflow_to_profit": 1.1740033873782403,
-          "consolidated_roe_ytd_pct": 40.895693046985954,
-          "consolidated_roa_ytd_pct": 26.284132576305524,
-          "average_equity_multiplier": 1.55590803418228,
-          "liabilities_to_assets_pct": 32.93554035533156,
-          "revenue_yoy_pct": 187.3908590670214,
-          "inventory_yoy_pct": 16.36873601590587,
-          "trade_receivables_ex_related_yoy_pct": 271.1708013978458
-        },
-        "policy": "Research warnings only; normal means no configured warning, not an audit opinion.",
-        "reason": "應收帳款年增逾20%，且高於營收年增20個百分點",
-        "thresholds": {
-          "cashflow_to_profit_min": 0.5,
-          "equity_multiplier_max": 3,
-          "working_capital_growth_min_pct": 20,
-          "growth_gap_pp": 20
-        }
+        "flags": [],
+        "evidence": {},
+        "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+        "reason": "官方三表未能驗證：URLError",
+        "metrics": {},
+        "observed_at": "2026-12-01T11:04:54.006493+00:00"
       },
       "outlier_flags": [],
       "score_components": {
@@ -453,7 +306,7 @@
           "spread_pct": 18.496783,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-01T10:03:21.966125+00:00",
+        "last_attempt_at": "2026-12-01T11:04:48.688470+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -477,7 +330,7 @@
         "status": "NORMAL",
         "label": "正常",
         "as_of": "2026Q3",
-        "observed_at": "2026-11-30T10:05:11.891986+00:00",
+        "observed_at": "2026-12-01T11:04:54.006493+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2408&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "61d1e7b93cade308b71e45ef02278857f8b3bc27c1586fadac4329f999a32e4e",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -773,7 +626,7 @@
           "spread_pct": 22.21367,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-01T10:03:21.966125+00:00",
+        "last_attempt_at": "2026-12-01T11:04:48.688470+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -793,171 +646,23 @@
       "pe": 6.92,
       "pb": 0.9,
       "financial_quality": {
-        "version": "onecool_tw_financial_quality_v2",
-        "status": "REVIEW",
-        "label": "需留意",
+        "version": "onecool_tw_financial_quality_v1",
+        "status": "INSUFFICIENT_DATA",
+        "label": "資料不足",
         "as_of": "2026Q3",
-        "observed_at": "2026-11-30T10:05:11.891986+00:00",
-        "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2603&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-        "source_sha256": "dfd22bead21f76773553dac689ed1a6b59a5df20be1ee6efaa01467a11c38863",
-        "scope": "CONSOLIDATED_THREE_STATEMENTS",
-        "period_basis": "YEAR_TO_DATE",
+        "source_snapshot_date": "1151201",
+        "scope": "THREE_STATEMENTS_UNVERIFIED",
+        "period_basis": "SOURCE_REPORTED_CUMULATIVE",
         "ranking_effect": "NONE",
-        "point_in_time_backtest_eligible": false,
-        "evidence": {
-          "profit": {
-            "concept": "ifrs-full:ProfitLoss",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 72104094000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "revenue": {
-            "concept": "ifrs-full:Revenue",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 338448554000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "operating_profit": {
-            "concept": "ifrs-full:ProfitLossFromOperatingActivities",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 80189617000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "nonoperating_profit": {
-            "concept": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 5048266000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "pretax_profit": {
-            "concept": "ifrs-full:ProfitLossBeforeTax",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 85237883000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "cashflow": {
-            "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 105299955000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "prior_revenue": {
-            "concept": "ifrs-full:Revenue",
-            "start": "2025-01-01",
-            "end": "2025-09-30",
-            "value": 293375092000.0,
-            "unit": "TWD",
-            "context_id": "From20250101To20250930"
-          },
-          "assets": {
-            "concept": "ifrs-full:Assets",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 1015923632000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "opening_assets": {
-            "concept": "ifrs-full:Assets",
-            "start": "",
-            "end": "2025-12-31",
-            "value": 894332176000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20251231"
-          },
-          "equity": {
-            "concept": "ifrs-full:Equity",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 631410665000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "opening_equity": {
-            "concept": "ifrs-full:Equity",
-            "start": "",
-            "end": "2025-12-31",
-            "value": 586223731000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20251231"
-          },
-          "liabilities": {
-            "concept": "ifrs-full:Liabilities",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 384512967000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "inventory": {
-            "concept": "ifrs-full:Inventories",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 17269421000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "prior_inventory": {
-            "concept": "ifrs-full:Inventories",
-            "start": "",
-            "end": "2025-09-30",
-            "value": 10843002000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20250930"
-          },
-          "receivables": {
-            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 29746680000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "prior_receivables": {
-            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
-            "start": "",
-            "end": "2025-09-30",
-            "value": 20334072000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20250930"
-          }
-        },
-        "missing_checks": [],
-        "flags": [
-          "INVENTORY_GROWTH",
-          "RECEIVABLES_GROWTH"
+        "missing_checks": [
+          "official_xbrl_unavailable"
         ],
-        "metrics": {
-          "operating_cashflow_twd": 105299955000.0,
-          "cashflow_to_profit": 1.4603880190214997,
-          "consolidated_roe_ytd_pct": 11.843307685273372,
-          "consolidated_roa_ytd_pct": 7.549155845833189,
-          "average_equity_multiplier": 1.5688254325561939,
-          "liabilities_to_assets_pct": 37.84860937263835,
-          "revenue_yoy_pct": 15.363765782815664,
-          "inventory_yoy_pct": 59.267894629181114,
-          "trade_receivables_ex_related_yoy_pct": 46.28983314311073
-        },
-        "policy": "Research warnings only; normal means no configured warning, not an audit opinion.",
-        "reason": "存貨年增逾20%，且高於營收年增20個百分點；應收帳款年增逾20%，且高於營收年增20個百分點",
-        "thresholds": {
-          "cashflow_to_profit_min": 0.5,
-          "equity_multiplier_max": 3,
-          "working_capital_growth_min_pct": 20,
-          "growth_gap_pp": 20
-        }
+        "flags": [],
+        "evidence": {},
+        "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+        "reason": "官方三表未能驗證：URLError",
+        "metrics": {},
+        "observed_at": "2026-12-01T11:04:54.006493+00:00"
       },
       "outlier_flags": [],
       "score_components": {
@@ -1094,7 +799,7 @@
           "spread_pct": 8.009029,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-12-01T10:03:21.966125+00:00",
+        "last_attempt_at": "2026-12-01T11:04:48.688470+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -1130,7 +835,7 @@
         "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
         "reason": "官方三表未能驗證：URLError",
         "metrics": {},
-        "observed_at": "2026-12-01T10:03:25.396953+00:00"
+        "observed_at": "2026-12-01T11:04:54.006493+00:00"
       },
       "outlier_flags": [],
       "score_components": {
@@ -1267,7 +972,7 @@
           "spread_pct": 10.35604,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-12-01T10:03:21.966125+00:00",
+        "last_attempt_at": "2026-12-01T11:04:48.688470+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
@@ -1303,7 +1008,7 @@
         "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
         "reason": "官方三表未能驗證：URLError",
         "metrics": {},
-        "observed_at": "2026-12-01T10:03:25.396953+00:00"
+        "observed_at": "2026-12-01T11:04:54.006493+00:00"
       },
       "outlier_flags": [],
       "score_components": {
@@ -1435,7 +1140,7 @@
           "spread_pct": 5.878622,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-01T10:03:21.966125+00:00",
+        "last_attempt_at": "2026-12-01T11:04:48.688470+00:00",
         "error": null
       },
       "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
