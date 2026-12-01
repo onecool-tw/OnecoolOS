@@ -7,6 +7,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from onecool_os.market.taiwan_financial_statements import VERSION, assess_filing, filing_url
@@ -33,6 +34,7 @@ def enrich(screen, cache, *, fetcher=fetch_filing, now=None):
             return symbol, fallback
         key = symbol + ':' + period
         old = cache.get(key, {})
+        age = -1
         try:
             age = (now - datetime.fromisoformat(old['observed_at'])).total_seconds()
             if (old.get('version') == VERSION and old.get('as_of') == period
@@ -43,6 +45,20 @@ def enrich(screen, cache, *, fetcher=fetch_filing, now=None):
         try:
             result = assess_filing(fetcher(filing_url(symbol, period)), symbol, period, now.isoformat())
             return symbol, result
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            # A transport outage does not invalidate a verified filing for
+            # this exact issuer and period. Keep its original observation
+            # time so the next run still attempts a fresh verification.
+            if (old.get('version') == VERSION and old.get('as_of') == period
+                    and old.get('status') in ('NORMAL', 'REVIEW')
+                    and old.get('source_sha256') and old.get('evidence')
+                    and old.get('observed_at') and 0 <= age):
+                retained = deepcopy(old)
+                retained.update(refresh_status='STALE_LAST_KNOWN',
+                                refresh_error=type(exc).__name__)
+                return symbol, retained
+            fallback['reason'] = '官方三表未能驗證：' + type(exc).__name__
+            return symbol, fallback
         except Exception as exc:
             fallback['reason'] = '官方三表未能驗證：' + type(exc).__name__
             return symbol, fallback
