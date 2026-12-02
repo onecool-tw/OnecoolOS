@@ -1,0 +1,72 @@
+{
+  "report_id": "taiwan",
+  "report_date": "2026-12-02",
+  "generated_at": "2026-12-02T18:07:08+08:00",
+  "execution_slot": "18:00_BACKGROUND",
+  "execution_status": "PARTIAL",
+  "delivery_status": "PREPARED",
+  "writeback_status": "UNKNOWN",
+  "delivery_evidence_sha256": null,
+  "channels": {
+    "conversation": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "email": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "artifact": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    }
+  },
+  "data_as_of": {
+    "expected": "2026-12-02",
+    "screen": "2026-12-02",
+    "market_pressure": "2026-12-02",
+    "spot": "2026-12-02",
+    "futures": "2026-12-02",
+    "pcr": "2026-12-02",
+    "volatility": "2026-12-02",
+    "institutional_flow": "2026-12-02",
+    "foreign_futures_oi": "2026-12-02",
+    "margin": "2026-12-01"
+  },
+  "readiness": {
+    "system_health": "READY",
+    "asia": "READY",
+    "report_readiness": "READY",
+    "final_delivery_readiness": "READY"
+  },
+  "market_pressure": {
+    "status": "CURRENT",
+    "light": "RED",
+    "action": "PAUSE_NEW_EXPOSURE",
+    "readback_status": "VERIFIED"
+  },
+  "snapshot_sha256": "2af661623faf15be1b3f93bef4b468b3f417dd38c28d6db4cc945638ab9df18e",
+  "private_checkpoint_sha256": "16fb27a5a027a7f3e4fbb555017864ba85303b4ef0702890b89336ffc612f5df",
+  "completed_steps": [
+    "official_data_verified",
+    "screen_recovery_completed",
+    "candidate_cta_200_current",
+    "formal_market_pressure_persisted",
+    "formal_market_pressure_readback_verified",
+    "snapshot_ready_and_readback_verified",
+    "system_health_asia_ready",
+    "private_checkpoint_saved_and_readback_verified"
+  ],
+  "failed_steps": [],
+  "pending_steps": [
+    "artifact_create_and_readback",
+    "final_snapshot_hash_recheck",
+    "email_duplicate_check",
+    "final_gated_email",
+    "conversation_delivery"
+  ],
+  "next_action": "19:00 resume from artifact creation and readback; then recheck final Snapshot hash, perform duplicate-email verification, and deliver once."
+}
