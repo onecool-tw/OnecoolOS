@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-02T10:08:12.875462+00:00",
-  "taipei_date": "2026-12-02",
+  "generated_at": "2026-12-02T18:24:56.924713+00:00",
+  "taipei_date": "2026-12-03",
   "status": "READY",
   "scope_status": {
     "morning": "READY",
@@ -14,18 +14,20 @@
     "reports": [
       {
         "report_id": "taiwan",
-        "expected_report_date": "2026-12-01",
-        "status": "PARTIAL",
+        "expected_report_date": "2026-12-02",
+        "status": "UNKNOWN",
         "channels": {
           "conversation": "UNKNOWN",
-          "email": "DELIVERED",
-          "artifact": "DELIVERED"
+          "email": "UNKNOWN",
+          "artifact": "UNKNOWN"
         },
         "unverified_channels": [
-          "conversation"
+          "conversation",
+          "email",
+          "artifact"
         ],
         "failed_channels": [],
-        "next_action": "Observe actual delivered message acknowledgement; do not resend solely because acknowledgement is unknown",
+        "next_action": "Verify missing channel evidence and artifact writeback",
         "reason": "Missing acknowledgement is unverified, not proof of failed delivery"
       },
       {
@@ -149,7 +151,7 @@
       "critical": true,
       "status": "READY",
       "reason": "all symbols current",
-      "observed_as_of": "2026-12-01",
+      "observed_as_of": "2026-12-02",
       "recovery_workflow": "update-etf-cta.yml",
       "retryable": true,
       "impacted_reports": [
