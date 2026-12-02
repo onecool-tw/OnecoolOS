@@ -26,16 +26,13 @@
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-02",
-    "issues": [
-      "volatility_published_parse_failed",
-      "volatility_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "module": "Onecool Taiwan Stock Daily Context",
-  "generated_at": "2026-12-02T06:15:21.092635+00:00",
+  "generated_at": "2026-12-02T07:00:40.107341+00:00",
   "source_policy": "LATEST_SUCCESSFUL_SCREEN_WITH_EXPLICIT_DATE",
   "screen_as_of": "2026-12-01",
   "screen_business_day_lag": 1,
@@ -79,13 +76,11 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-02T06:15:04.413921+00:00",
+    "generated_at": "2026-12-02T07:00:22.457850+00:00",
     "requested_as_of": "2026-12-02",
-    "status": "UPDATE_INCOMPLETE",
-    "attempts_used": 3,
-    "issues": [
-      "volatility:PUBLISHED_PARSE_FAILED"
-    ],
+    "status": "READY",
+    "attempts_used": 1,
+    "issues": [],
     "sources": {
       "margin": {
         "status": "VERIFIED",
@@ -114,10 +109,11 @@
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261201&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "PUBLISHED_PARSE_FAILED",
-        "as_of": null,
-        "value": null,
-        "error": "VIX_LAST_1_MIN_AVG_NOT_PARSED",
+        "status": "VERIFIED",
+        "as_of": "2026-12-02",
+        "value": 41.99,
+        "value_basis": "LAST_1_MIN_AVG",
+        "error": null,
         "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261202",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
@@ -127,7 +123,7 @@
   "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
   "candidate_cta_cache": {
     "screen_as_of": "2026-12-01",
-    "generated_at": "2026-12-02T06:15:15.009617+00:00",
+    "generated_at": "2026-12-02T07:00:34.284398+00:00",
     "requested_count": 200,
     "coverage": {
       "current": 200,
@@ -464,7 +460,7 @@
           "spread_pct": 18.496783,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-02T06:15:15.009617+00:00",
+        "last_attempt_at": "2026-12-02T07:00:34.284398+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -784,7 +780,7 @@
           "spread_pct": 22.21367,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-02T06:15:15.009617+00:00",
+        "last_attempt_at": "2026-12-02T07:00:34.284398+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -1107,7 +1103,7 @@
           "spread_pct": 8.009029,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-12-02T06:15:15.009617+00:00",
+        "last_attempt_at": "2026-12-02T07:00:34.284398+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -1428,7 +1424,7 @@
           "spread_pct": 10.35604,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-12-02T06:15:15.009617+00:00",
+        "last_attempt_at": "2026-12-02T07:00:34.284398+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -1743,7 +1739,7 @@
           "spread_pct": 5.878622,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-02T06:15:15.009617+00:00",
+        "last_attempt_at": "2026-12-02T07:00:34.284398+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
