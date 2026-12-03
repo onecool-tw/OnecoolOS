@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-03T11:54:49.746169+00:00",
+  "generated_at": "2026-12-03T12:04:42.914186+00:00",
   "taipei_date": "2026-12-03",
   "status": "READY",
   "scope_status": {
@@ -14,20 +14,18 @@
     "reports": [
       {
         "report_id": "taiwan",
-        "expected_report_date": "2026-12-02",
-        "status": "UNKNOWN",
+        "expected_report_date": "2026-12-03",
+        "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
-          "email": "UNKNOWN",
-          "artifact": "UNKNOWN"
+          "email": "DELIVERED",
+          "artifact": "DELIVERED"
         },
         "unverified_channels": [
-          "conversation",
-          "email",
-          "artifact"
+          "conversation"
         ],
         "failed_channels": [],
-        "next_action": "Verify missing channel evidence and artifact writeback",
+        "next_action": "Observe actual delivered message acknowledgement; do not resend solely because acknowledgement is unknown",
         "reason": "Missing acknowledgement is unverified, not proof of failed delivery"
       },
       {
