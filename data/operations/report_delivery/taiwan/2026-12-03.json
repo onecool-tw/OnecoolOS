@@ -1,27 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-03",
-  "generated_at": "2026-12-03T18:11:44+08:00",
-  "execution_slot": "18:00_BACKGROUND",
-  "execution_status": "PARTIAL",
+  "generated_at": "2026-12-03T19:09:22+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "039e0c24b5c8377390856cadb4ae9299ca771c741efb02baa5d7d8f185136036",
-  "data_as_of": {
-    "expected": "2026-12-03",
-    "screen": "2026-12-02",
-    "dashboard_taiwan": "2026-12-02",
-    "pressure": "2026-12-03",
-    "margin": "2026-12-02"
-  },
-  "readiness": {
-    "scope_asia": "BLOCKED",
-    "report_readiness": "UPDATE_INCOMPLETE",
-    "snapshot_final_delivery": "UPDATE_INCOMPLETE",
-    "market_pressure": "CURRENT",
-    "market_pressure_readback": "VERIFIED"
-  },
-  "snapshot_sha256": "80b84d73a0f18c35772fb4ec0b060ccdd2c56834210d5131e3d76aaae4394f62",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "af5fb58ae1d4a71e8cb9833b22a5367ab5b709bb38c7b01996e311717b83bb9d",
+  "snapshot_sha256": "26324b227f6417c4e0fce4368c15a139a05d86f6f16fbe5896940e1bec77b10a",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -29,32 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-03T19:09:22+08:00",
+      "evidence_sha256": "c703fe8ddf77c8903e483f1753391c47e084fbbb1e7ddfcd73260ca4a777540b"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-03T19:09:22+08:00",
+      "evidence_sha256": "d58fe908f6e473cdd16560df8ba37750066c6e2fdcc1b376e4f999e67fb397a9"
     }
-  },
-  "completed_steps": [
-    "official_market_inputs_validated",
-    "formal_market_pressure_persisted_and_read_back",
-    "snapshot_pressure_projection_read_back",
-    "private_checkpoint_saved_and_read_back"
-  ],
-  "failed_steps": [],
-  "pending_steps": [
-    "market_dashboard_current_date_production",
-    "taiwan_screen_current_date_production",
-    "asia_readiness_ready",
-    "final_snapshot_consistency",
-    "final_artifact_save_and_readback",
-    "email_final_hash_dedup_and_delivery",
-    "conversation_delivery"
-  ],
-  "next_action": "At 19:00 resume from current-date producer recovery; if readiness remains incomplete, deliver a fail-closed report that lists missing steps and keep email paused.",
-  "notification": "SKIPPED_BY_18:00_POLICY"
+  }
 }
