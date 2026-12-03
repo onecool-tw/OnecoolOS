@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-03T08:53:12.989789+00:00",
+  "generated_at": "2026-12-03T09:00:47.505385+00:00",
   "taipei_date": "2026-12-03",
   "status": "BLOCKED",
   "scope_status": {
@@ -81,9 +81,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 15,
+    "ready": 16,
     "partial": 0,
-    "blocked": 6
+    "blocked": 5
   },
   "modules": [
     {
@@ -247,9 +247,9 @@
       "label": "Taiwan official pressure inputs",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "pressure_inputs_wrong_requested_date; margin_not_current; volatility_not_current",
-      "observed_as_of": "2026-12-02",
+      "status": "READY",
+      "reason": "official input dates/statuses ready",
+      "observed_as_of": "2026-12-03",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -442,20 +442,6 @@
       ]
     },
     {
-      "module_id": "taiwan_pressure_inputs",
-      "label": "Taiwan official pressure inputs",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "pressure_inputs_wrong_requested_date; margin_not_current; volatility_not_current",
-      "observed_as_of": "2026-12-02",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
       "module_id": "asia_country_cta",
       "label": "Japan/Korea CTA freshness",
       "scope": "asia",
@@ -475,6 +461,6 @@
     "update-market-dashboard.yml",
     "update-taiwan-stock-screen.yml"
   ],
-  "issue_fingerprint": "67030e048e9cf4ad27892a8be1c687f26d7efb37a324ded7641094212d63bda6",
+  "issue_fingerprint": "f7342ab48605c765141bf26f281b86093723df9aa02596bce8684c6ffd5fd35a",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
