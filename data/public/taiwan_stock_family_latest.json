@@ -13,57 +13,48 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "f9f50298ad90758bafbb956a3c8df51c6e09719f72582bae53f3ff07df9192d5"
+      "sha256": "8582686be89dd325fb360160c142d2a207f39b8dd383375935285893e89d3974"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
-      "sha256": "d19e67cee7bdfc98a356533a955c366ad5654da3976756cebf6d3b40998b8b01"
+      "sha256": "249d59ebfb33eafdf1b1043cab9a0057b78e19bf93b66482d07de72e5318910c"
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "c60f1ffcddb3e286891b0fcdec1a7302bc9910eca4ea000d114029ceab5e9748"
+      "sha256": "19794b0d9b7608de838ba37eecff6bff8ee76c025efedea75168da5d7402b45e"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "e85cbfeedb933d0929e9597ca12aa566b0f04b781ed103bc72ce6983272552ee"
+      "sha256": "e1b22573eb45cca2ac45b3613109eb331b7b6200353de309446e97449c8ddeff"
     }
   },
   "source_generated_at": {
-    "dashboard": "2026-12-03T01:07:33.179047+00:00",
+    "dashboard": "2026-12-03T10:13:14.656529+00:00",
     "screen": null,
-    "cta": "2026-12-03T08:59:58.174021+00:00",
-    "context": "2026-12-03T09:00:03.042083+00:00"
+    "cta": "2026-12-03T10:13:43.592627+00:00",
+    "context": "2026-12-03T10:13:52.591906+00:00"
   },
-  "screen_as_of": "2026-12-02",
-  "display_status": "STALE",
+  "screen_as_of": "2026-12-03",
+  "display_status": "CURRENT",
   "report_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-03",
-    "screen_as_of": "2026-12-02",
+    "screen_as_of": "2026-12-03",
     "taiwan_cta_dates": {
-      "0050": "2026-12-02",
-      "2330": "2026-12-02",
+      "0050": "2026-12-03",
+      "2330": "2026-12-03",
       "2408": "2026-12-03",
       "2344": "2026-12-03",
       "2603": "2026-12-03",
-      "2317": "2026-12-03",
-      "2357": "2026-12-03"
+      "2615": "2026-12-03",
+      "2317": "2026-12-03"
     },
-    "issues": [
-      "screen_not_current",
-      "dashboard_0050_not_current",
-      "dashboard_2330_not_current",
-      "2408_price_not_current",
-      "2344_price_not_current",
-      "2603_price_not_current",
-      "2317_price_not_current",
-      "2357_price_not_current"
-    ],
+    "issues": [],
     "scope": "TAIWAN_PRICE_VALUATION_AND_CTA_ONLY",
     "consumer_rule": "INCOMPLETE_MEANS_NO_NEW_EXPOSURE_AND_NO_UNCHANGED_RANKING_CLAIM",
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
-  "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+  "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "market_pressure": {
     "as_of": "2026-12-03",
     "status": "CURRENT",
@@ -101,27 +92,24 @@
     "expected_as_of": "2026-12-03",
     "as_of": "2026-12-03",
     "source_status": "CURRENT",
-    "status": "STALE_LAST_KNOWN",
-    "same_day_current": false,
+    "status": "CURRENT",
+    "same_day_current": true,
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "SCREEN_EXPECTED_AS_OF_MISMATCH",
-      "REPORT_READINESS_NOT_READY"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
     "status": "READY",
     "symbols": {
       "1306": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "update_status": "CURRENT"
       },
       "069500": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "update_status": "CURRENT"
       }
     },
@@ -136,7 +124,7 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-03T08:59:43.361878+00:00",
+    "generated_at": "2026-12-03T10:13:32.765873+00:00",
     "requested_as_of": "2026-12-03",
     "status": "READY",
     "attempts_used": 1,
@@ -183,31 +171,31 @@
   "market_cta": {
     "0050": {
       "symbol": "0050",
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "cta": "HOLD",
       "trend": "BULLISH"
     },
     "2330": {
       "symbol": "2330",
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "cta": "HOLD",
       "trend": "BULLISH"
     },
     "1306": {
       "symbol": "1306",
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "cta": "HOLD",
       "trend": "BULLISH",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-02"
+      "source_data_as_of": "2026-12-03"
     },
     "069500": {
       "symbol": "069500",
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "cta": "WATCH",
       "trend": "MIXED",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-02"
+      "source_data_as_of": "2026-12-03"
     }
   },
   "top5": [
@@ -215,15 +203,15 @@
       "symbol": "2408",
       "company_name": "南亞科",
       "industry": "半導體業",
-      "score": 97.18,
-      "pe": 7.05,
-      "pb": 3.0,
-      "price_as_of": "2026-12-02",
+      "score": 96.0,
+      "pe": 7.28,
+      "pb": 3.1,
+      "price_as_of": "2026-12-03",
       "fundamentals_as_of": "2026Q3",
       "monthly_revenue_as_of": "2026-10",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "NORMAL",
@@ -440,13 +428,13 @@
             },
             {
               "field": "pe",
-              "value": 7.05,
-              "as_of": "2026-12-02"
+              "value": 7.28,
+              "as_of": "2026-12-03"
             },
             {
               "field": "pb",
-              "value": 3.0,
-              "as_of": "2026-12-02"
+              "value": 3.1,
+              "as_of": "2026-12-03"
             }
           ],
           "required_manual_confirmation": [
@@ -495,15 +483,15 @@
       "symbol": "2344",
       "company_name": "華邦電",
       "industry": "半導體業",
-      "score": 96.53,
-      "pe": 7.35,
-      "pb": 2.48,
-      "price_as_of": "2026-12-02",
+      "score": 95.75,
+      "pe": 7.73,
+      "pb": 2.61,
+      "price_as_of": "2026-12-03",
       "fundamentals_as_of": "2026Q3",
       "monthly_revenue_as_of": "2026-10",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -722,13 +710,13 @@
             },
             {
               "field": "pe",
-              "value": 7.35,
-              "as_of": "2026-12-02"
+              "value": 7.73,
+              "as_of": "2026-12-03"
             },
             {
               "field": "pb",
-              "value": 2.48,
-              "as_of": "2026-12-02"
+              "value": 2.61,
+              "as_of": "2026-12-03"
             }
           ],
           "required_manual_confirmation": [
@@ -777,15 +765,15 @@
       "symbol": "2603",
       "company_name": "長榮",
       "industry": "航運業",
-      "score": 95.72,
-      "pe": 6.97,
-      "pb": 0.91,
-      "price_as_of": "2026-12-02",
+      "score": 95.25,
+      "pe": 7.34,
+      "pb": 0.96,
+      "price_as_of": "2026-12-03",
       "fundamentals_as_of": "2026Q3",
       "monthly_revenue_as_of": "2026-10",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -1005,13 +993,13 @@
             },
             {
               "field": "pe",
-              "value": 6.97,
-              "as_of": "2026-12-02"
+              "value": 7.34,
+              "as_of": "2026-12-03"
             },
             {
               "field": "pb",
-              "value": 0.91,
-              "as_of": "2026-12-02"
+              "value": 0.96,
+              "as_of": "2026-12-03"
             }
           ],
           "required_manual_confirmation": [
@@ -1057,18 +1045,301 @@
       }
     },
     {
-      "symbol": "2317",
-      "company_name": "鴻海",
-      "industry": "其他電子業",
-      "score": 94.39,
-      "pe": 13.55,
-      "pb": 1.59,
-      "price_as_of": "2026-12-02",
+      "symbol": "2615",
+      "company_name": "萬海",
+      "industry": "航運業",
+      "score": 95.17,
+      "pe": 5.86,
+      "pb": 0.97,
+      "price_as_of": "2026-12-03",
       "fundamentals_as_of": "2026Q3",
       "monthly_revenue_as_of": "2026-10",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
+      "financial_quality": {
+        "version": "onecool_tw_financial_quality_v2",
+        "status": "REVIEW",
+        "label": "需留意",
+        "as_of": "2026Q3",
+        "observed_at": "2026-12-03T10:13:48.855540+00:00",
+        "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2615&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "source_sha256": "2ce9a048d9c4712ce082023ec713da874b037b567e628c2acae5245d82f8f6e3",
+        "scope": "CONSOLIDATED_THREE_STATEMENTS",
+        "period_basis": "YEAR_TO_DATE",
+        "ranking_effect": "NONE",
+        "point_in_time_backtest_eligible": false,
+        "evidence": {
+          "profit": {
+            "concept": "ifrs-full:ProfitLoss",
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "value": 41026220000.0,
+            "unit": "TWD",
+            "context_id": "From20260101To20260930"
+          },
+          "revenue": {
+            "concept": "ifrs-full:Revenue",
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "value": 136156344000.0,
+            "unit": "TWD",
+            "context_id": "From20260101To20260930"
+          },
+          "operating_profit": {
+            "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "value": 43290296000.0,
+            "unit": "TWD",
+            "context_id": "From20260101To20260930"
+          },
+          "nonoperating_profit": {
+            "concept": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "value": 10800201000.0,
+            "unit": "TWD",
+            "context_id": "From20260101To20260930"
+          },
+          "pretax_profit": {
+            "concept": "ifrs-full:ProfitLossBeforeTax",
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "value": 54090497000.0,
+            "unit": "TWD",
+            "context_id": "From20260101To20260930"
+          },
+          "cashflow": {
+            "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "value": 52795171000.0,
+            "unit": "TWD",
+            "context_id": "From20260101To20260930"
+          },
+          "prior_revenue": {
+            "concept": "ifrs-full:Revenue",
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "value": 106971577000.0,
+            "unit": "TWD",
+            "context_id": "From20250101To20250930"
+          },
+          "assets": {
+            "concept": "ifrs-full:Assets",
+            "start": "",
+            "end": "2026-09-30",
+            "value": 461184859000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20260930"
+          },
+          "opening_assets": {
+            "concept": "ifrs-full:Assets",
+            "start": "",
+            "end": "2025-12-31",
+            "value": 409253666000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20251231"
+          },
+          "equity": {
+            "concept": "ifrs-full:Equity",
+            "start": "",
+            "end": "2026-09-30",
+            "value": 310009219000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20260930"
+          },
+          "opening_equity": {
+            "concept": "ifrs-full:Equity",
+            "start": "",
+            "end": "2025-12-31",
+            "value": 275747158000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20251231"
+          },
+          "liabilities": {
+            "concept": "ifrs-full:Liabilities",
+            "start": "",
+            "end": "2026-09-30",
+            "value": 151175640000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20260930"
+          },
+          "inventory": {
+            "concept": "ifrs-full:Inventories",
+            "start": "",
+            "end": "2026-09-30",
+            "value": 6786646000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20260930"
+          },
+          "prior_inventory": {
+            "concept": "ifrs-full:Inventories",
+            "start": "",
+            "end": "2025-09-30",
+            "value": 3503328000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20250930"
+          },
+          "receivables": {
+            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
+            "start": "",
+            "end": "2026-09-30",
+            "value": 5772869000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20260930"
+          },
+          "prior_receivables": {
+            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
+            "start": "",
+            "end": "2025-09-30",
+            "value": 3028505000.0,
+            "unit": "TWD",
+            "context_id": "AsOf20250930"
+          }
+        },
+        "missing_checks": [],
+        "flags": [
+          "INVENTORY_GROWTH",
+          "RECEIVABLES_GROWTH"
+        ],
+        "metrics": {
+          "operating_cashflow_twd": 52795171000.0,
+          "cashflow_to_profit": 1.2868641322549335,
+          "consolidated_roe_ytd_pct": 14.007946515279679,
+          "consolidated_roa_ytd_pct": 9.42656346696052,
+          "average_equity_multiplier": 1.4860077656482773,
+          "liabilities_to_assets_pct": 32.7798359052373,
+          "revenue_yoy_pct": 27.28273043969427,
+          "inventory_yoy_pct": 93.71997141004212,
+          "trade_receivables_ex_related_yoy_pct": 90.61778005979848
+        },
+        "policy": "Research warnings only; normal means no configured warning, not an audit opinion.",
+        "reason": "存貨年增逾20%，且高於營收年增20個百分點；應收帳款年增逾20%，且高於營收年增20個百分點",
+        "thresholds": {
+          "cashflow_to_profit_min": 0.5,
+          "equity_multiplier_max": 3,
+          "working_capital_growth_min_pct": 20,
+          "growth_gap_pp": 20
+        }
+      },
+      "lynch_research": {
+        "version": "onecool_lynch_research_v1",
+        "company_type": {
+          "status": "PROVISIONAL",
+          "primary": "MULTIPLE_CANDIDATES",
+          "candidates": [
+            "FAST_GROWER",
+            "CYCLICAL"
+          ],
+          "evidence": [
+            {
+              "field": "industry",
+              "value": "航運業",
+              "interpretation": "CYCLE_REVIEW_REQUIRED"
+            },
+            {
+              "field": "revenue_and_eps_snapshot",
+              "value": {
+                "monthly_revenue_yoy": 124.36480644917681,
+                "cumulative_revenue_yoy": 35.92088925621068,
+                "eps": 14.61
+              },
+              "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
+            }
+          ],
+          "unresolved_categories": [
+            "SLOW_GROWER",
+            "STALWART",
+            "TURNAROUND",
+            "ASSET_PLAY"
+          ]
+        },
+        "investment_story": {
+          "status": "EVIDENCE_ONLY",
+          "evidence": [
+            {
+              "field": "monthly_revenue_yoy",
+              "value": 124.36480644917681,
+              "as_of": "2026-10"
+            },
+            {
+              "field": "cumulative_revenue_yoy",
+              "value": 35.92088925621068,
+              "as_of": "2026-10"
+            },
+            {
+              "field": "eps",
+              "value": 14.61,
+              "as_of": "2026Q3"
+            },
+            {
+              "field": "pe",
+              "value": 5.86,
+              "as_of": "2026-12-03"
+            },
+            {
+              "field": "pb",
+              "value": 0.97,
+              "as_of": "2026-12-03"
+            }
+          ],
+          "required_manual_confirmation": [
+            "BUSINESS_DRIVER",
+            "DURABILITY",
+            "MANAGEMENT_EXECUTION"
+          ]
+        },
+        "story_break_conditions": [
+          {
+            "condition": "CUMULATIVE_REVENUE_YOY_NONPOSITIVE",
+            "meaning": "Growth story requires fundamental review"
+          },
+          {
+            "condition": "EPS_NONPOSITIVE",
+            "meaning": "Profitability story requires fundamental review"
+          },
+          {
+            "condition": "FINANCIAL_QUALITY_EVIDENCE_DETERIORATES",
+            "meaning": "Cash flow, leverage, inventory or receivables require review"
+          }
+        ],
+        "policy": {
+          "decision_authority": "NONE",
+          "ranking_effect": "NONE",
+          "score_effect": "NONE",
+          "cta_effect": "NONE",
+          "action_effect": "NONE",
+          "observation_is_research_lead_only": true,
+          "manual_confirmation_required": true
+        }
+      },
+      "individual_cta": {
+        "symbol": "2615",
+        "as_of": "2026-12-03",
+        "cta": "BUY",
+        "state": "WEEKLY_BULLISH_DAILY_BULLISH",
+        "update_status": "CURRENT",
+        "price_basis": "locally_adjusted_close",
+        "weekly_data_as_of": "2026-11-27",
+        "source_data_as_of": "2026-12-03",
+        "error": null
+      }
+    },
+    {
+      "symbol": "2317",
+      "company_name": "鴻海",
+      "industry": "其他電子業",
+      "score": 94.67,
+      "pe": 13.79,
+      "pb": 1.62,
+      "price_as_of": "2026-12-03",
+      "fundamentals_as_of": "2026Q3",
+      "monthly_revenue_as_of": "2026-10",
+      "price_basis": "official_unadjusted_close",
+      "selection_status": "FORMAL",
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -1282,13 +1553,13 @@
             },
             {
               "field": "pe",
-              "value": 13.55,
-              "as_of": "2026-12-02"
+              "value": 13.79,
+              "as_of": "2026-12-03"
             },
             {
               "field": "pb",
-              "value": 1.59,
-              "as_of": "2026-12-02"
+              "value": 1.62,
+              "as_of": "2026-12-03"
             }
           ],
           "required_manual_confirmation": [
@@ -1325,284 +1596,6 @@
         "symbol": "2317",
         "as_of": "2026-12-03",
         "cta": "HOLD",
-        "state": "WEEKLY_BULLISH_DAILY_BULLISH",
-        "update_status": "CURRENT",
-        "price_basis": "locally_adjusted_close",
-        "weekly_data_as_of": "2026-11-27",
-        "source_data_as_of": "2026-12-03",
-        "error": null
-      }
-    },
-    {
-      "symbol": "2357",
-      "company_name": "華碩",
-      "industry": "電腦及週邊設備業",
-      "score": 93.95,
-      "pe": 9.67,
-      "pb": 1.7,
-      "price_as_of": "2026-12-02",
-      "fundamentals_as_of": "2026Q3",
-      "monthly_revenue_as_of": "2026-10",
-      "price_basis": "official_unadjusted_close",
-      "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
-      "financial_quality": {
-        "version": "onecool_tw_financial_quality_v2",
-        "status": "REVIEW",
-        "label": "需留意",
-        "as_of": "2026Q3",
-        "observed_at": "2026-12-02T18:21:24.362582+00:00",
-        "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2357&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-        "source_sha256": "837d8ddb330a4d30dad2d5ebd9158f430fe3b61b6f9af52c6453f851f8d94e3c",
-        "scope": "CONSOLIDATED_THREE_STATEMENTS",
-        "period_basis": "YEAR_TO_DATE",
-        "ranking_effect": "NONE",
-        "point_in_time_backtest_eligible": false,
-        "evidence": {
-          "profit": {
-            "concept": "ifrs-full:ProfitLoss",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 54724064000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "revenue": {
-            "concept": "ifrs-full:Revenue",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 742431278000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "operating_profit": {
-            "concept": "ifrs-full:ProfitLossFromOperatingActivities",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 56150348000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "nonoperating_profit": {
-            "concept": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 11352511000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "pretax_profit": {
-            "concept": "ifrs-full:ProfitLossBeforeTax",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": 67502859000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "cashflow": {
-            "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
-            "start": "2026-01-01",
-            "end": "2026-09-30",
-            "value": -138865094000.0,
-            "unit": "TWD",
-            "context_id": "From20260101To20260930"
-          },
-          "prior_revenue": {
-            "concept": "ifrs-full:Revenue",
-            "start": "2025-01-01",
-            "end": "2025-09-30",
-            "value": 535980845000.0,
-            "unit": "TWD",
-            "context_id": "From20250101To20250930"
-          },
-          "assets": {
-            "concept": "ifrs-full:Assets",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 1070327300000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "opening_assets": {
-            "concept": "ifrs-full:Assets",
-            "start": "",
-            "end": "2025-12-31",
-            "value": 631656719000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20251231"
-          },
-          "equity": {
-            "concept": "ifrs-full:Equity",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 382855492000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "opening_equity": {
-            "concept": "ifrs-full:Equity",
-            "start": "",
-            "end": "2025-12-31",
-            "value": 297563197000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20251231"
-          },
-          "liabilities": {
-            "concept": "ifrs-full:Liabilities",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 687471808000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "inventory": {
-            "concept": "ifrs-full:Inventories",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 482978913000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "prior_inventory": {
-            "concept": "ifrs-full:Inventories",
-            "start": "",
-            "end": "2025-09-30",
-            "value": 166968616000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20250930"
-          },
-          "receivables": {
-            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
-            "start": "",
-            "end": "2026-09-30",
-            "value": 159491077000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20260930"
-          },
-          "prior_receivables": {
-            "concept": "tifrs-bsci-ci:AccountsReceivableNet",
-            "start": "",
-            "end": "2025-09-30",
-            "value": 139557998000.0,
-            "unit": "TWD",
-            "context_id": "AsOf20250930"
-          }
-        },
-        "missing_checks": [],
-        "flags": [
-          "NEGATIVE_OPERATING_CASHFLOW",
-          "INVENTORY_GROWTH"
-        ],
-        "metrics": {
-          "operating_cashflow_twd": -138865094000.0,
-          "cashflow_to_profit": -2.5375508295582727,
-          "consolidated_roe_ytd_pct": 16.085408847433936,
-          "consolidated_roa_ytd_pct": 6.430620192562454,
-          "average_equity_multiplier": 2.5013775290349205,
-          "liabilities_to_assets_pct": 64.23005448893997,
-          "revenue_yoy_pct": 38.51824835269999,
-          "inventory_yoy_pct": 189.26329065337643,
-          "trade_receivables_ex_related_yoy_pct": 14.283007269852055
-        },
-        "policy": "Research warnings only; normal means no configured warning, not an audit opinion.",
-        "reason": "營業現金流為負，需核對資金占用；存貨年增逾20%，且高於營收年增20個百分點",
-        "thresholds": {
-          "cashflow_to_profit_min": 0.5,
-          "equity_multiplier_max": 3,
-          "working_capital_growth_min_pct": 20,
-          "growth_gap_pp": 20
-        }
-      },
-      "lynch_research": {
-        "version": "onecool_lynch_research_v1",
-        "company_type": {
-          "status": "PROVISIONAL",
-          "primary": "FAST_GROWER",
-          "candidates": [
-            "FAST_GROWER"
-          ],
-          "evidence": [
-            {
-              "field": "revenue_and_eps_snapshot",
-              "value": {
-                "monthly_revenue_yoy": 62.248039849071496,
-                "cumulative_revenue_yoy": 41.131638760290016,
-                "eps": 67.96
-              },
-              "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
-            }
-          ],
-          "unresolved_categories": [
-            "SLOW_GROWER",
-            "STALWART",
-            "CYCLICAL",
-            "TURNAROUND",
-            "ASSET_PLAY"
-          ]
-        },
-        "investment_story": {
-          "status": "EVIDENCE_ONLY",
-          "evidence": [
-            {
-              "field": "monthly_revenue_yoy",
-              "value": 62.248039849071496,
-              "as_of": "2026-10"
-            },
-            {
-              "field": "cumulative_revenue_yoy",
-              "value": 41.131638760290016,
-              "as_of": "2026-10"
-            },
-            {
-              "field": "eps",
-              "value": 67.96,
-              "as_of": "2026Q3"
-            },
-            {
-              "field": "pe",
-              "value": 9.67,
-              "as_of": "2026-12-02"
-            },
-            {
-              "field": "pb",
-              "value": 1.7,
-              "as_of": "2026-12-02"
-            }
-          ],
-          "required_manual_confirmation": [
-            "BUSINESS_DRIVER",
-            "DURABILITY",
-            "MANAGEMENT_EXECUTION"
-          ]
-        },
-        "story_break_conditions": [
-          {
-            "condition": "CUMULATIVE_REVENUE_YOY_NONPOSITIVE",
-            "meaning": "Growth story requires fundamental review"
-          },
-          {
-            "condition": "EPS_NONPOSITIVE",
-            "meaning": "Profitability story requires fundamental review"
-          },
-          {
-            "condition": "FINANCIAL_QUALITY_EVIDENCE_DETERIORATES",
-            "meaning": "Cash flow, leverage, inventory or receivables require review"
-          }
-        ],
-        "policy": {
-          "decision_authority": "NONE",
-          "ranking_effect": "NONE",
-          "score_effect": "NONE",
-          "cta_effect": "NONE",
-          "action_effect": "NONE",
-          "observation_is_research_lead_only": true,
-          "manual_confirmation_required": true
-        }
-      },
-      "individual_cta": {
-        "symbol": "2357",
-        "as_of": "2026-12-03",
-        "cta": "BUY",
         "state": "WEEKLY_BULLISH_DAILY_BULLISH",
         "update_status": "CURRENT",
         "price_basis": "locally_adjusted_close",
