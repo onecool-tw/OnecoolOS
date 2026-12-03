@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-03T00:00:42.549904+00:00",
+  "generated_at": "2026-12-03T01:10:28.404374+00:00",
   "taipei_date": "2026-12-03",
-  "status": "PARTIAL",
+  "status": "READY",
   "scope_status": {
-    "morning": "PARTIAL",
+    "morning": "READY",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -79,10 +79,10 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "SAFE",
   "counts": {
-    "ready": 20,
-    "partial": 1,
+    "ready": 21,
+    "partial": 0,
     "blocked": 0
   },
   "modules": [
@@ -108,7 +108,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-01",
+      "observed_as_of": "2026-12-02",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -121,11 +121,11 @@
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
-      "status": "PARTIAL",
-      "reason": "assessment complete 70/70; validated 64, rule-excluded 5, validation-failed 1",
+      "status": "READY",
+      "reason": "current",
       "observed_as_of": "2026-12-02",
       "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": false,
+      "retryable": true,
       "impacted_reports": [
         "美股日報"
       ]
@@ -384,23 +384,8 @@
       ]
     }
   ],
-  "issues": [
-    {
-      "module_id": "us_breakout_scan",
-      "label": "US Breakout Scan",
-      "scope": "morning",
-      "critical": true,
-      "status": "PARTIAL",
-      "reason": "assessment complete 70/70; validated 64, rule-excluded 5, validation-failed 1",
-      "observed_as_of": "2026-12-02",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": false,
-      "impacted_reports": [
-        "美股日報"
-      ]
-    }
-  ],
+  "issues": [],
   "recovery_workflows": [],
-  "issue_fingerprint": "88b38aa58bf90ed184891e80ba5561d1e335e38ebebf6eede2ec416d4335827c",
+  "issue_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
