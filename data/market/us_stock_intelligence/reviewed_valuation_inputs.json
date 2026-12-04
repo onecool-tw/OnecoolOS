@@ -1800,6 +1800,72 @@
         "status": "VERIFIED_CURRENT_OFFICIAL",
         "information_cutoff": "2026-11-25"
       }
+    },
+    "PANW": {
+      "symbol": "PANW",
+      "company_name": "Palo Alto Networks, Inc.",
+      "published_at": "2026-11-18",
+      "valid_through": "2027-02-01",
+      "sources": [
+        "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+        "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+      ],
+      "reported_facts": {
+        "FY27_adjusted_EPS_guidance": [
+          4.26,
+          4.3
+        ]
+      },
+      "model_gaps": [],
+      "refresh_on": [
+        "NEW_EARNINGS_OR_GUIDANCE",
+        "MATERIAL_CORPORATE_EVENT",
+        "REFERENCE_EXPIRY"
+      ],
+      "valuation_model": {
+        "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
+        "denominator": 4.28,
+        "currency": "USD",
+        "share_basis": "listed_security",
+        "normalization_bridge": {
+          "formula": "(4.26 + 4.30) / 2",
+          "limitations": "Issuer non-GAAP guidance for existing consolidated group; no unclosed acquisition uplift."
+        },
+        "denominator_source": [
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results"
+        ],
+        "fair_range": [
+          10.967922434785155,
+          20.72128219980715
+        ],
+        "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+        "fair_range_rationale": "Explicit Onecool scenarios, independent of market price.",
+        "fair_range_sources": [
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+          "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+        ],
+        "scenarios": [
+          {
+            "name": "conservative",
+            "years": 5,
+            "growth": 0.1,
+            "required_return": 0.12,
+            "terminal_growth": 0.025,
+            "cash_conversion": 0.65,
+            "terminal_cash_conversion": 0.8
+          },
+          {
+            "name": "base",
+            "years": 5,
+            "growth": 0.16,
+            "required_return": 0.1,
+            "terminal_growth": 0.03,
+            "cash_conversion": 0.75,
+            "terminal_cash_conversion": 0.85
+          }
+        ],
+        "policy_version": "onecool_equity_screen_v1"
+      }
     }
   }
 }
