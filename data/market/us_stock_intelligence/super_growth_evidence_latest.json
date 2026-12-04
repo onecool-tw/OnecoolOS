@@ -4840,10 +4840,85 @@
       "symbol": "PANW",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-03",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-03",
+          "valid_through": "2026-12-03",
+          "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
+          "inputs": {
+            "price": 461.9100036621094,
+            "denominator": 4.28,
+            "multiple": 107.9228980518947,
+            "fair_range": [
+              10.967922434785155,
+              20.72128219980715
+            ]
+          },
+          "rationale": "FY27 公司非GAAP EPS 指引4.26–4.30，採中點，已反映現有合併集團；不加入未完成收購貢獻。五年現金轉換情境反映股票薪酬與整合風險，區間為 Onecool 研究假設。",
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://finance.yahoo.com/quote/PANW/history/"
+          ],
+          "scenarios": [
+            {
+              "years": 5,
+              "growth": 0.1,
+              "required_return": 0.12,
+              "terminal_growth": 0.025,
+              "cash_conversion": 0.65,
+              "terminal_cash_conversion": 0.8
+            },
+            {
+              "years": 5,
+              "growth": 0.16,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.75,
+              "terminal_cash_conversion": 0.85
+            }
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PANW",
+            "as_of": "2026-12-03",
+            "url": "https://finance.yahoo.com/quote/PANW/history/"
+          }
+        },
+        "competitive_advantage": {
+          "status": "PASS",
+          "as_of": "2026-11-18",
+          "rationale": "整合網路、雲端與身分安全，次世代資安 ARR 97.3 億美元，支持跨產品銷售與平台規模。",
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+          ]
+        },
+        "structural_growth_runway": {
+          "status": "PASS",
+          "as_of": "2026-11-18",
+          "rationale": "季度營收增39%、RPO增35%；包含併購影響，不把報表增幅直接當成長期有機成長。",
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+          ]
+        },
+        "financial_quality": {
+          "status": "PASS",
+          "as_of": "2026-11-18",
+          "rationale": "當季營運現金流19.29億美元、資本支出0.87億；GAAP淨利含一次性稅務影響，且股票薪酬顯著。",
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+          ]
+        },
+        "business_risk_and_governance": {
+          "status": "PASS",
+          "as_of": "2026-11-18",
+          "rationale": "CyberArk 整合、Applied Compute 擬收購、股票薪酬及稅務波動為主要風險；現有公開資料未否決研究資格。",
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+          ]
         }
       },
       "valuation_input_collection": {
@@ -4875,7 +4950,11 @@
         "price_sha256": "5fc5e0951e4a927620b038a7fc819c2c08f9e4adf214af52d9bb72a9ba61aa32",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
-      }
+      },
+      "company_name": "Palo Alto Networks, Inc.",
+      "sector": "Technology",
+      "industry": "Cybersecurity",
+      "as_of": "2026-11-18"
     }
   ],
   "valuation_models_reviewed_at": "2026-11-21T04:05:00+00:00"
