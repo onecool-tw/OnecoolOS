@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-04",
-  "generated_at": "2026-12-04T19:00:50+08:00",
+  "generated_at": "2026-12-04T19:19:50+08:00",
   "execution_slot": "19:00_RECOVERY",
-  "execution_status": "PARTIAL",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
   "writeback_status": "VERIFIED",
-  "delivery_evidence_sha256": "470cecc4c82b7ef61bb4d8c01b87caa0b7afec104268574b350fdd569793dfa9",
-  "snapshot_sha256": "1d8a35c94057be4e2d9ea8bf81d04bd92a139adb744a0118d78a4d0b9f8e943b",
+  "delivery_evidence_sha256": "231f85e0fff580bc3588a16d54bfc04af3f22b87122faf4c35b7fe5919b3be04",
+  "snapshot_sha256": "f2d2d32484f443df7ac300fb78787780c69152e2b0d76babc2399ce3dee07320",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-04T19:19:50+08:00",
+      "evidence_sha256": "422fb2f7b1bcff05c3f39e4bd70380e00f562d5b803751ef168de409dc77a87f"
     },
     "artifact": {
       "status": "DELIVERED",
-      "observed_at": "2026-12-04T19:00:50+08:00",
-      "evidence_sha256": "8d6fbe7533676b9be8601b8375837bf93f012278da2db3007f166c4ba71b5134"
+      "observed_at": "2026-12-04T19:19:50+08:00",
+      "evidence_sha256": "3112fece9e1e9138cc31959c4066b82a8a6d95617a77bc6e9d436a3984e38139"
     }
   },
   "data_as_of": {
@@ -30,7 +30,7 @@
     "screen": "2026-12-04",
     "pressure": "2026-12-04",
     "dashboard_asia": "2026-12-04",
-    "snapshot_asia": "2026-12-03",
+    "snapshot_asia": "2026-12-04",
     "margin": "2026-12-03"
   },
   "completed_steps": [
@@ -39,15 +39,13 @@
     "FORMAL_PRESSURE_REUSED_AND_READ_BACK",
     "OWNER_REPORT_READBACK_VERIFIED",
     "PRIVATE_CHECKPOINT_READBACK_VERIFIED",
-    "ASIA_SCOPE_READY"
+    "ASIA_SCOPE_READY",
+    "FINAL_SNAPSHOT_VALIDATED",
+    "FINAL_EMAIL_DELIVERED"
   ],
-  "failed_steps": [
-    "SNAPSHOT_ASIA_CTA_AS_OF_MISMATCH"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "FINAL_SNAPSHOT_VALIDATION",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY",
     "CONVERSATION_OBSERVATION"
   ],
-  "next_action": "VERIFY_FINAL_CONTEXT_PUBLICATION_BEFORE_EMAIL"
+  "next_action": "CONVERSATION_OBSERVATION_ONLY"
 }
