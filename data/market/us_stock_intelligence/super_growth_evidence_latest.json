@@ -4840,10 +4840,66 @@
       "symbol": "PANW",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-03",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-03",
+          "valid_through": "2026-12-03",
+          "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
+          "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PANW",
+            "as_of": "2026-12-03",
+            "url": "https://finance.yahoo.com/quote/PANW/history/"
+          },
+          "denominator_source": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results"
+          ],
+          "fair_range_rationale": "Explicit Onecool scenarios, independent of market price.",
+          "fair_range_sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "normalization_bridge": {
+            "formula": "(4.26 + 4.30) / 2",
+            "limitations": "Issuer non-GAAP guidance for existing consolidated group; no unclosed acquisition uplift."
+          },
+          "policy_version": "onecool_equity_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.1,
+              "required_return": 0.12,
+              "terminal_growth": 0.025,
+              "cash_conversion": 0.65,
+              "terminal_cash_conversion": 0.8
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.16,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.75,
+              "terminal_cash_conversion": 0.85
+            }
+          ],
+          "research_grade": "REVIEWED_MODEL",
+          "inputs": {
+            "price": 461.9100036621094,
+            "denominator": 4.28,
+            "multiple": 107.9228980518947,
+            "fair_range": [
+              10.967922434785155,
+              20.72128219980715
+            ]
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -4884,21 +4940,17 @@
       },
       "valuation_input_collection": {
         "as_of": "2026-12-03",
-        "status": "PARTIAL",
-        "gaps": [
-          "VALUATION_ASSUMPTION_AUTHORITY_MISSING",
-          "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
-        ],
+        "status": "COMPLETE",
+        "gaps": [],
         "price_basis": "adjusted_close",
         "inputs": {
           "adjusted_close": 461.9100036621094
         },
         "sources": [
           "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
-          "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md",
-          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json"
+          "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
         ],
-        "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+        "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "PANW",
@@ -4912,8 +4964,8 @@
           "provider": "yahoo_finance_adjusted_batch"
         },
         "price_sha256": "5fc5e0951e4a927620b038a7fc819c2c08f9e4adf214af52d9bb72a9ba61aa32",
-        "official_reference_status": "REJECTED",
-        "fundamental_fetch_status": "FETCH_FAILED",
+        "official_reference_status": "VERIFIED",
+        "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
         "company_name": "Palo Alto Networks, Inc.",
         "official_reference": {
           "symbol": "PANW",
@@ -4978,10 +5030,10 @@
                 "terminal_cash_conversion": 0.85
               }
             ],
-            "policy_version": "onecool_equity_screen_v1"
+            "policy_version": "onecool_equity_screen_v1",
+            "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE"
           }
-        },
-        "fetch_error_type": "HTTPError"
+        }
       },
       "company_name": "Palo Alto Networks, Inc.",
       "sector": "Technology",

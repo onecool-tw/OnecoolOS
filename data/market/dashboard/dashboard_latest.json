@@ -1,10 +1,10 @@
 {
   "schema_version": "1.9",
   "module": "Onecool Market Dashboard",
-  "generated_at": "2026-12-04T06:29:36.857813+00:00",
+  "generated_at": "2026-12-04T06:31:15.461074+00:00",
   "expected_as_of": "2026-12-03",
   "data_status": "READY",
-  "last_successful_update_at": "2026-12-04T06:29:36.857813+00:00",
+  "last_successful_update_at": "2026-12-04T06:31:15.461074+00:00",
   "index_cta_basis": {
     "method": "ETF/index proxies; shared CTA engine",
     "mappings": {
@@ -1155,7 +1155,7 @@
         "trigger": "維持突破區且成交量至少為50日均量1.5倍",
         "formal_breakout": true,
         "super_growth_bucket": "B",
-        "super_growth_reason": "VALUATION_INPUTS_UNAVAILABLE_OR_STALE",
+        "super_growth_reason": "VALUATION_ABOVE_DISCIPLINED_RANGE",
         "quality_gate_status": {
           "competitive_advantage": {
             "status": "PASS",
@@ -1230,25 +1230,35 @@
             "inputs": {}
           },
           "valuation": {
-            "status": "UNKNOWN",
+            "status": "FAIL",
             "as_of": "2026-12-03",
-            "rationale": "Current-session valuation model not yet validated.",
-            "sources": [],
-            "data_gap": "MISSING_SOURCE_BACKED_VALUATION_ASSESSMENT",
+            "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "data_gap": null,
             "validation_errors": [],
-            "method": null,
-            "price_as_of": null,
-            "valid_through": null,
-            "inputs": {}
+            "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
+            "price_as_of": "2026-12-03",
+            "valid_through": "2026-12-03",
+            "inputs": {
+              "price": 461.9100036621094,
+              "denominator": 4.28,
+              "multiple": 107.9228980518947,
+              "fair_range": [
+                10.967922434785155,
+                20.72128219980715
+              ]
+            }
           }
         },
         "evidence_coverage": "PARTIAL",
         "missing_evidence": [
-          "circle_of_competence",
-          "valuation"
+          "circle_of_competence"
         ],
         "quality_data_gaps": {},
-        "valuation_posture": "UNRESOLVED_WITH_SPECIFIC_GAP",
+        "valuation_posture": "ABOVE_DISCIPLINED_RANGE",
         "cyclical_review_required": false,
         "evidence_as_of": "2026-11-18",
         "manual_confirmation_required": [
@@ -1257,24 +1267,20 @@
         "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
         "decision_authority": "RESEARCH_QUALITY_ONLY",
         "quality_gate_application": "FORMAL_NEW_CANDIDATE_RESEARCH_GATE",
-        "action_eligibility": "RESEARCH_ONLY_VALUATION_DATA_GAP",
+        "action_eligibility": "RESEARCH_ONLY_VALUATION_TOO_HIGH",
         "valuation_input_collection": {
           "as_of": "2026-12-03",
-          "status": "PARTIAL",
-          "gaps": [
-            "VALUATION_ASSUMPTION_AUTHORITY_MISSING",
-            "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
-          ],
+          "status": "COMPLETE",
+          "gaps": [],
           "price_basis": "adjusted_close",
           "inputs": {
             "adjusted_close": 461.9100036621094
           },
           "sources": [
             "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
-            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md",
-            "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json"
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
           ],
-          "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+          "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
           "price_source": {
             "provider": "yahoo_finance_adjusted_batch",
             "symbol": "PANW",
@@ -1288,8 +1294,8 @@
             "provider": "yahoo_finance_adjusted_batch"
           },
           "price_sha256": "5fc5e0951e4a927620b038a7fc819c2c08f9e4adf214af52d9bb72a9ba61aa32",
-          "official_reference_status": "REJECTED",
-          "fundamental_fetch_status": "FETCH_FAILED",
+          "official_reference_status": "VERIFIED",
+          "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
           "company_name": "Palo Alto Networks, Inc.",
           "official_reference": {
             "symbol": "PANW",
@@ -1354,10 +1360,10 @@
                   "terminal_cash_conversion": 0.85
                 }
               ],
-              "policy_version": "onecool_equity_screen_v1"
+              "policy_version": "onecool_equity_screen_v1",
+              "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE"
             }
-          },
-          "fetch_error_type": "HTTPError"
+          }
         },
         "lynch_research": {
           "version": "onecool_lynch_research_v1",
@@ -1426,6 +1432,16 @@
                 "sources": [
                   "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
                   "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+                ]
+              },
+              {
+                "field": "valuation",
+                "value": "FAIL",
+                "as_of": "2026-12-03",
+                "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+                "sources": [
+                  "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                  "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
                 ]
               }
             ],
