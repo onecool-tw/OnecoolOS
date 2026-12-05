@@ -17,22 +17,22 @@
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
-      "sha256": "1d7fdb6b5aa3aa4eb7d94755d49748c4031bcc2d94aa73878536996e7022dc00"
+      "sha256": "0acf3f7bbe5fcc3e8a44e6577c68b4329aee4e6024f8bbf80337d68ce42268bf"
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "5154a08529e26d60991335e07a79353ff7e963dfbd24bc3416f5617c9187cf66"
+      "sha256": "b83fbba6373b31fc38c84e578c49c7f194dfa688a249da65be0695d0315928d7"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "be10d73d72d9cd4ea24fe99b87d9ef6293ac8e199b0b91a44dbd32d2ee9a8cdc"
+      "sha256": "ca98b424a8a94611772e8012fbdb19e607f867a1c63aab43cbed91ec5b5428c6"
     }
   },
   "source_generated_at": {
     "dashboard": "2026-12-05T03:43:55.151083+00:00",
     "screen": null,
-    "cta": "2026-12-05T03:47:38.684456+00:00",
-    "context": "2026-12-05T03:48:22.263636+00:00"
+    "cta": "2026-12-05T03:50:58.811967+00:00",
+    "context": "2026-12-05T03:51:04.323837+00:00"
   },
   "screen_as_of": "2026-12-04",
   "display_status": "CURRENT",
@@ -97,10 +97,8 @@
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "MARKET_PRESSURE_INPUTS_NOT_READY"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
@@ -118,30 +116,41 @@
     "consumer_rule": "STALE_OR_UNKNOWN_ASIA_CTA_BLOCKS_FINAL_EMAIL"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-04",
-    "issues": [
-      "margin_fetch_failed",
-      "margin_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-05T03:47:29.323473+00:00",
+    "generated_at": "2026-12-05T03:50:47.479480+00:00",
     "requested_as_of": "2026-12-04",
-    "status": "UPDATE_INCOMPLETE",
-    "attempts_used": 3,
-    "issues": [
-      "margin:FETCH_FAILED"
-    ],
+    "status": "READY",
+    "attempts_used": 1,
+    "issues": [],
     "sources": {
       "margin": {
-        "status": "FETCH_FAILED",
-        "as_of": null,
-        "metrics": {},
-        "error": "RemoteDisconnected",
+        "status": "VERIFIED",
+        "as_of": "2026-12-04",
+        "metrics": {
+          "融資(交易單位)": {
+            "previous": 8595096.0,
+            "current": 8479722.0,
+            "change": -115374.0
+          },
+          "融券(交易單位)": {
+            "previous": 206446.0,
+            "current": 211508.0,
+            "change": 5062.0
+          },
+          "融資金額(仟元)": {
+            "previous": 437891989.0,
+            "current": 436981120.0,
+            "change": -910869.0
+          }
+        },
+        "error": null,
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261204&selectType=MS&response=json"
       },
       "volatility": {
