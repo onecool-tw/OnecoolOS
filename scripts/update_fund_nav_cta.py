@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
@@ -120,9 +121,18 @@ def update(
             "No valid existing NAV history for: " + ", ".join(missing_history)
         )
 
+    timestamp = generated_at or datetime.now(timezone.utc).isoformat()
+    report_date = datetime.fromisoformat(timestamp).astimezone(ZoneInfo("Asia/Taipei")).date()
+    target = report_date - timedelta(days=(report_date.weekday() - 4) % 7 or 7)
+    calendar_path = root / "config" / "fund_week_nav_exceptions.json"
+    calendar = json.loads(calendar_path.read_text(encoding="utf-8")) if calendar_path.exists() else {}
+
     results = []
     for fund_code, (_, benchmark, _) in FUND_WATCHLIST.items():
         auxiliary_symbol = AUXILIARY_SYMBOLS.get(fund_code)
+        exception = calendar.get(fund_code, {}).get(target.isoformat())
+        if exception and not exception.get("evidence"):
+            raise ValueError("A shortened valuation week requires source evidence")
         results.append(
             calculate_fund_cta(
                 fund_code,
@@ -131,6 +141,8 @@ def update(
                     benchmark_records.get(benchmark) or {}
                 ).get("cta"),
                 auxiliary_signal=benchmark_records.get(auxiliary_symbol or ""),
+                report_date=report_date,
+                expected_week_nav_date=date.fromisoformat(exception["nav_date"]) if exception else None,
             )
         )
 
@@ -143,7 +155,11 @@ def update(
     payload = fund_cta_payload(results)
     for item in payload["results"]:
         item["nav_refresh"] = refresh_by_fund[item["fund_code"]]
-    payload["generated_at"] = generated_at or datetime.now(timezone.utc).isoformat()
+        weekly_nav = item.get("weekly_nav") or {}
+        cross = item.get("weekly_cross") or {}
+        if weekly_nav.get("allows_new_weekly_action") and cross.get("cross_status") in {"GOLDEN", "DEATH"}:
+            weekly_nav["event_id"] = f"{item['fund_code']}:{cross['last_cross_date']}:{cross['cross_status']}"
+    payload["generated_at"] = timestamp
     payload["update_mode"] = "DAILY_NAV_CTA_ONLY"
     payload["nav_provider"] = (
         "Anue Fund public NavHIS; MoneyDJ verified append-only fallback"

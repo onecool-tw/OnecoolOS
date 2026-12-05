@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+from datetime import date, timedelta
 from typing import Any, Iterable
 
 from onecool_os.market.etf_cta import (
@@ -42,6 +43,7 @@ class FundCTAResult:
     auxiliary_cta: str | None = None
     auxiliary_alignment: str = "not_applicable"
     auxiliary_visibility: str = "HIDE"
+    weekly_nav: dict[str, Any] | None = None
     auxiliary_reason: str = "No auxiliary confirmation configured."
 
 
@@ -51,6 +53,8 @@ def calculate_fund_cta(
     *,
     benchmark_cta: str | None = None,
     auxiliary_signal: dict[str, Any] | None = None,
+    report_date: date | None = None,
+    expected_week_nav_date: date | None = None,
 ) -> FundCTAResult:
     """Calculate a fund NAV CTA with the exact shared CTA implementation."""
 
@@ -70,11 +74,40 @@ def calculate_fund_cta(
         )
         for item in navs
     ]
+    cutoff = None
+    weekly_nav = None
+    if report_date is not None:
+        friday = report_date - timedelta(days=(report_date.weekday() - 4) % 7 or 7)
+        expected = expected_week_nav_date or friday
+        if not friday - timedelta(days=4) <= expected <= friday:
+            raise ValueError("Expected weekly NAV must belong to the target valuation week")
+        ready = any(item.nav_date == expected for item in navs)
+        if expected != friday and any(expected < item.nav_date <= friday for item in navs):
+            # A NAV contradicts the shortened-week exception: use the default.
+            expected = friday
+            ready = any(item.nav_date == friday for item in navs)
+        cutoff = expected if ready else friday - timedelta(days=7)
+        # If consecutive weeks are delayed, a midweek NAV is not evidence
+        # that an earlier week was complete. Find the last confirmed Friday.
+        if not ready:
+            cutoff = next((item.nav_date for item in reversed(navs)
+                           if item.nav_date <= cutoff and item.nav_date.weekday() == 4),
+                          date.min)
+        adopted = next((item.nav_date.isoformat() for item in reversed(navs)
+                        if item.nav_date <= cutoff), None)
+        weekly_nav = {
+            "status": "COMPLETE" if ready else "PENDING",
+            "expected_nav_date": expected.isoformat(),
+            "used_nav_date": adopted,
+            "allows_new_weekly_action": ready,
+        }
+
     try:
         cta = calculate_cta(
             fund_code,
             bars,
-            exclude_incomplete_latest_week=True,
+            exclude_incomplete_latest_week=report_date is None,
+            weekly_cutoff=cutoff,
         )
     except ETFCTAError as exc:
         auxiliary = classify_auxiliary_confirmation(
@@ -98,6 +131,7 @@ def calculate_fund_cta(
             benchmark_cta=benchmark_cta,
             technical_conclusion="UNKNOWN",
             dca_action="DATA_REVIEW",
+            weekly_nav=weekly_nav,
             **auxiliary,
         )
 
@@ -124,7 +158,12 @@ def calculate_fund_cta(
         daily_cross=cta.daily_cross,
         weekly_cross=cta.weekly_cross,
         technical_conclusion=technical_conclusion(benchmark_cta, cta.cta),
-        dca_action=dca_action(cta.cta, cta.daily_cross, cta.weekly_cross),
+        dca_action=dca_action(
+            cta.cta, cta.daily_cross,
+            replace(cta.weekly_cross, cross_status="NONE")
+            if weekly_nav and weekly_nav["status"] == "PENDING" else cta.weekly_cross,
+        ),
+        weekly_nav=weekly_nav,
         **auxiliary,
     )
 
