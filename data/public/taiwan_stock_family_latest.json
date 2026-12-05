@@ -13,26 +13,26 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "0db4448d97fd25c2594329df50934f6e98e8043c5a4be098e886916a67dc343d"
+      "sha256": "370e83b0a7464c49d2c6fdf87d31d3122058fa3ad9e93f61174a250df6c3b93f"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
-      "sha256": "c34b68e567df7783911b2784240e5e3d068d2bd3894d7a730122d4094cec5d91"
+      "sha256": "1d7fdb6b5aa3aa4eb7d94755d49748c4031bcc2d94aa73878536996e7022dc00"
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "93147664dc3f5734d6eb08523a64a2b7d3d897dd5436c45dcb6b00db3787ffb7"
+      "sha256": "5154a08529e26d60991335e07a79353ff7e963dfbd24bc3416f5617c9187cf66"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "886aa94bab8644472b121295bd43cfccebe2cff0c82da2a9c450580e593f7b08"
+      "sha256": "be10d73d72d9cd4ea24fe99b87d9ef6293ac8e199b0b91a44dbd32d2ee9a8cdc"
     }
   },
   "source_generated_at": {
-    "dashboard": "2026-12-04T11:33:05.038698+00:00",
+    "dashboard": "2026-12-05T03:43:55.151083+00:00",
     "screen": null,
-    "cta": "2026-12-04T17:06:54.079843+00:00",
-    "context": "2026-12-04T17:06:58.394098+00:00"
+    "cta": "2026-12-05T03:47:38.684456+00:00",
+    "context": "2026-12-05T03:48:22.263636+00:00"
   },
   "screen_as_of": "2026-12-04",
   "display_status": "CURRENT",
@@ -97,8 +97,10 @@
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "READY",
-    "issues": [],
+    "status": "UPDATE_INCOMPLETE",
+    "issues": [
+      "MARKET_PRESSURE_INPUTS_NOT_READY"
+    ],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
@@ -116,41 +118,30 @@
     "consumer_rule": "STALE_OR_UNKNOWN_ASIA_CTA_BLOCKS_FINAL_EMAIL"
   },
   "market_pressure_input_readiness": {
-    "status": "READY",
+    "status": "UPDATE_INCOMPLETE",
     "expected_as_of": "2026-12-04",
-    "issues": [],
+    "issues": [
+      "margin_fetch_failed",
+      "margin_not_current"
+    ],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-04T17:06:40.016911+00:00",
+    "generated_at": "2026-12-05T03:47:29.323473+00:00",
     "requested_as_of": "2026-12-04",
-    "status": "READY",
-    "attempts_used": 1,
-    "issues": [],
+    "status": "UPDATE_INCOMPLETE",
+    "attempts_used": 3,
+    "issues": [
+      "margin:FETCH_FAILED"
+    ],
     "sources": {
       "margin": {
-        "status": "VERIFIED",
-        "as_of": "2026-12-04",
-        "metrics": {
-          "融資(交易單位)": {
-            "previous": 8595096.0,
-            "current": 8479722.0,
-            "change": -115374.0
-          },
-          "融券(交易單位)": {
-            "previous": 206446.0,
-            "current": 211508.0,
-            "change": 5062.0
-          },
-          "融資金額(仟元)": {
-            "previous": 437891989.0,
-            "current": 436981120.0,
-            "change": -910869.0
-          }
-        },
-        "error": null,
+        "status": "FETCH_FAILED",
+        "as_of": null,
+        "metrics": {},
+        "error": "RemoteDisconnected",
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261204&selectType=MS&response=json"
       },
       "volatility": {
@@ -214,7 +205,7 @@
         "status": "NORMAL",
         "label": "正常",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-03T21:42:09.868328+00:00",
+        "observed_at": "2026-12-05T03:47:41.383734+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2408&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "61d1e7b93cade308b71e45ef02278857f8b3bc27c1586fadac4329f999a32e4e",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -494,7 +485,7 @@
         "status": "REVIEW",
         "label": "需留意",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-03T21:42:09.868328+00:00",
+        "observed_at": "2026-12-05T03:47:41.383734+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "1dc516a8ef0e8f4ae3522612ef3e044395fe1e808e3bcca1509d9c16cc2e6daf",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -776,7 +767,7 @@
         "status": "REVIEW",
         "label": "需留意",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-03T21:42:09.868328+00:00",
+        "observed_at": "2026-12-05T03:47:41.383734+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2317&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "e36c31ebf16711b7e002489bf8d2c6f16211dfb208a50bb790c29293e7a0e1c4",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -1331,7 +1322,7 @@
         "status": "REVIEW",
         "label": "需留意",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-03T21:42:09.868328+00:00",
+        "observed_at": "2026-12-05T03:47:41.383734+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2603&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "dfd22bead21f76773553dac689ed1a6b59a5df20be1ee6efaa01467a11c38863",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
