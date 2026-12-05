@@ -448,6 +448,7 @@ def calculate_cta(
     *,
     required_weekly_close_weekday: int | None = None,
     exclude_incomplete_latest_week: bool = False,
+    weekly_cutoff: date | None = None,
 ) -> CTAResult:
     """Calculate the fixed Onecool CTA rule from adjusted closes."""
 
@@ -458,7 +459,7 @@ def calculate_cta(
         raise ETFCTAError(f"{symbol} history contains unadjusted observations.")
     closes = [float(bar.adjusted_close) for bar in history]
     weekly_points = _weekly_last_points(
-        history,
+        [bar for bar in history if weekly_cutoff is None or bar.trading_date <= weekly_cutoff],
         required_close_weekday=required_weekly_close_weekday,
     )
     if (
