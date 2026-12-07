@@ -166,6 +166,12 @@ def _normalize_official_ir_text(text: str) -> str:
         r"(Powered By Q4 Inc\.?)\s+\d+(?:\.\d+){2,}",
         r"\1", normalized, flags=re.IGNORECASE,
     )
+    # NVIDIA's email-alert accessibility widget sometimes inserts a standalone
+    # asterisk after its verification instructions. Preserve all issuer text.
+    normalized = re.sub(
+        r"(the code shown above\.) \* (?=Email Alert Sign Up\b)",
+        r"\1 ", normalized,
+    )
     return normalized.strip()
 
 
