@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-06T16:52:12.392395+00:00",
+  "generated_at": "2026-12-07T03:35:13.537237+00:00",
   "taipei_date": "2026-12-07",
   "status": "BLOCKED",
   "scope_status": {
@@ -79,9 +79,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 19,
+    "ready": 18,
     "partial": 1,
-    "blocked": 1
+    "blocked": 2
   },
   "modules": [
     {
@@ -105,7 +105,7 @@
       "scope": "morning",
       "critical": true,
       "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2026-12-05 through 2026-12-05",
+      "reason": "BTC date/CTA missing or invalid; expected 2026-12-06 through 2026-12-06",
       "observed_as_of": "2026-12-04",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -162,11 +162,11 @@
       "label": "Fund NAV CTA",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
-      "observed_as_of": "2026-12-04",
+      "status": "BLOCKED",
+      "reason": "generation timestamp missing, invalid or older than scheduled date 2026-12-07",
+      "observed_as_of": "2026-12-05",
       "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": false,
+      "retryable": true,
       "impacted_reports": [
         "基金日報",
         "基金週報"
@@ -389,9 +389,24 @@
       "scope": "morning",
       "critical": true,
       "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2026-12-05 through 2026-12-05",
+      "reason": "BTC date/CTA missing or invalid; expected 2026-12-06 through 2026-12-06",
       "observed_as_of": "2026-12-04",
       "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
+    },
+    {
+      "module_id": "fund_nav_cta",
+      "label": "Fund NAV CTA",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "generation timestamp missing, invalid or older than scheduled date 2026-12-07",
+      "observed_as_of": "2026-12-05",
+      "recovery_workflow": "update-fund-nav-cta.yml",
       "retryable": true,
       "impacted_reports": [
         "基金日報",
@@ -414,8 +429,9 @@
     }
   ],
   "recovery_workflows": [
+    "update-fund-nav-cta.yml",
     "update-market-dashboard.yml"
   ],
-  "issue_fingerprint": "8835ac32666a7f60d707094f0c07a30fee1895ce003839032e4bbbe6b42c281b",
+  "issue_fingerprint": "4399b1ac56fb3651b35dd6a3f918497cbaac1696f12a8e0590f03870eb91f439",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
