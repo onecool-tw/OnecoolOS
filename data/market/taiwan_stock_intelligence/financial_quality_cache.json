@@ -2504,7 +2504,7 @@
     "status": "NORMAL",
     "label": "正常",
     "as_of": "2026Q3",
-    "observed_at": "2026-12-05T03:47:41.383734+00:00",
+    "observed_at": "2026-12-07T09:57:57.671377+00:00",
     "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2408&SYEAR=2026&SSEASON=3&REPORT_ID=C",
     "source_sha256": "61d1e7b93cade308b71e45ef02278857f8b3bc27c1586fadac4329f999a32e4e",
     "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -2668,7 +2668,7 @@
     "status": "REVIEW",
     "label": "需留意",
     "as_of": "2026Q3",
-    "observed_at": "2026-12-05T03:47:41.383734+00:00",
+    "observed_at": "2026-12-07T09:57:57.671377+00:00",
     "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
     "source_sha256": "1dc516a8ef0e8f4ae3522612ef3e044395fe1e808e3bcca1509d9c16cc2e6daf",
     "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -3001,7 +3001,7 @@
     "status": "REVIEW",
     "label": "需留意",
     "as_of": "2026Q3",
-    "observed_at": "2026-12-05T10:20:02.690805+00:00",
+    "observed_at": "2026-12-07T09:57:57.671377+00:00",
     "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2357&SYEAR=2026&SSEASON=3&REPORT_ID=C",
     "source_sha256": "837d8ddb330a4d30dad2d5ebd9158f430fe3b61b6f9af52c6453f851f8d94e3c",
     "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -3505,7 +3505,7 @@
     "status": "REVIEW",
     "label": "需留意",
     "as_of": "2026Q3",
-    "observed_at": "2026-12-05T03:47:41.383734+00:00",
+    "observed_at": "2026-12-07T09:57:57.671377+00:00",
     "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2317&SYEAR=2026&SSEASON=3&REPORT_ID=C",
     "source_sha256": "e36c31ebf16711b7e002489bf8d2c6f16211dfb208a50bb790c29293e7a0e1c4",
     "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -3991,6 +3991,174 @@
       "revenue_yoy_pct": 101.25914660378932,
       "inventory_yoy_pct": 143.1167228098584,
       "trade_receivables_ex_related_yoy_pct": 119.73677445655836
+    },
+    "policy": "Research warnings only; normal means no configured warning, not an audit opinion.",
+    "reason": "營業現金流為負，需核對資金占用；平均資產／權益達3倍，ROE有明顯槓桿效果；存貨年增逾20%，且高於營收年增20個百分點",
+    "thresholds": {
+      "cashflow_to_profit_min": 0.5,
+      "equity_multiplier_max": 3,
+      "working_capital_growth_min_pct": 20,
+      "growth_gap_pp": 20
+    }
+  },
+  "6669:2026Q3": {
+    "version": "onecool_tw_financial_quality_v2",
+    "status": "REVIEW",
+    "label": "需留意",
+    "as_of": "2026Q3",
+    "observed_at": "2026-12-07T09:57:57.671377+00:00",
+    "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6669&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "source_sha256": "35b0cde8de462c78386c6d3445a87df256189c43ecb57d0f564615b36bb40b94",
+    "scope": "CONSOLIDATED_THREE_STATEMENTS",
+    "period_basis": "YEAR_TO_DATE",
+    "ranking_effect": "NONE",
+    "point_in_time_backtest_eligible": false,
+    "evidence": {
+      "profit": {
+        "concept": "ifrs-full:ProfitLoss",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "value": 52447797000.0,
+        "unit": "TWD",
+        "context_id": "From20260101To20260930"
+      },
+      "revenue": {
+        "concept": "ifrs-full:Revenue",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "value": 989278016000.0,
+        "unit": "TWD",
+        "context_id": "From20260101To20260930"
+      },
+      "operating_profit": {
+        "concept": "ifrs-full:ProfitLossFromOperatingActivities",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "value": 70126660000.0,
+        "unit": "TWD",
+        "context_id": "From20260101To20260930"
+      },
+      "nonoperating_profit": {
+        "concept": "tifrs-bsci-ci:NonoperatingIncomeAndExpenses",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "value": -2801894000.0,
+        "unit": "TWD",
+        "context_id": "From20260101To20260930"
+      },
+      "pretax_profit": {
+        "concept": "ifrs-full:ProfitLossBeforeTax",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "value": 67324766000.0,
+        "unit": "TWD",
+        "context_id": "From20260101To20260930"
+      },
+      "cashflow": {
+        "concept": "ifrs-full:CashFlowsFromUsedInOperatingActivities",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "value": -56840884000.0,
+        "unit": "TWD",
+        "context_id": "From20260101To20260930"
+      },
+      "prior_revenue": {
+        "concept": "ifrs-full:Revenue",
+        "start": "2025-01-01",
+        "end": "2025-09-30",
+        "value": 658222829000.0,
+        "unit": "TWD",
+        "context_id": "From20250101To20250930"
+      },
+      "assets": {
+        "concept": "ifrs-full:Assets",
+        "start": "",
+        "end": "2026-09-30",
+        "value": 689600265000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20260930"
+      },
+      "opening_assets": {
+        "concept": "ifrs-full:Assets",
+        "start": "",
+        "end": "2025-12-31",
+        "value": 338189324000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20251231"
+      },
+      "equity": {
+        "concept": "ifrs-full:Equity",
+        "start": "",
+        "end": "2026-09-30",
+        "value": 188025502000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20260930"
+      },
+      "opening_equity": {
+        "concept": "ifrs-full:Equity",
+        "start": "",
+        "end": "2025-12-31",
+        "value": 124652762000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20251231"
+      },
+      "liabilities": {
+        "concept": "ifrs-full:Liabilities",
+        "start": "",
+        "end": "2026-09-30",
+        "value": 501574763000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20260930"
+      },
+      "inventory": {
+        "concept": "ifrs-full:Inventories",
+        "start": "",
+        "end": "2026-09-30",
+        "value": 308423138000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20260930"
+      },
+      "prior_inventory": {
+        "concept": "ifrs-full:Inventories",
+        "start": "",
+        "end": "2025-09-30",
+        "value": 156424484000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20250930"
+      },
+      "receivables": {
+        "concept": "tifrs-bsci-ci:AccountsReceivableNet",
+        "start": "",
+        "end": "2026-09-30",
+        "value": 98129282000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20260930"
+      },
+      "prior_receivables": {
+        "concept": "tifrs-bsci-ci:AccountsReceivableNet",
+        "start": "",
+        "end": "2025-09-30",
+        "value": 73573069000.0,
+        "unit": "TWD",
+        "context_id": "AsOf20250930"
+      }
+    },
+    "missing_checks": [],
+    "flags": [
+      "NEGATIVE_OPERATING_CASHFLOW",
+      "HIGH_EQUITY_MULTIPLIER",
+      "INVENTORY_GROWTH"
+    ],
+    "metrics": {
+      "operating_cashflow_twd": -56840884000.0,
+      "cashflow_to_profit": -1.0837611349052467,
+      "consolidated_roe_ytd_pct": 33.54745310982026,
+      "consolidated_roa_ytd_pct": 10.205940507926277,
+      "average_equity_multiplier": 3.287051603305563,
+      "liabilities_to_assets_pct": 72.7341314174234,
+      "revenue_yoy_pct": 50.29530615079898,
+      "inventory_yoy_pct": 97.17062835252823,
+      "trade_receivables_ex_related_yoy_pct": 33.37663269150835
     },
     "policy": "Research warnings only; normal means no configured warning, not an audit opinion.",
     "reason": "營業現金流為負，需核對資金占用；平均資產／權益達3倍，ROE有明顯槓桿效果；存貨年增逾20%，且高於營收年增20個百分點",
