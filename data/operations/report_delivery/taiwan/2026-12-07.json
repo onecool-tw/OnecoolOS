@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-07",
-  "generated_at": "2026-12-07T18:06:30+08:00",
-  "execution_slot": "18:00_BACKGROUND",
-  "execution_status": "PARTIAL",
+  "generated_at": "2026-12-07T19:00:18+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "dc25637c29cd7070e40538d3e1ccff489764a2a8817ea0d2cb7b7fe8b9f40f55",
+  "writeback_status": "VERIFIED",
   "snapshot_sha256": "4b41514361e4dfc08f9be5a7226be9c908646286c54c0d7db620d57baf95e873",
+  "delivery_evidence_sha256": "0364b680c0922c9c3a4fd52b99e15512be95c5ed772476c84c33d04422517451",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-07T19:00:18+08:00",
+      "evidence_sha256": "2051e64a5a5c310bd71338fdf2f49b496859bc66f8848d386f610327a2c3c7ec"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-07T19:00:18+08:00",
+      "evidence_sha256": "96408febdc9811048ddae45c323b4644947d4a410bcf5a9e51f3d88068603337"
     }
   },
   "data_as_of": {
@@ -34,17 +34,14 @@
     "margin": "2026-12-04"
   },
   "completed_steps": [
-    "OFFICIAL_INPUTS_VERIFIED",
     "PRODUCER_STEPS_VERIFIED",
-    "PRESSURE_WRITEBACK_READBACK_VERIFIED",
-    "SNAPSHOT_CROSS_CHECK_VERIFIED",
-    "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
+    "FORMAL_PRESSURE_REUSED_AND_READ_BACK",
+    "FINAL_SNAPSHOT_VALIDATED",
+    "FINAL_ARTIFACT_READBACK_VERIFIED",
+    "FINAL_EMAIL_DELIVERED"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "FINAL_ARTIFACT_READBACK",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY",
     "CONVERSATION_OBSERVATION"
-  ],
-  "next_action": "REUSE_VERIFIED_CURRENT_PRESSURE_AND_FINALIZE_OWNER_ARTIFACT_BEFORE_EMAIL"
+  ]
 }
