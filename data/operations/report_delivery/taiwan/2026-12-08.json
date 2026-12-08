@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-08",
-  "generated_at": "2026-12-08T18:59:10+08:00",
+  "generated_at": "2026-12-08T19:02:05+08:00",
   "execution_slot": "19:00_RECOVERY",
-  "execution_status": "PARTIAL",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "a25e73e836bbe916c5937ea8a79a417e6d902f3a153d36da177d5512a18dcfea",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "784911909afd1abb6f020b6d55e3dba7555d5f7fd061076833474047f282f7c8",
   "snapshot_sha256": "50aff5252fa9c2ec598c3ab8fa5bcbe972e9a706b15c56f0880bb7a798a83af3",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-08T19:02:05+08:00",
+      "evidence_sha256": "3de36a070f843b17ed2ff5fe536e4f248798f036dcbb54ce4a0a1216a6635783"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-08T19:02:05+08:00",
+      "evidence_sha256": "dc6cff22dacf5fa117f492a48b7b32f47eddef27cfca3bd4d6067b5b28d2cb7d"
     }
   },
   "data_as_of": {
@@ -35,19 +35,18 @@
   },
   "completed_steps": [
     "OFFICIAL_INPUTS_VERIFIED",
-    "PRODUCER_ATTEMPTS_INSPECTED",
-    "PRESSURE_WRITEBACK_READBACK_VERIFIED",
-    "PRIVATE_CHECKPOINT_READBACK_VERIFIED",
-    "CURRENT_SCREEN_AND_BACKGROUND_CTA_PRODUCER_STEPS_VERIFIED",
-    "FINAL_SNAPSHOT_SSOT_FIELDS_VERIFIED"
+    "REUSED_SAME_SESSION_CURRENT_PRESSURE",
+    "DASHBOARD_SCREEN_AND_CANDIDATE_CTA_PRODUCER_STEPS_VERIFIED",
+    "ASIA_SCOPE_AND_REPORT_READINESS_VERIFIED",
+    "REGRESSION_BASELINE_VERIFIED",
+    "FINAL_SNAPSHOT_VERIFIED",
+    "ARTIFACT_SAVED_AND_READ_BACK",
+    "FINAL_EMAIL_DEDUP_AND_PROVIDER_ACK_VERIFIED",
+    "PRIVATE_EVIDENCE_READBACK_VERIFIED"
   ],
-  "failed_steps": [
-    "SYSTEM_HEALTH_ASIA_BLOCKED"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "REFRESH_SYSTEM_HEALTH",
-    "ARTIFACT_READBACK",
-    "FINAL_EMAIL_GATE"
+    "CONVERSATION_ACK_NOT_OBSERVABLE_BY_EXECUTOR"
   ],
-  "next_action": "VERIFY_HEALTH_AFTER_PRODUCER_RECOVERY_BEFORE_EMAIL"
+  "next_action": "OBSERVE_CONVERSATION_RECEIPT_IF_AVAILABLE_DO_NOT_RESEND"
 }
