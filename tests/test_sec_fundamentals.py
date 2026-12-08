@@ -178,3 +178,30 @@ def test_reviewed_issuer_exclusions_are_separate_from_expired_evidence():
     assert scan["coverage_status"] == "COMPLETE_WITH_VALIDATION_FAILURES"
     assert scan["data_validation_failed_symbols"] == ["SPOT"]
     assert next(row for row in reviewed["results"] if row["symbol"] == "SNDK")["period_end"] == "2026-07-03"
+
+
+def test_sec_stops_batch_after_three_consecutive_forbidden_responses(monkeypatch):
+    from urllib.error import HTTPError
+    from onecool_os.market import us_breakout_scan
+    from onecool_os.market.sec_fundamentals import fill_missing_fundamentals
+
+    monkeypatch.setattr(us_breakout_scan, "technical_confidence", lambda *_: (100, []))
+    calls = []
+
+    class Client:
+        def fetch_companyfacts(self, cik):
+            calls.append(cik)
+            raise HTTPError("https://data.sec.gov/", 403, "Forbidden", {}, None)
+
+    symbols = dict.fromkeys(("A", "B", "C", "D", "E"), [])
+    mapping = {s: str(i) for i, s in enumerate(symbols, 1)}
+    diagnostics = {}
+    fundamentals = {}
+    cache = {}
+    details = fill_missing_fundamentals(Client(), symbols, fundamentals,
+                                        "2026-12-07", cache, diagnostics, mapping)
+    assert calls == ["0000000001", "0000000002", "0000000003"]
+    assert all(details[s]["http_status"] == 403 for s in ("A", "B", "C"))
+    assert all(diagnostics[s] == "SEC_ACCESS_DENIED_BATCH_SKIPPED" for s in ("D", "E"))
+    assert all("http_status" not in details[s] for s in ("D", "E"))
+    assert not fundamentals and not cache

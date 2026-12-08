@@ -122,7 +122,13 @@ def fill_missing_fundamentals(client, histories, fundamentals, expected_as_of, c
     # from being published merely because multiple official requests collided.
     sleeper = getattr(client, 'sleeper', lambda _seconds: None)
     spacing = max(float(getattr(client, 'request_spacing_seconds', 0.0)), 0.0)
+    consecutive_denials = 0
     for symbol in (s for s in missing if s not in details):
+        if consecutive_denials >= 3:
+            diagnostics[symbol] = 'SEC_ACCESS_DENIED_BATCH_SKIPPED'
+            details[symbol] = {'status': 'SEC_ACCESS_DENIED_BATCH_SKIPPED',
+                               'reason': 'three consecutive SEC HTTP 403 responses'}
+            continue
         cik = str(mapping[symbol]).zfill(10)
         try:
             last_error = None
@@ -144,6 +150,7 @@ def fill_missing_fundamentals(client, histories, fundamentals, expected_as_of, c
                         continue
             if last_error is not None:
                 raise last_error
+            consecutive_denials = 0
             if int(facts['cik']) != int(cik):
                 raise ValueError('CIK mismatch')
             evidence, reason = extract_fundamentals(facts, expected_as_of)
@@ -165,6 +172,7 @@ def fill_missing_fundamentals(client, histories, fundamentals, expected_as_of, c
             cache.setdefault(symbol, {}).update(metrics=asdict(fundamental), fetched_as_of=expected_as_of, provider='SEC', sec_evidence=evidence)
             diagnostics[symbol] = 'SEC_VERIFIED'
         except Exception as exc:
+            consecutive_denials = consecutive_denials + 1 if getattr(exc, 'code', None) == 403 else 0
             diagnostics[symbol] = 'SEC_FETCH_FAILED'
             error_name = type(exc).__name__
             provider_error = str(exc)[:200] if error_name in {'AIRevolutionError', 'HTTPError'} else None
