@@ -7,41 +7,32 @@
     "taiwan_cta_dates": {
       "0050": "2026-12-09",
       "2330": "2026-12-09",
-      "2408": "2026-12-08",
-      "2344": "2026-12-08",
-      "2317": "2026-12-08",
-      "2357": "2026-12-08",
-      "2603": "2026-12-08"
+      "2408": "2026-12-09",
+      "2344": "2026-12-09",
+      "2317": "2026-12-09",
+      "2357": "2026-12-09",
+      "2603": "2026-12-09"
     },
     "issues": [
       "screen_not_current",
       "2408_price_not_current",
-      "2408_cta_not_current",
       "2344_price_not_current",
-      "2344_cta_not_current",
       "2317_price_not_current",
-      "2317_cta_not_current",
       "2357_price_not_current",
-      "2357_cta_not_current",
-      "2603_price_not_current",
-      "2603_cta_not_current"
+      "2603_price_not_current"
     ],
     "scope": "TAIWAN_PRICE_VALUATION_AND_CTA_ONLY",
     "consumer_rule": "INCOMPLETE_MEANS_NO_NEW_EXPOSURE_AND_NO_UNCHANGED_RANKING_CLAIM",
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-09",
-    "issues": [
-      "pressure_inputs_wrong_requested_date",
-      "margin_not_current",
-      "volatility_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "module": "Onecool Taiwan Stock Daily Context",
-  "generated_at": "2026-12-09T06:56:00.549313+00:00",
+  "generated_at": "2026-12-09T06:56:59.116870+00:00",
   "source_policy": "LATEST_SUCCESSFUL_SCREEN_WITH_EXPLICIT_DATE",
   "screen_as_of": "2026-12-08",
   "screen_business_day_lag": 1,
@@ -85,8 +76,8 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-08T22:02:15.346478+00:00",
-    "requested_as_of": "2026-12-08",
+    "generated_at": "2026-12-09T06:56:39.776454+00:00",
+    "requested_as_of": "2026-12-09",
     "status": "READY",
     "attempts_used": 1,
     "issues": [],
@@ -112,15 +103,18 @@
           }
         },
         "error": null,
+        "official_lag_accepted": true,
+        "availability_basis": "LATEST_OFFICIAL_BEFORE_SAME_DAY_PUBLICATION",
+        "requested_as_of": "2026-12-09",
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261208&selectType=MS&response=json"
       },
       "volatility": {
         "status": "VERIFIED",
-        "as_of": "2026-12-08",
-        "value": 43.41,
+        "as_of": "2026-12-09",
+        "value": 42.59,
         "value_basis": "LAST_1_MIN_AVG",
         "error": null,
-        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261208",
+        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261209",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
@@ -129,7 +123,7 @@
   "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
   "candidate_cta_cache": {
     "screen_as_of": "2026-12-08",
-    "generated_at": "2026-12-08T22:02:35.175060+00:00",
+    "generated_at": "2026-12-09T06:56:54.788906+00:00",
     "requested_count": 200,
     "coverage": {
       "current": 200,
@@ -438,14 +432,14 @@
       "individual_cta_required": true,
       "individual_cta": {
         "update_status": "CURRENT",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "state": "WEEKLY_BULLISH_DAILY_BULLISH",
         "cta": "HOLD",
         "reason": "Weekly golden trend is aging without a fresh daily cross.",
-        "source_data_as_of": "2026-12-08",
+        "source_data_as_of": "2026-12-09",
         "weekly_data_as_of": "2026-12-04",
-        "daily_50ma": 409.86,
-        "daily_200ma": 372.526219,
+        "daily_50ma": 405.85,
+        "daily_200ma": 372.730616,
         "weekly_30ma": 422.777389,
         "weekly_50ma": 347.54471,
         "daily_cross": {
@@ -453,8 +447,8 @@
           "cross_status": "NONE",
           "last_cross_status": "GOLDEN",
           "last_cross_date": "2025-06-06",
-          "periods_since_cross": 368,
-          "spread_pct": 10.021786,
+          "periods_since_cross": 369,
+          "spread_pct": 8.885609,
           "phase": "AGING"
         },
         "weekly_cross": {
@@ -466,7 +460,7 @@
           "spread_pct": 21.646907,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-08T22:02:35.175060+00:00",
+        "last_attempt_at": "2026-12-09T06:56:54.788906+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -758,14 +752,14 @@
       "individual_cta_required": true,
       "individual_cta": {
         "update_status": "CURRENT",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "state": "WEEKLY_BULLISH_DAILY_BEARISH",
         "cta": "WATCH",
         "reason": "Weekly golden trend remains, but daily trend weakened.",
-        "source_data_as_of": "2026-12-08",
+        "source_data_as_of": "2026-12-09",
         "weekly_data_as_of": "2026-12-04",
-        "daily_50ma": 139.438253,
-        "daily_200ma": 140.895625,
+        "daily_50ma": 138.230697,
+        "daily_200ma": 140.915602,
         "weekly_30ma": 156.349201,
         "weekly_50ma": 132.48256,
         "daily_cross": {
@@ -773,8 +767,8 @@
           "cross_status": "NONE",
           "last_cross_status": "DEATH",
           "last_cross_date": "2026-12-07",
-          "periods_since_cross": 1,
-          "spread_pct": -1.034362,
+          "periods_since_cross": 2,
+          "spread_pct": -1.905329,
           "phase": "CONFIRMED"
         },
         "weekly_cross": {
@@ -786,7 +780,7 @@
           "spread_pct": 18.01493,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-08T22:02:35.175060+00:00",
+        "last_attempt_at": "2026-12-09T06:56:54.788906+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -1073,24 +1067,24 @@
       "individual_cta_required": true,
       "individual_cta": {
         "update_status": "CURRENT",
-        "as_of": "2026-12-08",
-        "state": "WEEKLY_BULLISH_DAILY_BULLISH",
-        "cta": "HOLD",
-        "reason": "Weekly golden trend is aging without a fresh daily cross.",
-        "source_data_as_of": "2026-12-08",
+        "as_of": "2026-12-09",
+        "state": "WEEKLY_BULLISH_DAILY_BEARISH",
+        "cta": "WATCH",
+        "reason": "Weekly golden trend remains, but daily trend weakened.",
+        "source_data_as_of": "2026-12-09",
         "weekly_data_as_of": "2026-12-04",
-        "daily_50ma": 236.54,
-        "daily_200ma": 236.284665,
+        "daily_50ma": 235.73,
+        "daily_200ma": 236.301258,
         "weekly_30ma": 246.200507,
         "weekly_50ma": 233.204607,
         "daily_cross": {
-          "alignment": "GOLDEN",
-          "cross_status": "NONE",
-          "last_cross_status": "GOLDEN",
-          "last_cross_date": "2026-05-27",
-          "periods_since_cross": 133,
-          "spread_pct": 0.108063,
-          "phase": "AGING"
+          "alignment": "DEATH",
+          "cross_status": "DEATH",
+          "last_cross_status": "DEATH",
+          "last_cross_date": "2026-12-09",
+          "periods_since_cross": 0,
+          "spread_pct": -0.24175,
+          "phase": "NEW"
         },
         "weekly_cross": {
           "alignment": "GOLDEN",
@@ -1101,7 +1095,7 @@
           "spread_pct": 5.572746,
           "phase": "AGING"
         },
-        "last_attempt_at": "2026-12-08T22:02:35.175060+00:00",
+        "last_attempt_at": "2026-12-09T06:56:54.788906+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -1389,14 +1383,14 @@
       "individual_cta_required": true,
       "individual_cta": {
         "update_status": "CURRENT",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "state": "WEEKLY_BULLISH_DAILY_BULLISH",
         "cta": "BUY",
         "reason": "Weekly golden cross remains confirmed or active.",
-        "source_data_as_of": "2026-12-08",
+        "source_data_as_of": "2026-12-09",
         "weekly_data_as_of": "2026-12-04",
-        "daily_50ma": 894.52,
-        "daily_200ma": 749.0927,
+        "daily_50ma": 890.66,
+        "daily_200ma": 750.5536,
         "weekly_30ma": 834.748667,
         "weekly_50ma": 709.3788,
         "daily_cross": {
@@ -1404,8 +1398,8 @@
           "cross_status": "NONE",
           "last_cross_status": "GOLDEN",
           "last_cross_date": "2026-05-28",
-          "periods_since_cross": 132,
-          "spread_pct": 19.413792,
+          "periods_since_cross": 133,
+          "spread_pct": 18.667075,
           "phase": "AGING"
         },
         "weekly_cross": {
@@ -1417,7 +1411,7 @@
           "spread_pct": 17.67319,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-12-08T22:02:35.175060+00:00",
+        "last_attempt_at": "2026-12-09T06:56:54.788906+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
@@ -1710,14 +1704,14 @@
       "individual_cta_required": true,
       "individual_cta": {
         "update_status": "CURRENT",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "state": "WEEKLY_BULLISH_DAILY_BULLISH",
         "cta": "BUY",
         "reason": "Weekly golden cross remains confirmed or active.",
-        "source_data_as_of": "2026-12-08",
+        "source_data_as_of": "2026-12-09",
         "weekly_data_as_of": "2026-12-04",
-        "daily_50ma": 253.57,
-        "daily_200ma": 215.513197,
+        "daily_50ma": 253.97,
+        "daily_200ma": 215.963362,
         "weekly_30ma": 225.574187,
         "weekly_50ma": 208.612086,
         "daily_cross": {
@@ -1725,8 +1719,8 @@
           "cross_status": "NONE",
           "last_cross_status": "GOLDEN",
           "last_cross_date": "2026-03-12",
-          "periods_since_cross": 184,
-          "spread_pct": 17.658688,
+          "periods_since_cross": 185,
+          "spread_pct": 17.598651,
           "phase": "AGING"
         },
         "weekly_cross": {
@@ -1738,7 +1732,7 @@
           "spread_pct": 8.130929,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2026-12-08T22:02:35.175060+00:00",
+        "last_attempt_at": "2026-12-09T06:56:54.788906+00:00",
         "error": null
       },
       "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
