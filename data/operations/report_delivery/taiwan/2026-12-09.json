@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-09",
-  "generated_at": "2026-12-09T18:58:35+08:00",
+  "generated_at": "2026-12-09T19:00:53+08:00",
   "execution_slot": "19:00_RECOVERY",
-  "execution_status": "PARTIAL",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "e44148f4eb119ffbb3b63cb98168992c4b79fdfa203454c67146e78d1e3c8b4e",
-  "snapshot_sha256": "0ca2c73807e36bcd0871085188557b513a57445b1c3610e5f0801a56a393d9b5",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "43ff1b37cceb566ad0c1e3b2c893ee4c675649f8b59f51d2e29aa965a996a84b",
+  "snapshot_sha256": "946613944d6c84ce02d4fdab43dfd64f79451e62933d93e2764580ae314c5c34",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-09T19:00:53+08:00",
+      "evidence_sha256": "9bfd43d18edaef5f4213852aae5ab3cb7405d624f4b51a8eeccffdae1133c768"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-09T19:00:02+08:00",
+      "evidence_sha256": "d4e856b7418b304a4927a67d07b719a7242db4cee88ca9dde6b47befc2060596"
     }
   },
   "data_as_of": {
@@ -35,20 +35,18 @@
   },
   "completed_steps": [
     "OFFICIAL_MARKET_INPUTS_VERIFIED",
-    "DASHBOARD_AND_SCREEN_PRODUCER_STEPS_INSPECTED",
-    "VERIFIED_REGRESSION_BASELINE",
-    "PRESSURE_WRITEBACK_READBACK_VERIFIED",
-    "SNAPSHOT_PRESSURE_OBJECT_MATCH_VERIFIED",
-    "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
+    "REUSED_SAME_SESSION_CURRENT_PRESSURE",
+    "DASHBOARD_SCREEN_AND_CANDIDATE_CTA_PRODUCER_STEPS_VERIFIED",
+    "ASIA_SCOPE_AND_REPORT_READINESS_VERIFIED",
+    "REGRESSION_BASELINE_VERIFIED",
+    "FINAL_SNAPSHOT_VERIFIED",
+    "ARTIFACT_SAVED_AND_READ_BACK",
+    "FINAL_EMAIL_DEDUP_AND_PROVIDER_ACK_VERIFIED",
+    "PRIVATE_EVIDENCE_READBACK_VERIFIED"
   ],
-  "failed_steps": [
-    "SYSTEM_HEALTH_ASIA_NOT_READY"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "REFRESH_SYSTEM_HEALTH",
-    "VALIDATE_FINAL_SNAPSHOT",
-    "ARTIFACT_READBACK",
-    "FINAL_EMAIL_GATE"
+    "CONVERSATION_ACK_NOT_OBSERVABLE_BY_EXECUTOR"
   ],
-  "next_action": "VERIFY_HEALTH_AFTER_SCREEN_RECOVERY_BEFORE_EMAIL"
+  "next_action": "OBSERVE_CONVERSATION_RECEIPT_IF_AVAILABLE_DO_NOT_RESEND"
 }
