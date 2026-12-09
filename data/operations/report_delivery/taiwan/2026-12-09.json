@@ -1,8 +1,8 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-09",
-  "generated_at": "2026-12-09T18:08:10+08:00",
-  "execution_slot": "18:00_BACKGROUND",
+  "generated_at": "2026-12-09T18:58:35+08:00",
+  "execution_slot": "19:00_RECOVERY",
   "execution_status": "PARTIAL",
   "delivery_status": "PREPARED",
   "writeback_status": "UNKNOWN",
@@ -28,7 +28,7 @@
   "data_as_of": {
     "expected": "2026-12-09",
     "pressure": "2026-12-09",
-    "screen": "2026-12-08",
+    "screen": "2026-12-09",
     "japan_cta": "2026-12-09",
     "korea_cta": "2026-12-09",
     "margin": "2026-12-08"
@@ -42,15 +42,13 @@
     "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
   ],
   "failed_steps": [
-    "SCREEN_EXPECTED_AS_OF_MISMATCH",
-    "ASIA_SCOPE_NOT_READY",
-    "SNAPSHOT_NOT_READY"
+    "SYSTEM_HEALTH_ASIA_NOT_READY"
   ],
   "pending_steps": [
-    "VERIFY_LATEST_SCREEN_RECOVERY_AND_HEALTH",
-    "VERIFY_FINAL_SNAPSHOT",
-    "SAVE_AND_VERIFY_ARTIFACT",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY"
+    "REFRESH_SYSTEM_HEALTH",
+    "VALIDATE_FINAL_SNAPSHOT",
+    "ARTIFACT_READBACK",
+    "FINAL_EMAIL_GATE"
   ],
-  "next_action": "REUSE_CURRENT_PRESSURE_THEN_VERIFY_LATEST_SCREEN_RECOVERY_AND_SNAPSHOT"
+  "next_action": "VERIFY_HEALTH_AFTER_SCREEN_RECOVERY_BEFORE_EMAIL"
 }
