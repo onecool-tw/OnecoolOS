@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-10",
-  "generated_at": "2026-12-10T18:01:47+08:00",
-  "execution_slot": "18:00_BACKGROUND",
+  "generated_at": "2026-12-10T19:06:06+08:00",
+  "execution_slot": "19:00_RECOVERY",
   "execution_status": "PARTIAL",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "7c5ed97303648de422de04f10af47eeda1c7f0d6a54fb38bf2a471a1bbc2054c",
-  "snapshot_sha256": "9f59887b2cb61f466ddf1a8a3662c71ab5ada0b87c518717e9c7818b9254ff00",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": null,
+  "snapshot_sha256": "d4841265fc247ab896a510204e41ee57e8ac1f0cab7951fe192d733392a19a37",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -20,9 +20,9 @@
       "evidence_sha256": null
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-10T19:04:59+08:00",
+      "evidence_sha256": "44aa05bb19b16d8526d35338882677d9eaaf70534dfab8841a4e071980507c1e"
     }
   },
   "data_as_of": {
@@ -35,17 +35,19 @@
   },
   "completed_steps": [
     "OFFICIAL_MARKET_INPUTS_VERIFIED",
-    "SCREEN_AND_DASHBOARD_PRODUCER_STEPS_CHECKED",
-    "VERIFIED_REGRESSION_BASELINE",
-    "PRESSURE_WRITEBACK_READBACK_VERIFIED",
-    "SAME_DAY_SNAPSHOT_FIELDS_VERIFIED",
-    "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
+    "REUSED_CURRENT_PRESSURE",
+    "REQUIRED_PRODUCER_STEPS_VERIFIED",
+    "ASIA_AND_REPORT_READINESS_VERIFIED",
+    "REGRESSION_BASELINE_VERIFIED",
+    "FINAL_SNAPSHOT_VERIFIED",
+    "ARTIFACT_SAVED_AND_READ_BACK",
+    "FINAL_EMAIL_DEDUP_AND_PROVIDER_ACK_VERIFIED"
   ],
-  "failed_steps": [],
+  "failed_steps": [
+    "PRIVATE_EVIDENCE_READBACK_FAILED"
+  ],
   "pending_steps": [
-    "REVALIDATE_FINAL_SNAPSHOT_AND_WORKFLOW_STEPS",
-    "SAVE_AND_VERIFY_ARTIFACT",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY"
+    "CONVERSATION_ACK_NOT_OBSERVABLE_BY_EXECUTOR"
   ],
-  "next_action": "REUSE_CURRENT_PRESSURE_VERIFY_FINAL_GATES_AND_ARTIFACT_BEFORE_EMAIL"
+  "next_action": "OBSERVE_CONVERSATION_RECEIPT_IF_AVAILABLE_DO_NOT_RESEND"
 }
