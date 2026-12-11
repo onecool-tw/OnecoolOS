@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-11",
-  "generated_at": "2026-12-11T18:01:23+08:00",
+  "generated_at": "2026-12-11T18:08:20+08:00",
   "execution_slot": "18:00_BACKGROUND",
   "execution_status": "PARTIAL",
   "delivery_status": "PREPARED",
   "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": null,
-  "snapshot_sha256": null,
+  "delivery_evidence_sha256": "fa69556a730622a08f57ba8d79eeed0028cdd86a14a8d472694da7ab37fdb0d4",
+  "snapshot_sha256": "4dd4cc190088211b7188191e38e28c1582dc25e3bdeaebbf07eb210bf26b7fa0",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -27,22 +27,26 @@
   },
   "data_as_of": {
     "expected": "2026-12-11",
-    "pressure": "2026-12-10",
-    "screen": "2026-12-10",
+    "pressure": "2026-12-11",
+    "screen": "2026-12-11",
+    "japan_cta": "2026-12-11",
+    "korea_cta": "2026-12-11",
     "margin": "2026-12-10"
   },
   "completed_steps": [
-    "PRIOR_STATE_READ"
+    "OFFICIAL_MARKET_INPUTS_VERIFIED",
+    "SCREEN_RECOVERY_RETRY_SUCCEEDED",
+    "DASHBOARD_AND_SCREEN_PRODUCER_STEPS_CHECKED",
+    "VERIFIED_REGRESSION_BASELINE",
+    "PRESSURE_WRITEBACK_READBACK_VERIFIED",
+    "SAME_DAY_SNAPSHOT_FIELDS_VERIFIED",
+    "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
   ],
-  "failed_steps": [
-    "CURRENT_SESSION_OFFICIAL_VOLATILITY_CACHE_NOT_YET_AVAILABLE",
-    "SCREEN_EXPECTED_AS_OF_MISMATCH"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "VERIFY_LATEST_PRODUCER_RECOVERY",
-    "FORMAL_PRESSURE_WRITEBACK_AND_READBACK",
-    "SNAPSHOT_VALIDATION",
-    "ARTIFACT_AND_EMAIL"
+    "REVALIDATE_FINAL_SNAPSHOT_AND_WORKFLOW_STEPS",
+    "SAVE_AND_VERIFY_ARTIFACT",
+    "FINAL_EMAIL_DEDUP_AND_DELIVERY"
   ],
-  "next_action": "WAIT_FOR_EXISTING_PRODUCER_RECOVERY_AND_RELOAD_OFFICIAL_INPUTS"
+  "next_action": "REUSE_CURRENT_PRESSURE_VERIFY_FINAL_GATES_AND_ARTIFACT_BEFORE_EMAIL"
 }
