@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-11",
-  "generated_at": "2026-12-11T18:08:20+08:00",
-  "execution_slot": "18:00_BACKGROUND",
-  "execution_status": "PARTIAL",
+  "generated_at": "2026-12-11T19:00:42+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "fa69556a730622a08f57ba8d79eeed0028cdd86a14a8d472694da7ab37fdb0d4",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "159e478b586574c5f3392bf8afca4df82ade22b37df02e1460a39d14681aada9",
   "snapshot_sha256": "4dd4cc190088211b7188191e38e28c1582dc25e3bdeaebbf07eb210bf26b7fa0",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-11T19:00:42+08:00",
+      "evidence_sha256": "3f882505a79e7ffcede869ad140289cc752d4f559253083f6a0a46eaaa410844"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-11T18:58:50+08:00",
+      "evidence_sha256": "705a42ceac2b102e40194d6f9370aa6b719a77c5fbcccb08aaabeb522494c6a4"
     }
   },
   "data_as_of": {
@@ -35,18 +35,18 @@
   },
   "completed_steps": [
     "OFFICIAL_MARKET_INPUTS_VERIFIED",
-    "SCREEN_RECOVERY_RETRY_SUCCEEDED",
-    "DASHBOARD_AND_SCREEN_PRODUCER_STEPS_CHECKED",
-    "VERIFIED_REGRESSION_BASELINE",
-    "PRESSURE_WRITEBACK_READBACK_VERIFIED",
-    "SAME_DAY_SNAPSHOT_FIELDS_VERIFIED",
-    "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
+    "REUSED_CURRENT_PRESSURE",
+    "REQUIRED_PRODUCER_STEPS_VERIFIED",
+    "ASIA_AND_REPORT_READINESS_VERIFIED",
+    "REGRESSION_BASELINE_VERIFIED",
+    "FINAL_SNAPSHOT_VERIFIED",
+    "ARTIFACT_SAVED_AND_READ_BACK",
+    "FINAL_EMAIL_DEDUP_AND_PROVIDER_ACK_VERIFIED",
+    "PRIVATE_EVIDENCE_READBACK_VERIFIED"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "REVALIDATE_FINAL_SNAPSHOT_AND_WORKFLOW_STEPS",
-    "SAVE_AND_VERIFY_ARTIFACT",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY"
+    "CONVERSATION_ACK_NOT_OBSERVABLE_BY_EXECUTOR"
   ],
-  "next_action": "REUSE_CURRENT_PRESSURE_VERIFY_FINAL_GATES_AND_ARTIFACT_BEFORE_EMAIL"
+  "next_action": "OBSERVE_CONVERSATION_RECEIPT_IF_AVAILABLE_DO_NOT_RESEND"
 }
