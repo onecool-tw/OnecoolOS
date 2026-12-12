@@ -1,0 +1,40 @@
+{
+  "report_id": "home",
+  "report_date": "2026-12-12",
+  "data_date": "2026-12-11",
+  "generated_at": "2026-12-12T08:46:38+08:00",
+  "run_status": "SUCCESS",
+  "delivery_status": "UNKNOWN",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": null,
+  "channels": {
+    "conversation": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "artifact": {
+      "status": "DELIVERED",
+      "observed_at": "2026-12-12T08:46:38+08:00",
+      "evidence_sha256": "9fd3bde2b0960d40a37c31681f34adfbd77d6d16578a673965b95bbf0425cba6"
+    }
+  },
+  "regression": {
+    "baseline_id": "home-2026-10-12-v1",
+    "baseline_sha256": "65ad2c7f0b432e53e5eda1eccd27fa5359c6e4c35efc2813be966de0dd4a469e",
+    "status": "PASS",
+    "mode": "existence_integrity_and_period_bridge"
+  },
+  "heartbeat": {
+    "completed_steps": [
+      "prior_report_readback",
+      "source_refresh",
+      "transaction_quality_checks",
+      "cross_period_reconciliation",
+      "artifact_writeback_readback",
+      "receipt_writeback"
+    ],
+    "failed_steps": [],
+    "next_action": "Observe conversation delivery evidence when available."
+  }
+}
