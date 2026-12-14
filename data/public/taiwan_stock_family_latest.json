@@ -25,7 +25,7 @@
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "79a7ff66bbd91a8caf80021f726384926f4d30a3ec0fce716a7d022e74c60b09"
+      "sha256": "a0a35329a78165d54272a93385e4150e0e898fa02f9144df6e67a83c52db947a"
     }
   },
   "source_generated_at": {
@@ -56,14 +56,14 @@
   },
   "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "market_pressure": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "status": "CURRENT",
     "light": "RED",
     "action": "PAUSE_NEW_EXPOSURE",
     "reason": [
-      "TWSE 2026-12-11 TAIEX closed 36,814.39, down 2,065.73 (-5.31%) from 38,880.12 and below the 12/09 closing low of 38,633.29. Volume rose to 11,750,564,814 shares from 8,016,369,908 (+46.58%); turnover rose to TWD619,678,527,784 from TWD606,374,928,547. The new closing low breaks the two-session RED-release requirement.",
-      "TAIFEX TX 202612 day-session last 36,554 (settlement 36,522), basis -260.39 versus +49.88. Foreign all-month TX open interest long 11,818 and short 108,471: net short 96,653, lower by 3,348; daily trading net +3,386 is distinct. TXO volume PCR 83.91% vs 87.72%, OI PCR 55.75% vs 54.83%; VERIFIED LAST_1_MIN_AVG rose to 42.69 from 40.57. Less net short exposure does not offset the sharp basis deterioration and higher volatility.",
-      "TWSE 12/11 foreign -TWD50.188bn, trusts -TWD9.752bn, dealers -TWD10.850bn, total -TWD70.790bn. Accepted official 12/10 lag: financing TWD433.403430bn, up TWD4.203123bn; short balance 198,538 trading units, up 11,240. Retain RED and pause new exposure."
+      "TWSE 2026-12-14 TAIEX 37,028.17, up 213.78 (+0.58%) from the 12/11 closing low of 36,814.39. Volume fell to 8,860,997,316 shares from 11,750,564,814; turnover rose to TWD639,077,314,929 from TWD619,678,527,784. One rebound session does not meet the two-session RED-release minimum.",
+      "TAIFEX TX 202612 day-session last 37,066 (settlement 37,104), basis +37.83 versus -260.39. Foreign all-month TX open interest long 13,603 and short 105,535: net short 91,932, down 4,721; daily trading net +3,451 is distinct. VERIFIED LAST_1_MIN_AVG 40.10 vs 42.69; TXO volume PCR rose to 112.54% from 83.91%, and OI PCR to 60.67% from 55.75%. Full derivatives improvement is not established.",
+      "TWSE 12/14 foreign +TWD24.907bn, trusts -TWD3.066bn, dealers +TWD0.155bn, total +TWD21.997bn. Accepted official 12/11 lag: financing TWD423.824097bn, down TWD9.579333bn; short balance 203,135 trading units, up 4,597. Retain RED and pause new exposure."
     ],
     "confirmed_inputs": {
       "spot": true,
@@ -75,13 +75,13 @@
       "foreign_futures_oi": true
     },
     "input_data_as_of": {
-      "spot": "2026-12-11",
-      "futures": "2026-12-11",
-      "pcr": "2026-12-11",
-      "volatility": "2026-12-11",
-      "institutional_flow": "2026-12-11",
-      "margin": "2026-12-10",
-      "foreign_futures_oi": "2026-12-11"
+      "spot": "2026-12-14",
+      "futures": "2026-12-14",
+      "pcr": "2026-12-14",
+      "volatility": "2026-12-14",
+      "institutional_flow": "2026-12-14",
+      "margin": "2026-12-11",
+      "foreign_futures_oi": "2026-12-14"
     },
     "previous_light": "RED",
     "changed": false,
@@ -90,17 +90,15 @@
   },
   "market_pressure_freshness": {
     "expected_as_of": "2026-12-14",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "source_status": "CURRENT",
-    "status": "STALE_LAST_KNOWN",
-    "same_day_current": false,
+    "status": "CURRENT",
+    "same_day_current": true,
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "MARKET_PRESSURE_AS_OF_MISMATCH"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
