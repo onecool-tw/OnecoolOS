@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-15T21:20:37.546258+00:00",
+  "generated_at": "2026-12-15T22:14:56.239373+00:00",
   "taipei_date": "2026-12-16",
   "status": "PARTIAL",
   "scope_status": {
@@ -79,8 +79,8 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "LIMITED",
   "counts": {
-    "ready": 18,
-    "partial": 3,
+    "ready": 19,
+    "partial": 2,
     "blocked": 0
   },
   "modules": [
@@ -216,12 +216,12 @@
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
-      "critical": false,
-      "status": "PARTIAL",
-      "reason": "current 199, stale 0, unknown 1; insufficient history: 7823 奧義賽博-KY創: weekly observations 44/50; waiting for actual market observations, not a provider retry.",
+      "critical": true,
+      "status": "READY",
+      "reason": "200 stocks current",
       "observed_as_of": "2026-12-15",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": false,
+      "retryable": true,
       "impacted_reports": [
         "台股日報"
       ]
@@ -398,20 +398,6 @@
       ]
     },
     {
-      "module_id": "taiwan_candidate_cta",
-      "label": "Taiwan 200-stock CTA",
-      "scope": "asia",
-      "critical": false,
-      "status": "PARTIAL",
-      "reason": "current 199, stale 0, unknown 1; insufficient history: 7823 奧義賽博-KY創: weekly observations 44/50; waiting for actual market observations, not a provider retry.",
-      "observed_as_of": "2026-12-15",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": false,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
       "module_id": "ai_revolution",
       "label": "AI Revolution",
       "scope": "weekly",
@@ -427,6 +413,6 @@
     }
   ],
   "recovery_workflows": [],
-  "issue_fingerprint": "012680d3f6accb9d79f6a727bf14eedc9174ab2ea3df6aff9b044e73a0a52129",
+  "issue_fingerprint": "1aa47095349771973f5b8caf2ac7e4b31334d619d62765bdea12b87f68e9e5f1",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
