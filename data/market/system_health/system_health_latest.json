@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-15T19:44:56.194497+00:00",
+  "generated_at": "2026-12-15T21:18:42.629629+00:00",
   "taipei_date": "2026-12-16",
   "status": "PARTIAL",
   "scope_status": {
-    "morning": "READY",
+    "morning": "PARTIAL",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -79,8 +79,8 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "LIMITED",
   "counts": {
-    "ready": 19,
-    "partial": 2,
+    "ready": 18,
+    "partial": 3,
     "blocked": 0
   },
   "modules": [
@@ -91,7 +91,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-14",
+      "observed_as_of": "2026-12-15",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -119,11 +119,11 @@
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
-      "observed_as_of": "2026-12-14",
+      "status": "PARTIAL",
+      "reason": "assessment complete 70/70; validated 63, rule-excluded 6, validation-failed 1",
+      "observed_as_of": "2026-12-15",
       "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "美股日報"
       ]
@@ -135,7 +135,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-14",
+      "observed_as_of": "2026-12-15",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -384,6 +384,20 @@
   ],
   "issues": [
     {
+      "module_id": "us_breakout_scan",
+      "label": "US Breakout Scan",
+      "scope": "morning",
+      "critical": true,
+      "status": "PARTIAL",
+      "reason": "assessment complete 70/70; validated 63, rule-excluded 6, validation-failed 1",
+      "observed_as_of": "2026-12-15",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": false,
+      "impacted_reports": [
+        "美股日報"
+      ]
+    },
+    {
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
@@ -413,6 +427,6 @@
     }
   ],
   "recovery_workflows": [],
-  "issue_fingerprint": "a09e12e025b6d203718c218f21368b6c6a292636364e48222ba5a2b92104c0bb",
+  "issue_fingerprint": "012680d3f6accb9d79f6a727bf14eedc9174ab2ea3df6aff9b044e73a0a52129",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
