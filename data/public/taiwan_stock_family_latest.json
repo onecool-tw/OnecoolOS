@@ -13,7 +13,7 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "7b21bf8d223e8609dc3252b53a9a902af97285ce480a081c79d60185d1b1a939"
+      "sha256": "2fe24bee7b3a9c41b8a7de2aa1353b005f74804abd1e2a7c541fa6d74154a1d2"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
@@ -21,18 +21,18 @@
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "c58c2a43a903a1b9266d11483c84350800f7b0ca6240a55e4e1e504438a40f16"
+      "sha256": "56f57883a7b52a99f1d0bbd0526b5f56a978c99fa23688fc72724676b851815c"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "63b6c9570c57fd659642f1cbfe556cba7ca647d008995f7addf0535d6943649c"
+      "sha256": "dc60cf92d0b85b1e92c0746535f66588dea6286b717f2b027db8fe9f960714a3"
     }
   },
   "source_generated_at": {
-    "dashboard": "2026-12-15T06:45:52.891157+00:00",
+    "dashboard": "2026-12-15T06:53:29.684645+00:00",
     "screen": null,
-    "cta": "2026-12-15T06:47:04.282801+00:00",
-    "context": "2026-12-15T06:47:08.016412+00:00"
+    "cta": "2026-12-15T07:58:31.531152+00:00",
+    "context": "2026-12-15T07:58:35.101420+00:00"
   },
   "screen_as_of": "2026-12-14",
   "display_status": "STALE",
@@ -63,32 +63,32 @@
   },
   "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
   "market_pressure": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-15",
     "status": "CURRENT",
     "light": "RED",
     "action": "PAUSE_NEW_EXPOSURE",
     "reason": [
-      "TWSE 2026-12-14 TAIEX 37,028.17, up 213.78 (+0.58%) from the 12/11 closing low of 36,814.39. Volume fell to 8,860,997,316 shares from 11,750,564,814; turnover rose to TWD639,077,314,929 from TWD619,678,527,784. One rebound session does not meet the two-session RED-release minimum.",
-      "TAIFEX TX 202612 day-session last 37,066 (settlement 37,104), basis +37.83 versus -260.39. Foreign all-month TX open interest long 13,603 and short 105,535: net short 91,932, down 4,721; daily trading net +3,451 is distinct. VERIFIED LAST_1_MIN_AVG 40.10 vs 42.69; TXO volume PCR rose to 112.54% from 83.91%, and OI PCR to 60.67% from 55.75%. Full derivatives improvement is not established.",
-      "TWSE 12/14 foreign +TWD24.907bn, trusts -TWD3.066bn, dealers +TWD0.155bn, total +TWD21.997bn. Accepted official 12/11 lag: financing TWD423.824097bn, down TWD9.579333bn; short balance 203,135 trading units, up 4,597. Retain RED and pause new exposure."
+      "TWSE 2026-12-15 TAIEX 36,102.06, down 926.11 (-2.50%) and below the 12/11 close of 36,814.39. Share volume rose to 9,531,846,684 from 8,860,997,316; official turnover eased to TWD628.026bn from TWD639.077bn. The new closing low independently blocks RED release; no qualifying two-session relief.",
+      "TAIFEX TX 202612 regular-session last 35,967 (settlement 35,984), basis -135.06 from +37.83. Foreign TX all-month OI long 13,557 and short 106,986: net short 93,429, up 1,497; daily trading net -1,467 is separate. Same-day VERIFIED LAST_1_MIN_AVG rose to 40.49 from 40.10. TXO volume PCR fell to 100.34% and OI PCR to 58.52%; these do not offset the renewed cash low, discount, increased net shorts and rising volatility.",
+      "TWSE 12/15 foreign -TWD8.977bn, trusts -TWD21.399bn, dealers +TWD0.533bn and total -TWD29.843bn. Accepted latest official 12/14 margin lag: financing TWD419.654018bn, down TWD4.170079bn; short balance 215,368 trading units, up 12,233. Retain RED and pause new exposure."
     ],
     "confirmed_inputs": {
       "spot": true,
       "futures": true,
+      "foreign_futures_oi": true,
       "pcr": true,
       "volatility": true,
       "institutional_flow": true,
-      "margin": true,
-      "foreign_futures_oi": true
+      "margin": true
     },
     "input_data_as_of": {
-      "spot": "2026-12-14",
-      "futures": "2026-12-14",
-      "pcr": "2026-12-14",
-      "volatility": "2026-12-14",
-      "institutional_flow": "2026-12-14",
-      "margin": "2026-12-11",
-      "foreign_futures_oi": "2026-12-14"
+      "spot": "2026-12-15",
+      "futures": "2026-12-15",
+      "foreign_futures_oi": "2026-12-15",
+      "pcr": "2026-12-15",
+      "volatility": "2026-12-15",
+      "institutional_flow": "2026-12-15",
+      "margin": "2026-12-14"
     },
     "previous_light": "RED",
     "changed": false,
@@ -97,7 +97,7 @@
   },
   "market_pressure_freshness": {
     "expected_as_of": "2026-12-15",
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-15",
     "source_status": "CURRENT",
     "status": "STALE_LAST_KNOWN",
     "same_day_current": false,
@@ -107,7 +107,6 @@
     "status": "UPDATE_INCOMPLETE",
     "issues": [
       "SCREEN_EXPECTED_AS_OF_MISMATCH",
-      "MARKET_PRESSURE_AS_OF_MISMATCH",
       "REPORT_READINESS_NOT_READY"
     ],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
@@ -135,7 +134,7 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-15T06:46:46.872312+00:00",
+    "generated_at": "2026-12-15T07:58:20.593712+00:00",
     "requested_as_of": "2026-12-15",
     "status": "READY",
     "attempts_used": 1,
