@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-15T23:28:39.607355+00:00",
+  "generated_at": "2026-12-16T02:53:51.446558+00:00",
   "taipei_date": "2026-12-16",
-  "status": "PARTIAL",
+  "status": "BLOCKED",
   "scope_status": {
-    "morning": "PARTIAL",
+    "morning": "BLOCKED",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -77,11 +77,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 19,
+    "ready": 18,
     "partial": 2,
-    "blocked": 0
+    "blocked": 1
   },
   "modules": [
     {
@@ -104,8 +104,8 @@
       "label": "Bitcoin completed UTC day",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "BTC date/CTA missing or invalid; expected 2026-12-15 through 2026-12-15",
       "observed_as_of": "2026-12-14",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -384,6 +384,21 @@
   ],
   "issues": [
     {
+      "module_id": "bitcoin_daily",
+      "label": "Bitcoin completed UTC day",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "BTC date/CTA missing or invalid; expected 2026-12-15 through 2026-12-15",
+      "observed_as_of": "2026-12-14",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
+    },
+    {
       "module_id": "us_breakout_scan",
       "label": "US Breakout Scan",
       "scope": "morning",
@@ -412,7 +427,9 @@
       ]
     }
   ],
-  "recovery_workflows": [],
-  "issue_fingerprint": "1aa47095349771973f5b8caf2ac7e4b31334d619d62765bdea12b87f68e9e5f1",
+  "recovery_workflows": [
+    "update-market-dashboard.yml"
+  ],
+  "issue_fingerprint": "13a307a8360d4b677148ee52a1c8c35c86cee2ffb969ebfec36763bdff852c14",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
