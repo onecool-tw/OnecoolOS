@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-17T09:58:08.029242+00:00",
+  "generated_at": "2026-12-17T09:59:52.365703+00:00",
   "taipei_date": "2026-12-17",
   "status": "BLOCKED",
   "scope_status": {
     "morning": "PARTIAL",
-    "asia": "BLOCKED",
+    "asia": "READY",
     "weekly": "READY"
   },
   "report_delivery": {
@@ -70,9 +70,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 16,
+    "ready": 19,
     "partial": 1,
-    "blocked": 4
+    "blocked": 1
   },
   "modules": [
     {
@@ -194,9 +194,9 @@
       "label": "Taiwan Stock Screen",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-16",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -208,9 +208,9 @@
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "coverage incomplete or stale",
-      "observed_as_of": "2026-12-16",
+      "status": "READY",
+      "reason": "200 stocks current",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -222,9 +222,9 @@
       "label": "Taiwan Daily Context",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-16",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -399,54 +399,11 @@
       "recovery_workflow": "update-taiwan-cta.yml",
       "retryable": true,
       "impacted_reports": []
-    },
-    {
-      "module_id": "taiwan_stock_screen",
-      "label": "Taiwan Stock Screen",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-16",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
-      "module_id": "taiwan_candidate_cta",
-      "label": "Taiwan 200-stock CTA",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "coverage incomplete or stale",
-      "observed_as_of": "2026-12-16",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
-      "module_id": "taiwan_daily_context",
-      "label": "Taiwan Daily Context",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-16",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
     }
   ],
   "recovery_workflows": [
-    "update-taiwan-cta.yml",
-    "update-taiwan-stock-screen.yml"
+    "update-taiwan-cta.yml"
   ],
-  "issue_fingerprint": "5cf8910a6c728e28b10c75719e54ac7078ee47688c0eab79c11654db80c42888",
+  "issue_fingerprint": "52c564cb9634e2f45e7092946287b103b7aaaa392fe2c0cbeecd610385ab3b15",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
