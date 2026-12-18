@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-18",
-  "generated_at": "2026-12-18T18:07:32.744+08:00",
-  "execution_slot": "18:00_BACKGROUND",
-  "execution_status": "PARTIAL",
-  "delivery_status": "UNKNOWN",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": "c175a1ef3110747618ddd909e2fcc9b8f480fdbcb0430c2de374e9ee962e94d7",
+  "generated_at": "2026-12-18T19:01:11.164+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
+  "delivery_status": "PREPARED",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "49122314892eb457b467a5365b8fe459cd1fb97c29341de7a16d9401f969c8aa",
   "snapshot_sha256": "029b7eb1bf23d187bc51ffb15b14123aea154f34a7ad0b103fc3370dee6b2d1b",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-18T19:00:24.058+08:00",
+      "evidence_sha256": "540b30ea1df89578b2dce2263f86cffbea88665745948040af0ca02c9d9dfde7"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-18T18:59:36.162+08:00",
+      "evidence_sha256": "27b00a18407172f91b06101c05700266b4ab31bddba6912f03b80e4f2c858630"
     }
   },
   "data_as_of": {
@@ -32,22 +32,18 @@
     "margin": "2026-12-17"
   },
   "completed_steps": [
-    "OFFICIAL_MARKET_INPUTS_VERIFIED",
-    "PRESSURE_VERIFIED",
-    "SNAPSHOTPRESSURE_VERIFIED",
-    "HASH_VERIFIED",
-    "DASHBOARD_VERIFIED",
-    "TOP5_VERIFIED",
-    "PRIVATE_CHECKPOINT_READBACK_VERIFIED"
+    "REUSED_CURRENT_PRESSURE",
+    "RECOVERY_PRODUCERS_AND_STEPS_VERIFIED",
+    "SAME_SESSION_GATES_READY",
+    "SNAPSHOT_AND_ARTIFACT_READBACK_VERIFIED",
+    "FINAL_SNAPSHOT_SHA256_VERIFIED",
+    "EMAIL_DEDUP_CHECKED",
+    "EMAIL_ACKNOWLEDGED",
+    "PRIVATE_EVIDENCE_READBACK_VERIFIED"
   ],
-  "failed_steps": [
-    "REPORT_OR_SNAPSHOT_GATE_INCOMPLETE"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "RECOVERY_WORKFLOW_COMPLETION",
-    "RECHECK_FINAL_GATES",
-    "SAVE_AND_VERIFY_ARTIFACT",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY"
+    "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "REUSE_CURRENT_PRESSURE_VERIFY_LATEST_PRODUCERS_AND_FINAL_GATES_THEN_ARTIFACT_AND_EMAIL"
+  "next_action": "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT_ONLY_NO_RESEND"
 }
