@@ -1340,45 +1340,79 @@
       "symbol": "ANET",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-17",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-17",
+          "valid_through": "2026-12-17",
+          "method": "TTM_GAAP_EPS",
+          "inputs": {
+            "price": 219.6699981689453,
+            "denominator": 3.73,
+            "multiple": 58.8927609032025,
+            "fair_range": [
+              11.660000000000002,
+              26.02040861945239
+            ]
+          },
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.12,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.7,
+              "terminal_cash_conversion": 0.8
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.2,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.85,
+              "terminal_cash_conversion": 0.9
+            }
+          ],
+          "policy_version": "onecool_equity_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "rationale": "GAAP九個月EPS 2.98加前一年第四季0.75。 以五年成長、現金轉換、折現與終值的保守／基準情境計算紀律倍數。",
+          "sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm"
+          ]
         },
         "competitive_advantage": {
           "status": "PASS",
-          "as_of": "2026-08-04",
-          "rationale": "EOS unified software architecture, CloudVision and 1.6Tb Ethernet AI fabrics support switching differentiation; issuer reports campus leadership. This supports a researched advantage, not an independent market-share audit.",
+          "as_of": "2026-11-03",
+          "rationale": "EOS與開放AI網路架構形成差異化。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000174/ex991q226-earningsrelease.htm"
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
           ]
         },
         "structural_growth_runway": {
           "status": "PASS",
-          "as_of": "2026-08-04",
-          "rationale": "Q2 2026 revenue $3.0357bn rose 37.7%; Q3 revenue guidance $3.3bn supports near-term demand. AI fabrics and campus broaden drivers; customer capex remains cyclical.",
+          "as_of": "2026-11-03",
+          "rationale": "第三季營收年增58.5%，資料中心及AI網路帶動。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000174/ex991q226-earningsrelease.htm"
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
           ]
         },
         "financial_quality": {
           "status": "PASS",
-          "as_of": "2026-08-04",
-          "rationale": "H1 GAAP operating margin 44.1%, net income $2.2358bn; CFO $2.7765bn less capex $84.2m = FCF $2.6923bn. Cash plus marketable securities $13.3433bn. Deferred revenue boosted cash flow; SBC is retained in valuation.",
+          "as_of": "2026-11-03",
+          "rationale": "第三季GAAP營業利益率44.9%，稀釋EPS 1.22美元。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000174/ex991q226-earningsrelease.htm"
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
           ]
         },
         "business_risk_and_governance": {
           "status": "PASS",
-          "as_of": "2026-08-04",
-          "rationale": "Issuer explicitly identifies concentrated large customers, dominant merchant-silicon supply, export/tariff and competition risks. No hard quality exclusion identified in reviewed releases; not a comprehensive governance audit. Monitor concentration, margin and supply availability.",
+          "as_of": "2026-11-03",
+          "rationale": "追蹤大客戶資本支出、供應集中及出口風險。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000174/ex991q226-earningsrelease.htm"
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
           ]
         }
       },
@@ -5054,10 +5088,79 @@
       "symbol": "CSCO",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-17",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-17",
+          "valid_through": "2026-12-17",
+          "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
+          "inputs": {
+            "price": 125.22000122070312,
+            "denominator": 4.41,
+            "multiple": 28.39455809993268,
+            "fair_range": [
+              9.172354812481348,
+              18.223173317198096
+            ]
+          },
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.06,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.7,
+              "terminal_cash_conversion": 0.8
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.11,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.85,
+              "terminal_cash_conversion": 0.9
+            }
+          ],
+          "policy_version": "onecool_equity_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "rationale": "公司FY27 GAAP EPS指引4.38–4.44中點。 以五年成長、現金轉換、折現與終值的保守／基準情境計算紀律倍數。",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ]
+        },
+        "competitive_advantage": {
+          "status": "PASS",
+          "as_of": "2026-11-12",
+          "rationale": "企業網路裝機基礎及安全、觀測產品組合支持交叉銷售。",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ]
+        },
+        "structural_growth_runway": {
+          "status": "PASS",
+          "as_of": "2026-11-12",
+          "rationale": "本季營收年增24%，公司預期FY27超大規模客戶AI基建營收90億美元。",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ]
+        },
+        "financial_quality": {
+          "status": "PASS",
+          "as_of": "2026-11-12",
+          "rationale": "GAAP營業利益率30.2%，季營業現金流44億美元。",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ]
+        },
+        "business_risk_and_governance": {
+          "status": "PASS",
+          "as_of": "2026-11-12",
+          "rationale": "追蹤AI訂單轉營收、競爭與併購整合。",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ]
         }
       },
       "valuation_input_collection": {
