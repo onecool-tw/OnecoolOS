@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-17T16:55:34.334489+00:00",
+  "generated_at": "2026-12-18T01:43:38.731704+00:00",
   "taipei_date": "2026-12-18",
-  "status": "PARTIAL",
+  "status": "BLOCKED",
   "scope_status": {
-    "morning": "PARTIAL",
+    "morning": "BLOCKED",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 20,
+    "ready": 19,
     "partial": 1,
-    "blocked": 0
+    "blocked": 1
   },
   "modules": [
     {
@@ -82,7 +82,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-16",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -97,7 +97,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-16",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -111,8 +111,8 @@
       "scope": "morning",
       "critical": true,
       "status": "PARTIAL",
-      "reason": "assessment complete 70/70; validated 63, rule-excluded 6, validation-failed 1",
-      "observed_as_of": "2026-12-16",
+      "reason": "assessment complete 70/70; validated 62, rule-excluded 6, validation-failed 2",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": false,
       "impacted_reports": [
@@ -126,7 +126,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-16",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -138,9 +138,9 @@
       "label": "ETF CTA",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "all symbols current",
-      "observed_as_of": "2026-12-16",
+      "status": "BLOCKED",
+      "reason": "non-current symbols: GLD",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-etf-cta.yml",
       "retryable": true,
       "impacted_reports": [
@@ -380,16 +380,33 @@
       "scope": "morning",
       "critical": true,
       "status": "PARTIAL",
-      "reason": "assessment complete 70/70; validated 63, rule-excluded 6, validation-failed 1",
-      "observed_as_of": "2026-12-16",
+      "reason": "assessment complete 70/70; validated 62, rule-excluded 6, validation-failed 2",
+      "observed_as_of": "2026-12-17",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": false,
       "impacted_reports": [
         "美股日報"
       ]
+    },
+    {
+      "module_id": "etf_cta",
+      "label": "ETF CTA",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "non-current symbols: GLD",
+      "observed_as_of": "2026-12-17",
+      "recovery_workflow": "update-etf-cta.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
     }
   ],
-  "recovery_workflows": [],
-  "issue_fingerprint": "606339d813713e1aac1089b7f89f2abd7a1d5c880754743b0299d3552d21555d",
+  "recovery_workflows": [
+    "update-etf-cta.yml"
+  ],
+  "issue_fingerprint": "c20547ed7324cbe42f595e84244f00df448eb1a1f71ec794c236f9031a046d3f",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
