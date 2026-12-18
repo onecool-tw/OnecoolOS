@@ -1340,48 +1340,10 @@
       "symbol": "ANET",
       "gates": {
         "valuation": {
-          "status": "FAIL",
+          "status": "UNKNOWN",
           "as_of": "2026-12-17",
-          "price_as_of": "2026-12-17",
-          "valid_through": "2026-12-17",
-          "method": "TTM_GAAP_EPS",
-          "inputs": {
-            "price": 219.6699981689453,
-            "denominator": 3.73,
-            "multiple": 58.8927609032025,
-            "fair_range": [
-              11.660000000000002,
-              26.02040861945239
-            ]
-          },
-          "scenarios": [
-            {
-              "name": "conservative",
-              "years": 5,
-              "growth": 0.12,
-              "required_return": 0.12,
-              "terminal_growth": 0.02,
-              "cash_conversion": 0.7,
-              "terminal_cash_conversion": 0.8
-            },
-            {
-              "name": "base",
-              "years": 5,
-              "growth": 0.2,
-              "required_return": 0.1,
-              "terminal_growth": 0.03,
-              "cash_conversion": 0.85,
-              "terminal_cash_conversion": 0.9
-            }
-          ],
-          "policy_version": "onecool_equity_screen_v1",
-          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
-          "rationale": "GAAP九個月EPS 2.98加前一年第四季0.75。 以五年成長、現金轉換、折現與終值的保守／基準情境計算紀律倍數。",
-          "sources": [
-            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
-            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json",
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm"
-          ]
+          "rationale": "Current-session valuation model not yet validated.",
+          "sources": []
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -2764,10 +2726,10 @@
             "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
           ],
           "price_source": {
-            "provider": "verified_adjusted_history_cache",
+            "provider": "yahoo_finance_adjusted_batch",
             "symbol": "THC",
             "as_of": "2026-12-17",
-            "url": null
+            "url": "https://finance.yahoo.com/quote/THC/history/"
           },
           "denominator_source": [
             "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
@@ -2835,18 +2797,18 @@
         ],
         "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
-          "provider": "verified_adjusted_history_cache",
+          "provider": "yahoo_finance_adjusted_batch",
           "symbol": "THC",
           "as_of": "2026-12-17",
-          "url": null
+          "url": "https://finance.yahoo.com/quote/THC/history/"
         },
         "price_observation": {
           "date": "2026-12-17",
           "adjusted_close": 295.1099853515625,
           "raw_close": 295.1099853515625,
-          "provider": "verified_adjusted_history_cache"
+          "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "b010337cc9fe1455542bfac788ebda3697645c36551c1b86c8275603e3563085",
+        "price_sha256": "a8380741ff165d353abdd4363b7a8b1c3de2c662d50e06fb060fcd555e852989",
         "official_reference_status": "VERIFIED",
         "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
         "company_name": "Tenet Healthcare Corporation",
@@ -3542,10 +3504,10 @@
             "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
           ],
           "price_source": {
-            "provider": "verified_adjusted_history_cache",
+            "provider": "yahoo_finance_adjusted_batch",
             "symbol": "AMGN",
             "as_of": "2026-12-17",
-            "url": null
+            "url": "https://finance.yahoo.com/quote/AMGN/history/"
           },
           "denominator_source": [
             "https://investors.amgen.com/news-releases/news-release-details/amgen-reports-third-quarter-2026-financial-results"
@@ -3616,18 +3578,18 @@
         ],
         "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
-          "provider": "verified_adjusted_history_cache",
+          "provider": "yahoo_finance_adjusted_batch",
           "symbol": "AMGN",
           "as_of": "2026-12-17",
-          "url": null
+          "url": "https://finance.yahoo.com/quote/AMGN/history/"
         },
         "price_observation": {
           "date": "2026-12-17",
           "adjusted_close": 471.95001220703125,
           "raw_close": 471.95001220703125,
-          "provider": "verified_adjusted_history_cache"
+          "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "70d96001bfeb22a58eb4725c9c581ff6461e0c9098e8e03a5829489e7ecf2928",
+        "price_sha256": "c100353230e09bbe97f2684f2af3d6497bbfc01b9cc8ae3cebb8b9e188e66e86",
         "official_reference_status": "VERIFIED",
         "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
         "company_name": "Amgen Inc.",
@@ -5088,47 +5050,10 @@
       "symbol": "CSCO",
       "gates": {
         "valuation": {
-          "status": "FAIL",
+          "status": "UNKNOWN",
           "as_of": "2026-12-17",
-          "price_as_of": "2026-12-17",
-          "valid_through": "2026-12-17",
-          "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
-          "inputs": {
-            "price": 125.22000122070312,
-            "denominator": 4.41,
-            "multiple": 28.39455809993268,
-            "fair_range": [
-              9.172354812481348,
-              18.223173317198096
-            ]
-          },
-          "scenarios": [
-            {
-              "name": "conservative",
-              "years": 5,
-              "growth": 0.06,
-              "required_return": 0.12,
-              "terminal_growth": 0.02,
-              "cash_conversion": 0.7,
-              "terminal_cash_conversion": 0.8
-            },
-            {
-              "name": "base",
-              "years": 5,
-              "growth": 0.11,
-              "required_return": 0.1,
-              "terminal_growth": 0.03,
-              "cash_conversion": 0.85,
-              "terminal_cash_conversion": 0.9
-            }
-          ],
-          "policy_version": "onecool_equity_screen_v1",
-          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
-          "rationale": "公司FY27 GAAP EPS指引4.38–4.44中點。 以五年成長、現金轉換、折現與終值的保守／基準情境計算紀律倍數。",
-          "sources": [
-            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
-            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
-          ]
+          "rationale": "Current-session valuation model not yet validated.",
+          "sources": []
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -5178,18 +5103,18 @@
         ],
         "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
         "price_source": {
-          "provider": "verified_adjusted_history_cache",
+          "provider": "yahoo_finance_adjusted_batch",
           "symbol": "CSCO",
           "as_of": "2026-12-17",
-          "url": null
+          "url": "https://finance.yahoo.com/quote/CSCO/history/"
         },
         "price_observation": {
           "date": "2026-12-17",
           "adjusted_close": 125.22000122070312,
           "raw_close": 125.22000122070312,
-          "provider": "verified_adjusted_history_cache"
+          "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "eff3428d1f4e5044dbe89bec27c2fa03ae00374ac96f0614862e750217ef30c3",
+        "price_sha256": "bfb588eda10ac7c9c46fe7b7ed641647bb8406ef5885272bece1eb65fc060cc4",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
       }
