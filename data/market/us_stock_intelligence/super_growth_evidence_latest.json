@@ -1341,7 +1341,7 @@
       "gates": {
         "valuation": {
           "status": "UNKNOWN",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "rationale": "Current-session valuation model not yet validated.",
           "sources": []
         },
@@ -1379,7 +1379,7 @@
         }
       },
       "valuation_input_collection": {
-        "as_of": "2026-12-17",
+        "as_of": "2026-12-18",
         "status": "PARTIAL",
         "gaps": [
           "OFFICIAL_REFERENCE_EXPIRED_OR_NOT_POINT_IN_TIME",
@@ -1387,7 +1387,7 @@
         ],
         "price_basis": "adjusted_close",
         "inputs": {
-          "adjusted_close": 219.6699981689453
+          "adjusted_close": 226.1999969482422
         },
         "sources": [
           "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json"
@@ -1396,16 +1396,16 @@
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "ANET",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "url": "https://finance.yahoo.com/quote/ANET/history/"
         },
         "price_observation": {
-          "date": "2026-12-17",
-          "adjusted_close": 219.6699981689453,
-          "raw_close": 219.6699981689453,
+          "date": "2026-12-18",
+          "adjusted_close": 226.1999969482422,
+          "raw_close": 226.1999969482422,
           "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "c364d3d3fb0a809ff075183dfd7c008830174e5e89fe9fe215af5e7677e0afc1",
+        "price_sha256": "37e30e77acef29b8151d6aa960c7dd49c2cf7861bcb324de2d829bf3c0f0c48a",
         "official_reference_status": "REJECTED",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
@@ -2314,74 +2314,11 @@
       "symbol": "PLTR",
       "gates": {
         "valuation": {
-          "status": "FAIL",
-          "as_of": "2026-10-27",
-          "price_as_of": "2026-10-27",
-          "valid_through": "2026-10-27",
-          "method": "TTM_SBC_INCLUSIVE_OPERATING_EARNINGS_NORMALIZED_TAX_CURRENT_SHARE_PROXY",
-          "rationale": "SBC-inclusive TTM operating earnings, excluding treasury/investment income and normalized at analyst 21% tax. Onecool screening scenarios use 20%/30% five-year growth fading to 2%/3%, 12%/10% required return and limited distributions; high current growth is not extrapolated indefinitely. Government procurement, AI competition, founder voting control and dilution remain material risks. This is a conservative scenario screen, not a full DCF or issuer target.",
-          "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
-          ],
-          "price_source": {
-            "provider": "yahoo_finance_adjusted_chart",
-            "symbol": "PLTR",
-            "as_of": "2026-10-27",
-            "url": "https://finance.yahoo.com/quote/PLTR/history/"
-          },
-          "denominator_source": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
-          ],
-          "fair_range_rationale": "SBC-inclusive TTM operating earnings, excluding treasury/investment income and normalized at analyst 21% tax. Onecool screening scenarios use 20%/30% five-year growth fading to 2%/3%, 12%/10% required return and limited distributions; high current growth is not extrapolated indefinitely. Government procurement, AI competition, founder voting control and dilution remain material risks. This is a conservative scenario screen, not a full DCF or issuer target.",
-          "fair_range_sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm",
-            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
-          ],
-          "normalization_bridge": {
-            "formula": "(FY25 GAAP operating income + H126 GAAP operating income - H125 GAAP operating income) * (1 - analyst normalized tax rate) / Q226 diluted weighted shares",
-            "units": "USD thousand, shares thousand",
-            "FY25_operating_income": 1414015,
-            "H126_operating_income": 1666002,
-            "H125_operating_income": 445365,
-            "normalized_tax_rate": 0.21,
-            "diluted_share_proxy": 2568694,
-            "limitations": "SBC and related payroll costs retained. Excludes interest and all other investment income; tax rate is analyst normalization, not issuer guidance. Latest quarter shares proxy; no quarterly EPS annualization. Cash balance not added to this conservative operating-earnings screening model."
-          },
-          "policy_version": "onecool_equity_two_stage_screen_v1",
-          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
-          "scenarios": [
-            {
-              "name": "conservative",
-              "years": 5,
-              "growth": 0.2,
-              "required_return": 0.12,
-              "terminal_growth": 0.02,
-              "cash_conversion": 0.7,
-              "terminal_cash_conversion": 0.9
-            },
-            {
-              "name": "base",
-              "years": 5,
-              "growth": 0.3,
-              "required_return": 0.1,
-              "terminal_growth": 0.03,
-              "cash_conversion": 0.8,
-              "terminal_cash_conversion": 0.95
-            }
-          ],
-          "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
-          "inputs": {
-            "price": 198.72999572753906,
-            "denominator": 0.8102853356608456,
-            "multiple": 245.25927717235626,
-            "fair_range": [
-              17.28697120247515,
-              39.01499600392776
-            ]
-          }
+          "status": "UNKNOWN",
+          "as_of": "2026-12-18",
+          "rationale": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
+          "sources": [],
+          "data_gap": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE"
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -2421,137 +2358,46 @@
         }
       },
       "valuation_input_collection": {
-        "as_of": "2026-10-27",
-        "status": "COMPLETE",
-        "gaps": [],
+        "as_of": "2026-12-18",
+        "status": "PARTIAL",
+        "gaps": [
+          "OFFICIAL_REFERENCE_EXPIRED_OR_NOT_POINT_IN_TIME",
+          "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
+          "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
+        ],
         "price_basis": "adjusted_close",
         "inputs": {
-          "adjusted_close": 198.72999572753906
+          "adjusted_close": 204.25999450683594
         },
         "sources": [
-          "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-          "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json"
         ],
-        "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
+        "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
         "price_source": {
-          "provider": "yahoo_finance_adjusted_chart",
+          "provider": "yahoo_finance_adjusted_batch",
           "symbol": "PLTR",
-          "as_of": "2026-10-27",
+          "as_of": "2026-12-18",
           "url": "https://finance.yahoo.com/quote/PLTR/history/"
         },
         "price_observation": {
-          "date": "2026-10-27",
-          "adjusted_close": 198.72999572753906,
-          "raw_close": 198.72999572753906,
-          "provider": "yahoo_finance_adjusted_chart"
+          "date": "2026-12-18",
+          "adjusted_close": 204.25999450683594,
+          "raw_close": 204.25999450683594,
+          "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "951fe8efffd1c65e4c8695eb9247437ce796dba160760786172788542cf2243b",
-        "official_reference_status": "VERIFIED",
-        "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
-        "company_name": "Palantir Technologies Inc.",
-        "official_reference": {
-          "symbol": "PLTR",
-          "company_name": "Palantir Technologies Inc.",
-          "published_at": "2026-08-03",
-          "valid_through": "2026-11-02",
-          "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
-          ],
-          "reported_facts": {
-            "formula": "(FY25 GAAP operating income + H126 GAAP operating income - H125 GAAP operating income) * (1 - analyst normalized tax rate) / Q226 diluted weighted shares",
-            "units": "USD thousand, shares thousand",
-            "FY25_operating_income": 1414015,
-            "H126_operating_income": 1666002,
-            "H125_operating_income": 445365,
-            "normalized_tax_rate": 0.21,
-            "diluted_share_proxy": 2568694,
-            "limitations": "SBC and related payroll costs retained. Excludes interest and all other investment income; tax rate is analyst normalization, not issuer guidance. Latest quarter shares proxy; no quarterly EPS annualization. Cash balance not added to this conservative operating-earnings screening model."
-          },
-          "model_gaps": [],
-          "refresh_on": [
-            "NEW_EARNINGS_OR_GUIDANCE",
-            "MATERIAL_CORPORATE_EVENT",
-            "REFERENCE_EXPIRY"
-          ],
-          "valuation_model": {
-            "method": "TTM_SBC_INCLUSIVE_OPERATING_EARNINGS_NORMALIZED_TAX_CURRENT_SHARE_PROXY",
-            "denominator": 0.8102853356608456,
-            "currency": "USD",
-            "share_basis": "listed_security",
-            "normalization_bridge": {
-              "formula": "(FY25 GAAP operating income + H126 GAAP operating income - H125 GAAP operating income) * (1 - analyst normalized tax rate) / Q226 diluted weighted shares",
-              "units": "USD thousand, shares thousand",
-              "FY25_operating_income": 1414015,
-              "H126_operating_income": 1666002,
-              "H125_operating_income": 445365,
-              "normalized_tax_rate": 0.21,
-              "diluted_share_proxy": 2568694,
-              "limitations": "SBC and related payroll costs retained. Excludes interest and all other investment income; tax rate is analyst normalization, not issuer guidance. Latest quarter shares proxy; no quarterly EPS annualization. Cash balance not added to this conservative operating-earnings screening model."
-            },
-            "denominator_source": [
-              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
-            ],
-            "fair_range": [
-              17.28697120247515,
-              39.01499600392776
-            ],
-            "scenarios": [
-              {
-                "name": "conservative",
-                "years": 5,
-                "growth": 0.2,
-                "required_return": 0.12,
-                "terminal_growth": 0.02,
-                "cash_conversion": 0.7,
-                "terminal_cash_conversion": 0.9
-              },
-              {
-                "name": "base",
-                "years": 5,
-                "growth": 0.3,
-                "required_return": 0.1,
-                "terminal_growth": 0.03,
-                "cash_conversion": 0.8,
-                "terminal_cash_conversion": 0.95
-              }
-            ],
-            "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
-            "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
-            "policy_version": "onecool_equity_two_stage_screen_v1",
-            "rationale": "SBC-inclusive TTM operating earnings, excluding treasury/investment income and normalized at analyst 21% tax. Onecool screening scenarios use 20%/30% five-year growth fading to 2%/3%, 12%/10% required return and limited distributions; high current growth is not extrapolated indefinitely. Government procurement, AI competition, founder voting control and dilution remain material risks. This is a conservative scenario screen, not a full DCF or issuer target.",
-            "fair_range_rationale": "SBC-inclusive TTM operating earnings, excluding treasury/investment income and normalized at analyst 21% tax. Onecool screening scenarios use 20%/30% five-year growth fading to 2%/3%, 12%/10% required return and limited distributions; high current growth is not extrapolated indefinitely. Government procurement, AI competition, founder voting control and dilution remain material risks. This is a conservative scenario screen, not a full DCF or issuer target.",
-            "fair_range_sources": [
-              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm",
-              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
-            ]
-          },
-          "reviewed_as_of": "2026-10-27",
-          "review_note": "Recovery review on Oct27 for Oct26 price cutoff only. Official earnings/guidance source reopened. Existing analyst model retained, not new issuer guidance; no future validity extension. New earnings or material events require re-review.",
-          "source_review": {
-            "status": "VERIFIED_SOURCE_RECHECK",
-            "checked_at": "2026-10-28T08:18:47+00:00",
-            "information_cutoff": "2026-10-27",
-            "next_announced_earnings_date": "2026-11-02",
-            "event_source": "https://investors.palantir.com/news-details/2026/Palantir-Announces-Date-of-Third-Quarter-2026-Earnings-Release-and-Webcast/",
-            "review_sources": [
-              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm",
-              "https://investors.palantir.com/news-details/2026/Palantir-Announces-Date-of-Third-Quarter-2026-Earnings-Release-and-Webcast/"
-            ],
-            "conclusion": "Reopened issuer financial disclosure and current official news/event calendar; latest same-cutoff SEC financial inputs remain Q2. Retain existing sourced earnings normalization and analyst scenario assumptions; recalculate price multiple at each close. Expiry stops at/before the next announced earnings and within seven trading sessions, not a rolling one-day extension. Any new SEC filing requires review before use."
-          }
-        },
+        "price_sha256": "5702d9281a8ddb87a834f292fa6f8271a25873957a98236a5661bde838c60ec9",
+        "official_reference_status": "REJECTED",
         "official_disclosure_watch": {
-          "as_of": "2026-10-27",
-          "status": "NO_NEW_ELIGIBLE_FILINGS",
+          "as_of": "2026-12-18",
+          "status": "FETCH_OR_VALIDATION_FAILED",
           "filings": [],
           "decision_authority": "RESEARCH_REFRESH_ONLY_NO_CTA_OR_SCORE_EFFECT",
           "source": "https://data.sec.gov/submissions/CIK0001321655.json",
-          "next_action": "RECHECK_DURING_NEXT_EXISTING_SCAN"
-        }
+          "error_type": "HTTPError",
+          "next_action": "RETRY_DURING_NEXT_EXISTING_SCAN"
+        },
+        "fundamental_fetch_status": "FETCH_FAILED",
+        "fetch_error_type": "HTTPError"
       },
       "as_of": "2026-10-08",
       "business_model": "Gotham government/defense software; Foundry data operations; AIP enterprise AI workflow integration; Apollo software deployment. Revenue driven by subscriptions, maintenance and services.",
@@ -2716,9 +2562,9 @@
         },
         "valuation": {
           "status": "PASS",
-          "as_of": "2026-12-17",
-          "price_as_of": "2026-12-17",
-          "valid_through": "2026-12-17",
+          "as_of": "2026-12-18",
+          "price_as_of": "2026-12-18",
+          "valid_through": "2026-12-18",
           "method": "FORWARD_ADJUSTED_PE_WITH_NCI_FCF_CROSSCHECK",
           "rationale": "Uses the low end of current FY2026 adjusted EPS outlook; payer mix, leverage, NCI and one-time contract effects constrain the range.",
           "sources": [
@@ -2728,7 +2574,7 @@
           "price_source": {
             "provider": "yahoo_finance_adjusted_batch",
             "symbol": "THC",
-            "as_of": "2026-12-17",
+            "as_of": "2026-12-18",
             "url": "https://finance.yahoo.com/quote/THC/history/"
           },
           "denominator_source": [
@@ -2767,9 +2613,9 @@
           ],
           "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
           "inputs": {
-            "price": 295.1099853515625,
+            "price": 297.239990234375,
             "denominator": 22.05,
-            "multiple": 13.383672805059524,
+            "multiple": 13.48027166595805,
             "fair_range": [
               8.18482232093811,
               14.487697477735976
@@ -2784,12 +2630,12 @@
         "source": "https://investor.tenethealth.com/home/default.aspx"
       },
       "valuation_input_collection": {
-        "as_of": "2026-12-17",
+        "as_of": "2026-12-18",
         "status": "COMPLETE",
         "gaps": [],
         "price_basis": "adjusted_close",
         "inputs": {
-          "adjusted_close": 295.1099853515625
+          "adjusted_close": 297.239990234375
         },
         "sources": [
           "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx",
@@ -2799,16 +2645,16 @@
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "THC",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "url": "https://finance.yahoo.com/quote/THC/history/"
         },
         "price_observation": {
-          "date": "2026-12-17",
-          "adjusted_close": 295.1099853515625,
-          "raw_close": 295.1099853515625,
+          "date": "2026-12-18",
+          "adjusted_close": 297.239990234375,
+          "raw_close": 297.239990234375,
           "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "a8380741ff165d353abdd4363b7a8b1c3de2c662d50e06fb060fcd555e852989",
+        "price_sha256": "e4a952a01f4fcd53dbe8d5e70fb7b01338c09274194a1ee17d78857cb58aa9f2",
         "official_reference_status": "VERIFIED",
         "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
         "company_name": "Tenet Healthcare Corporation",
@@ -4843,9 +4689,9 @@
       "gates": {
         "valuation": {
           "status": "FAIL",
-          "as_of": "2026-12-17",
-          "price_as_of": "2026-12-17",
-          "valid_through": "2026-12-17",
+          "as_of": "2026-12-18",
+          "price_as_of": "2026-12-18",
+          "valid_through": "2026-12-18",
           "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
           "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
           "sources": [
@@ -4855,7 +4701,7 @@
           "price_source": {
             "provider": "yahoo_finance_adjusted_batch",
             "symbol": "PANW",
-            "as_of": "2026-12-17",
+            "as_of": "2026-12-18",
             "url": "https://finance.yahoo.com/quote/PANW/history/"
           },
           "denominator_source": [
@@ -4894,9 +4740,9 @@
           ],
           "research_grade": "REVIEWED_MODEL",
           "inputs": {
-            "price": 465.989990234375,
+            "price": 487.45001220703125,
             "denominator": 4.28,
-            "multiple": 108.87616594261098,
+            "multiple": 113.89018976799795,
             "fair_range": [
               10.967922434785155,
               20.72128219980715
@@ -4945,12 +4791,12 @@
         }
       },
       "valuation_input_collection": {
-        "as_of": "2026-12-17",
+        "as_of": "2026-12-18",
         "status": "COMPLETE",
         "gaps": [],
         "price_basis": "adjusted_close",
         "inputs": {
-          "adjusted_close": 465.989990234375
+          "adjusted_close": 487.45001220703125
         },
         "sources": [
           "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
@@ -4960,16 +4806,16 @@
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "PANW",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "url": "https://finance.yahoo.com/quote/PANW/history/"
         },
         "price_observation": {
-          "date": "2026-12-17",
-          "adjusted_close": 465.989990234375,
-          "raw_close": 465.989990234375,
+          "date": "2026-12-18",
+          "adjusted_close": 487.45001220703125,
+          "raw_close": 487.45001220703125,
           "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "2c291d3cf91c4e6971135cbcc093e1269e6a86d689340708962632da92aa4d18",
+        "price_sha256": "d7d91cef4c1c8b9c8f29353cd9b235758861162baca80a86ebf176529f28650c",
         "official_reference_status": "VERIFIED",
         "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
         "company_name": "Palo Alto Networks, Inc.",
@@ -5051,7 +4897,7 @@
       "gates": {
         "valuation": {
           "status": "UNKNOWN",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "rationale": "Current-session valuation model not yet validated.",
           "sources": []
         },
@@ -5089,14 +4935,14 @@
         }
       },
       "valuation_input_collection": {
-        "as_of": "2026-12-17",
+        "as_of": "2026-12-18",
         "status": "PARTIAL",
         "gaps": [
           "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
         ],
         "price_basis": "adjusted_close",
         "inputs": {
-          "adjusted_close": 125.22000122070312
+          "adjusted_close": 130.97000122070312
         },
         "sources": [
           "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json"
@@ -5105,16 +4951,16 @@
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "CSCO",
-          "as_of": "2026-12-17",
+          "as_of": "2026-12-18",
           "url": "https://finance.yahoo.com/quote/CSCO/history/"
         },
         "price_observation": {
-          "date": "2026-12-17",
-          "adjusted_close": 125.22000122070312,
-          "raw_close": 125.22000122070312,
+          "date": "2026-12-18",
+          "adjusted_close": 130.97000122070312,
+          "raw_close": 130.97000122070312,
           "provider": "yahoo_finance_adjusted_batch"
         },
-        "price_sha256": "bfb588eda10ac7c9c46fe7b7ed641647bb8406ef5885272bece1eb65fc060cc4",
+        "price_sha256": "d5967023e37574926af41841738ede6adee0995a8b037de75eccdcb993b720a3",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
       }
