@@ -1340,10 +1340,26 @@
       "symbol": "ANET",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-18",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-18",
+          "valid_through": "2026-12-18",
+          "method": "TTM_GAAP_EPS",
+          "inputs": {
+            "price": 226.1999969482422,
+            "denominator": 3.73,
+            "multiple": 60.643430817223106,
+            "fair_range": [
+              11.66,
+              26.02040862
+            ]
+          },
+          "rationale": "GAAP九個月2.98加上前一年第四季0.75；沿用已驗證的前期保守／基準區間。",
+          "sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ]
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -2314,46 +2330,84 @@
       "symbol": "PLTR",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-18",
-          "rationale": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
-          "sources": [],
-          "data_gap": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE"
+          "price_as_of": "2026-12-18",
+          "valid_through": "2026-12-18",
+          "method": "TTM_GAAP_EPS",
+          "inputs": {
+            "price": 204.25999450683594,
+            "denominator": 1.43,
+            "multiple": 142.83915699778737,
+            "fair_range": [
+              13.618350876634358,
+              37.74311992563134
+            ]
+          },
+          "rationale": "九個月GAAP EPS 1.19加前一年第四季0.24；採五年現金折現情境，保留股權薪酬及表決權集中風險。",
+          "sources": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ],
+          "scenarios": [
+            {
+              "growth": 0.16,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.7,
+              "terminal_cash_conversion": 0.8,
+              "years": 5
+            },
+            {
+              "growth": 0.3,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.85,
+              "terminal_cash_conversion": 0.9,
+              "years": 5
+            }
+          ]
         },
         "competitive_advantage": {
           "status": "PASS",
-          "as_of": "2026-10-08",
-          "rationale": "Ontology, integrated operational workflows and fine-grained security controls support switching costs; supported by issuer platform descriptions, not an independent market-share audit.",
+          "as_of": "2026-11-02",
+          "rationale": "Foundry、Ontology與AIP嵌入客戶工作流，支持差異化。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm"
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
           ]
         },
         "structural_growth_runway": {
           "status": "PASS",
-          "as_of": "2026-10-08",
-          "rationale": "Q2 revenue $1.935bn versus $1.004bn; FY26 revenue guidance $8.150–8.158bn supports enterprise/government demand. Guidance remains conditional and procurement cycles are uneven.",
+          "as_of": "2026-11-02",
+          "rationale": "第三季營收年增96%，美國商業營收年增148%；需追蹤續約。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
           ]
         },
         "financial_quality": {
           "status": "PASS",
-          "as_of": "2026-10-08",
-          "rationale": "H1 GAAP operating income $1.666bn; CFO $2.115bn less capex $21.955m = $2.093bn FCF. Cash/securities $9.409bn; H1 SBC $466.801m retained in normalization; contract liabilities helped cash generation.",
+          "as_of": "2026-11-02",
+          "rationale": "第三季GAAP稀釋EPS 0.44，九個月1.19；估值保留股權薪酬影響。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
           ]
         },
         "business_risk_and_governance": {
           "status": "PASS",
-          "as_of": "2026-10-08",
-          "rationale": "Reviewed founder Class F voting concentration and minority control limits, government procurement, competition and AI deployment risks; no automatic hard exclusion established. PASS means researched risk gate, not risk-free or governance endorsement.",
+          "as_of": "2026-11-02",
+          "rationale": "追蹤美國政府預算與合約、創辦人表決權集中及稀釋。",
           "sources": [
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000004/a2025q4ex991earningsrelease.htm",
-            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000039/a2026q2ex991pressrelease.htm"
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
           ]
         }
       },
@@ -4896,10 +4950,25 @@
       "symbol": "CSCO",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-18",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-18",
+          "valid_through": "2026-12-18",
+          "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
+          "inputs": {
+            "price": 130.97000122070312,
+            "denominator": 4.41,
+            "multiple": 29.698412975216126,
+            "fair_range": [
+              9.17235481,
+              18.22317332
+            ]
+          },
+          "rationale": "GAAP指引4.38–4.44中點；沿用已驗證的前期保守／基準區間。",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ]
         },
         "competitive_advantage": {
           "status": "PASS",
