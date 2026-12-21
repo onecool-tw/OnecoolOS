@@ -13,7 +13,7 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "254ae9be2b5846cd68e91b36426f67f3c755d4f89a04c03e1beeac54e210e95c"
+      "sha256": "3b911fcad1a60a546d4ed34e689f9eb7fed0268c41a0a9765c17d401008c2f45"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
@@ -21,18 +21,18 @@
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "467e19e7b1b06d7ac8046ce7e811876b9615e47cf3f7d71fa707ecf4a3fa7c57"
+      "sha256": "51faa70d44dfa5dc380d13686272b84d88e9bb0ffecb94911419613fcc848a53"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "5c293afb95e5acdbb420a9003fdcef8cbdeb0b119b91e59c690522beeeb23855"
+      "sha256": "fb2e3e3126ffc6f7d6b8d6a051eb93d797b17c4cdbb3731d56593dfd907fc71f"
     }
   },
   "source_generated_at": {
-    "dashboard": "2026-12-21T06:02:04.627234+00:00",
+    "dashboard": "2026-12-21T07:27:31.028938+00:00",
     "screen": null,
-    "cta": "2026-12-21T06:05:12.231740+00:00",
-    "context": "2026-12-21T06:05:37.861948+00:00"
+    "cta": "2026-12-21T07:28:34.054594+00:00",
+    "context": "2026-12-21T07:28:37.867939+00:00"
   },
   "screen_as_of": "2026-12-18",
   "display_status": "STALE",
@@ -108,8 +108,7 @@
     "issues": [
       "SCREEN_EXPECTED_AS_OF_MISMATCH",
       "MARKET_PRESSURE_AS_OF_MISMATCH",
-      "REPORT_READINESS_NOT_READY",
-      "MARKET_PRESSURE_INPUTS_NOT_READY"
+      "REPORT_READINESS_NOT_READY"
     ],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
@@ -117,35 +116,30 @@
     "status": "READY",
     "symbols": {
       "1306": {
-        "as_of": "2026-12-18",
+        "as_of": "2026-12-21",
         "update_status": "CURRENT"
       },
       "069500": {
-        "as_of": "2026-12-18",
+        "as_of": "2026-12-21",
         "update_status": "CURRENT"
       }
     },
     "consumer_rule": "STALE_OR_UNKNOWN_ASIA_CTA_BLOCKS_FINAL_EMAIL"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-21",
-    "issues": [
-      "volatility_published_parse_failed",
-      "volatility_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-21T06:05:02.213014+00:00",
+    "generated_at": "2026-12-21T07:28:20.901800+00:00",
     "requested_as_of": "2026-12-21",
-    "status": "UPDATE_INCOMPLETE",
-    "attempts_used": 3,
-    "issues": [
-      "volatility:PUBLISHED_PARSE_FAILED"
-    ],
+    "status": "READY",
+    "attempts_used": 1,
+    "issues": [],
     "sources": {
       "margin": {
         "status": "VERIFIED",
@@ -174,10 +168,11 @@
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261218&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "PUBLISHED_PARSE_FAILED",
-        "as_of": null,
-        "value": null,
-        "error": "VIX_LAST_1_MIN_AVG_NOT_PARSED",
+        "status": "VERIFIED",
+        "as_of": "2026-12-21",
+        "value": 36.74,
+        "value_basis": "LAST_1_MIN_AVG",
+        "error": null,
         "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261221",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
@@ -199,19 +194,19 @@
     },
     "1306": {
       "symbol": "1306",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-21",
       "cta": "HOLD",
       "trend": "BULLISH",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-18"
+      "source_data_as_of": "2026-12-21"
     },
     "069500": {
       "symbol": "069500",
-      "as_of": "2026-12-18",
+      "as_of": "2026-12-21",
       "cta": "WATCH",
       "trend": "MIXED",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-18"
+      "source_data_as_of": "2026-12-21"
     }
   },
   "top5": [
