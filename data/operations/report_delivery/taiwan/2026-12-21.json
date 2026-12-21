@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-21",
-  "generated_at": "2026-12-21T18:00:06.332+08:00",
-  "execution_slot": "18:00_BACKGROUND",
+  "generated_at": "2026-12-21T19:00:08.520+08:00",
+  "execution_slot": "19:00_RECOVERY",
   "execution_status": "PARTIAL",
-  "delivery_status": "UNKNOWN",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": null,
-  "snapshot_sha256": "76ec2210f797c9676c8b5cca7358a23e859e33ac052560b0805f4cc29c5c42d7",
+  "delivery_status": "FAILED",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "6d84a3a3fbb1440fa68cd3257d81cb836c789b9848e5c0afb5078fb9bc1bfab7",
+  "snapshot_sha256": "0339329e31139529bb8e1e61a9cdc8983910691bb3be6be9efcc346450638a89",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -15,39 +15,35 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "FAILED",
+      "observed_at": "2026-12-21T19:00:08.520+08:00",
+      "evidence_sha256": "6d84a3a3fbb1440fa68cd3257d81cb836c789b9848e5c0afb5078fb9bc1bfab7"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-21T18:58:01.005+08:00",
+      "evidence_sha256": "ce0606369912f6eefef4c7e7dbba4e9f068917ecb3acbc303c57d95ac0428dab"
     }
   },
   "data_as_of": {
     "expected": "2026-12-21",
     "pressure": "2026-12-21",
-    "screen": "2026-12-18",
+    "screen": "2026-12-21",
     "margin": "2026-12-18",
     "volatility": "2026-12-21"
   },
   "completed_steps": [
-    "OFFICIAL_MARKET_INPUTS_VERIFIED",
-    "DASHBOARD_PRODUCER_VERIFIED",
-    "PRESSURE_PERSISTENCE_SUCCESS_AND_SSOT_READBACK",
-    "SNAPSHOT_PRESSURE_MATCH_VERIFIED",
-    "SCREEN_RECOVERY_REQUEST_ACCEPTED"
+    "REUSED_CURRENT_PRESSURE",
+    "RECOVERY_PRODUCER_STEPS_VERIFIED",
+    "FINAL_GATES_READY",
+    "SNAPSHOT_AND_ARTIFACT_READBACK_VERIFIED",
+    "EMAIL_DEDUP_CHECKED"
   ],
   "failed_steps": [
-    "SCREEN_EXPECTED_AS_OF_MISMATCH",
-    "REPORT_READINESS_NOT_READY"
+    "EMAIL_AUTOMATIC_APPROVAL_REJECTED"
   ],
   "pending_steps": [
-    "VERIFY_LATEST_SCREEN_RECOVERY_STEPS",
-    "RECHECK_FINAL_GATES",
-    "SAVE_AND_VERIFY_ARTIFACT",
-    "FINAL_EMAIL_DEDUP_AND_DELIVERY"
+    "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "REUSE_CURRENT_PRESSURE_AND_RESUME_FROM_SCREEN_RECOVERY"
+  "next_action": "EMAIL_REQUIRES_VERIFIED_AUTHORIZATION_NO_AUTO_RESEND"
 }
