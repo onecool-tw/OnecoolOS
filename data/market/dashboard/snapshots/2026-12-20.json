@@ -1,0 +1,2944 @@
+{
+  "schema_version": "1.9",
+  "module": "Onecool Market Dashboard",
+  "generated_at": "2026-12-21T03:37:09.552284+00:00",
+  "expected_as_of": "2026-12-18",
+  "data_status": "READY",
+  "last_successful_update_at": "2026-12-21T03:37:09.552284+00:00",
+  "index_cta_basis": {
+    "method": "ETF/index proxies; shared CTA engine",
+    "mappings": {
+      "S&P 500": "SPY",
+      "Nasdaq": "QQQ",
+      "Dow": "DIA",
+      "Russell 2000": "RUSSELL_2000"
+    }
+  },
+  "country_index_cta_basis": {
+    "method": "Local-listed country ETFs; shared CTA engine",
+    "mappings": {
+      "Japan": "1306",
+      "South Korea": "069500"
+    },
+    "as_of": {
+      "Japan": "2026-12-18",
+      "South Korea": "2026-12-18"
+    },
+    "freshness": {
+      "Japan": {
+        "symbol": "1306",
+        "as_of": "2026-12-18",
+        "expected_as_of": "2026-12-18",
+        "update_status": "CURRENT",
+        "reason": "matches latest completed local session"
+      },
+      "South Korea": {
+        "symbol": "069500",
+        "as_of": "2026-12-18",
+        "expected_as_of": "2026-12-18",
+        "update_status": "CURRENT",
+        "reason": "matches latest completed local session"
+      }
+    },
+    "currency_policy": "local-market closing prices in JPY and KRW"
+  },
+  "portfolio_cta_basis": {
+    "method": "Adjusted-close histories; shared CTA engine",
+    "symbols": [
+      "BABA",
+      "XYZ",
+      "SWKS",
+      "RH",
+      "UPBD"
+    ],
+    "as_of": "2026-12-18",
+    "data_status": "READY"
+  },
+  "innovation_option_cta_basis": {
+    "symbols": [
+      "TSLA",
+      "SPCX"
+    ],
+    "policy": {
+      "classification": "small_long_term_innovation_option",
+      "entry_rule": "completed_week_sma30_crosses_above_sma50",
+      "holding_rule": "buy_and_hold_after_entry",
+      "daily_rule": "daily_sma50_200_is_risk_context_only",
+      "death_cross_rule": "stop_adding_and_review_thesis; no_automatic_exit",
+      "exit_rule": "thesis_break_or_position_limit_breach_only"
+    },
+    "display_policy": "always_show_in_us_stock_daily_report"
+  },
+  "innovation_option_watch": [
+    {
+      "symbol": "TSLA",
+      "as_of": "2026-12-18",
+      "current_price": 393.329987,
+      "daily_observations": 1343,
+      "weekly_observations": 279,
+      "classification": "small_long_term_innovation_option",
+      "holding_rule": "buy_and_hold_after_entry",
+      "exit_rule": "thesis_break_or_position_limit_breach_only",
+      "data_status": "READY",
+      "weekly_entry_status": "NO_NEW_ENTRY",
+      "daily_risk_status": "BULLISH",
+      "display_action": "週線空頭：停止新增；既有小部位不自動賣出，檢核投資邏輯",
+      "weekly_ma30": 372.850667,
+      "weekly_ma50": 385.2396,
+      "daily_sma50": 381.6062,
+      "daily_sma200": 379.073775,
+      "weekly_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-07-17",
+        "periods_since_cross": 22,
+        "spread_pct": -3.215903,
+        "phase": "ACTIVE"
+      },
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-12-03",
+        "periods_since_cross": 11,
+        "spread_pct": 0.668056,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "SPCX",
+      "as_of": "2026-12-18",
+      "current_price": 154.0,
+      "daily_observations": 132,
+      "weekly_observations": 28,
+      "classification": "small_long_term_innovation_option",
+      "holding_rule": "buy_and_hold_after_entry",
+      "exit_rule": "thesis_break_or_position_limit_breach_only",
+      "data_status": "ACCUMULATING",
+      "weekly_entry_status": "UNKNOWN",
+      "daily_risk_status": "UNKNOWN",
+      "display_action": "資料累積中；不得建立CTA訊號",
+      "required_daily_observations": 200,
+      "required_weekly_observations": 50
+    }
+  ],
+  "provider": "yahoo_finance_raw_primary",
+  "provider_by_symbol": {
+    "SPY": "yahoo_finance_raw",
+    "QQQ": "yahoo_finance_raw",
+    "RUSSELL_2000": "yahoo_finance_raw",
+    "DIA": "yahoo_finance_raw",
+    "SOXX": "yahoo_finance_raw",
+    "NVDA": "yahoo_finance_raw",
+    "1306": "yahoo_finance_raw",
+    "069500": "yahoo_finance_raw",
+    "BABA": "yahoo_finance_raw",
+    "XYZ": "yahoo_finance_raw",
+    "SWKS": "yahoo_finance_raw",
+    "RH": "yahoo_finance_raw",
+    "UPBD": "yahoo_finance_raw",
+    "TSLA": "yahoo_finance_raw",
+    "0050": "yahoo_finance_raw",
+    "2330": "yahoo_finance_raw",
+    "VIX": "yahoo_finance_raw",
+    "DXY": "yahoo_finance_raw",
+    "US30Y": "yahoo_finance_raw",
+    "BTC": "yahoo_finance_raw",
+    "SPCX": "yahoo_finance_raw"
+  },
+  "history_bootstrap_provider": "yahoo_finance_raw_with_actions_once_when_missing_or_migrating",
+  "cache_policy": "scheduled_writer_only; consumers_read_github_cache",
+  "cta_engine": "onecool_os.market.etf_cta.calculate_cta",
+  "summary_method": "deterministic CTA aggregation; no forecast",
+  "summary": {
+    "us_market_trend": "BULLISH",
+    "ai_market_line": "MIXED",
+    "taiwan_market_trend": "BULLISH",
+    "us_taiwan_synchronization": "SYNCHRONIZED",
+    "market_cta_summary": "BUY=2, HOLD=6, WATCH=4, SELL=1"
+  },
+  "results": [
+    {
+      "symbol": "SPY",
+      "provider_symbol": "SPY",
+      "market": "US",
+      "theme": "broad_market",
+      "as_of": "2026-12-18",
+      "current_price": 727.390015,
+      "sma50": 739.634394,
+      "sma200": 731.547825,
+      "weekly_ma30": 746.072512,
+      "weekly_ma50": 721.674261,
+      "trend": "BULLISH",
+      "cta": "HOLD",
+      "confidence": 50,
+      "reason": "Weekly golden trend is aging without a fresh daily cross.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-06-27",
+        "periods_since_cross": 372,
+        "spread_pct": 1.105405,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2023-04-28",
+        "periods_since_cross": 190,
+        "spread_pct": 3.380784,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "provider_symbol": "QQQ",
+      "market": "US",
+      "theme": "growth_ai",
+      "as_of": "2026-12-18",
+      "current_price": 677.900024,
+      "sma50": 678.133,
+      "sma200": 686.350806,
+      "weekly_ma30": 701.97598,
+      "weekly_ma50": 672.057746,
+      "trend": "MIXED",
+      "cta": "WATCH",
+      "confidence": 75,
+      "reason": "Weekly golden trend remains, but daily trend weakened.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-12-15",
+        "periods_since_cross": 3,
+        "spread_pct": -1.197319,
+        "phase": "CONFIRMED"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2023-05-12",
+        "periods_since_cross": 188,
+        "spread_pct": 4.451736,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "RUSSELL_2000",
+      "provider_symbol": "^RUT",
+      "market": "US",
+      "theme": "small_cap",
+      "as_of": "2026-12-18",
+      "current_price": 2687.169922,
+      "sma50": 2746.173809,
+      "sma200": 2818.135847,
+      "weekly_ma30": 2869.559009,
+      "weekly_ma50": 2784.788008,
+      "trend": "MIXED",
+      "cta": "WATCH",
+      "confidence": 75,
+      "reason": "Weekly golden trend remains, but daily trend weakened.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-11-18",
+        "periods_since_cross": 21,
+        "spread_pct": -2.553533,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-10-31",
+        "periods_since_cross": 59,
+        "spread_pct": 3.044074,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "DIA",
+      "provider_symbol": "DIA",
+      "market": "US",
+      "theme": "blue_chip",
+      "as_of": "2026-12-18",
+      "current_price": 495.339996,
+      "sma50": 509.020684,
+      "sma200": 504.667681,
+      "weekly_ma30": 514.736444,
+      "weekly_ma50": 500.964705,
+      "trend": "BULLISH",
+      "cta": "HOLD",
+      "confidence": 50,
+      "reason": "Weekly golden trend is aging without a fresh daily cross.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-07-10",
+        "periods_since_cross": 364,
+        "spread_pct": 0.862548,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-10-10",
+        "periods_since_cross": 62,
+        "spread_pct": 2.749044,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "SOXX",
+      "provider_symbol": "SOXX",
+      "market": "US",
+      "theme": "semiconductor",
+      "as_of": "2026-12-18",
+      "current_price": 148.740005,
+      "sma50": 149.263373,
+      "sma200": 112.219675,
+      "weekly_ma30": 136.705197,
+      "weekly_ma50": 99.143388,
+      "trend": "BULLISH",
+      "cta": "HOLD",
+      "confidence": 75,
+      "reason": "Weekly golden trend is aging without a fresh daily cross.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-07-08",
+        "periods_since_cross": 366,
+        "spread_pct": 33.009985,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-09-26",
+        "periods_since_cross": 64,
+        "spread_pct": 37.886348,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "provider_symbol": "NVDA",
+      "market": "US",
+      "theme": "ai",
+      "as_of": "2026-12-18",
+      "current_price": 141.220001,
+      "sma50": 173.915829,
+      "sma200": 198.407918,
+      "weekly_ma30": 197.721728,
+      "weekly_ma50": 194.609465,
+      "trend": "MIXED",
+      "cta": "WATCH",
+      "confidence": 75,
+      "reason": "Weekly golden trend remains, but daily trend weakened.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-11-27",
+        "periods_since_cross": 15,
+        "spread_pct": -12.344311,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2023-03-31",
+        "periods_since_cross": 194,
+        "spread_pct": 1.599235,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "1306",
+      "provider_symbol": "1306.T",
+      "market": "JP",
+      "theme": "broad_market",
+      "as_of": "2026-12-18",
+      "current_price": 404.299988,
+      "sma50": 411.833999,
+      "sma200": 405.324444,
+      "weekly_ma30": 416.606677,
+      "weekly_ma50": 403.888794,
+      "trend": "BULLISH",
+      "cta": "HOLD",
+      "confidence": 50,
+      "reason": "Weekly golden trend is aging without a fresh daily cross.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-06-18",
+        "periods_since_cross": 366,
+        "spread_pct": 1.606011,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-03-14",
+        "periods_since_cross": 92,
+        "spread_pct": 3.148858,
+        "phase": "AGING"
+      },
+      "update_status": "CURRENT",
+      "source_data_as_of": "2026-12-18"
+    },
+    {
+      "symbol": "069500",
+      "provider_symbol": "069500.KS",
+      "market": "KR",
+      "theme": "broad_market",
+      "as_of": "2026-12-18",
+      "current_price": 80075.0,
+      "sma50": 84053.201344,
+      "sma200": 101555.099365,
+      "weekly_ma30": 105097.193622,
+      "weekly_ma50": 98339.836696,
+      "trend": "MIXED",
+      "cta": "WATCH",
+      "confidence": 75,
+      "reason": "Weekly golden trend remains, but daily trend weakened.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-11-06",
+        "periods_since_cross": 30,
+        "spread_pct": -17.233894,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-07-04",
+        "periods_since_cross": 76,
+        "spread_pct": 6.871434,
+        "phase": "AGING"
+      },
+      "update_status": "CURRENT",
+      "source_data_as_of": "2026-12-18"
+    },
+    {
+      "symbol": "BABA",
+      "provider_symbol": "BABA",
+      "market": "US",
+      "theme": "portfolio",
+      "as_of": "2026-12-18",
+      "current_price": 83.639999,
+      "sma50": 95.4338,
+      "sma200": 114.199538,
+      "weekly_ma30": 106.880929,
+      "weekly_ma50": 120.558508,
+      "trend": "BEARISH",
+      "cta": "SELL",
+      "confidence": 100,
+      "reason": "Weekly death cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-04-06",
+        "periods_since_cross": 179,
+        "spread_pct": -16.432411,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-06-12",
+        "periods_since_cross": 27,
+        "spread_pct": -11.345179,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "XYZ",
+      "provider_symbol": "XYZ",
+      "market": "US",
+      "theme": "portfolio",
+      "as_of": "2026-12-18",
+      "current_price": 73.849998,
+      "sma50": 77.8708,
+      "sma200": 74.4492,
+      "weekly_ma30": 77.589667,
+      "weekly_ma50": 72.0916,
+      "trend": "BULLISH",
+      "cta": "BUY",
+      "confidence": 50,
+      "reason": "Weekly golden cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-06-02",
+        "periods_since_cross": 139,
+        "spread_pct": 4.595885,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-08-21",
+        "periods_since_cross": 17,
+        "spread_pct": 7.626501,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "SWKS",
+      "provider_symbol": "SWKS",
+      "market": "US",
+      "theme": "portfolio",
+      "as_of": "2026-12-18",
+      "current_price": 81.019997,
+      "sma50": 81.5778,
+      "sma200": 71.298182,
+      "weekly_ma30": 75.665667,
+      "weekly_ma50": 69.400813,
+      "trend": "BULLISH",
+      "cta": "BUY",
+      "confidence": 75,
+      "reason": "Weekly golden cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-06-05",
+        "periods_since_cross": 136,
+        "spread_pct": 14.417783,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-09-11",
+        "periods_since_cross": 14,
+        "spread_pct": 9.02706,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "RH",
+      "provider_symbol": "RH",
+      "market": "US",
+      "theme": "portfolio",
+      "as_of": "2026-12-18",
+      "current_price": 60.919998,
+      "sma50": 112.8332,
+      "sma200": 137.23345,
+      "weekly_ma30": 138.939333,
+      "weekly_ma50": 148.1406,
+      "trend": "BEARISH",
+      "cta": "SELL",
+      "confidence": 100,
+      "reason": "Weekly death cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-09-23",
+        "periods_since_cross": 61,
+        "spread_pct": -17.780104,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-03-13",
+        "periods_since_cross": 40,
+        "spread_pct": -6.211171,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "UPBD",
+      "provider_symbol": "UPBD",
+      "market": "US",
+      "theme": "portfolio",
+      "as_of": "2026-12-18",
+      "current_price": 31.190001,
+      "sma50": 24.0671,
+      "sma200": 19.578366,
+      "weekly_ma30": 20.614653,
+      "weekly_ma50": 19.618246,
+      "trend": "BULLISH",
+      "cta": "BUY",
+      "confidence": 100,
+      "reason": "Weekly golden cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-11-18",
+        "periods_since_cross": 21,
+        "spread_pct": 22.927009,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-08-21",
+        "periods_since_cross": 17,
+        "spread_pct": 5.078986,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "provider_symbol": "TSLA",
+      "market": "US",
+      "theme": "innovation_option",
+      "as_of": "2026-12-18",
+      "current_price": 393.329987,
+      "sma50": 381.6062,
+      "sma200": 379.073775,
+      "weekly_ma30": 372.850667,
+      "weekly_ma50": 385.2396,
+      "trend": "MIXED",
+      "cta": "SELL",
+      "confidence": 75,
+      "reason": "Weekly death cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-12-03",
+        "periods_since_cross": 11,
+        "spread_pct": 0.668056,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-07-17",
+        "periods_since_cross": 22,
+        "spread_pct": -3.215903,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "0050",
+      "provider_symbol": "0050.TW",
+      "market": "TW",
+      "theme": "broad_market",
+      "as_of": "2026-12-18",
+      "current_price": 90.0,
+      "sma50": 98.786,
+      "sma200": 97.662617,
+      "weekly_ma30": 102.913078,
+      "weekly_ma50": 93.42894,
+      "trend": "BULLISH",
+      "cta": "HOLD",
+      "confidence": 50,
+      "reason": "Weekly golden trend is aging without a fresh daily cross.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-07-16",
+        "periods_since_cross": 349,
+        "spread_pct": 1.150269,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-10-03",
+        "periods_since_cross": 62,
+        "spread_pct": 10.151178,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "2330",
+      "provider_symbol": "2330.TW",
+      "market": "TW",
+      "theme": "semiconductor_ai",
+      "as_of": "2026-12-18",
+      "current_price": 2125.0,
+      "sma50": 2258.572169,
+      "sma200": 2247.281986,
+      "weekly_ma30": 2333.246824,
+      "weekly_ma50": 2164.434902,
+      "trend": "BULLISH",
+      "cta": "HOLD",
+      "confidence": 50,
+      "reason": "Weekly golden trend is aging without a fresh daily cross.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-07-10",
+        "periods_since_cross": 352,
+        "spread_pct": 0.502393,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2025-10-03",
+        "periods_since_cross": 62,
+        "spread_pct": 7.799353,
+        "phase": "AGING"
+      }
+    },
+    {
+      "symbol": "VIX",
+      "provider_symbol": "^VIX",
+      "market": "CONTEXT",
+      "theme": "volatility",
+      "as_of": "2026-12-18",
+      "current_price": 17.389999,
+      "sma50": 21.343,
+      "sma200": 18.83685,
+      "weekly_ma30": 18.285333,
+      "weekly_ma50": 19.1094,
+      "trend": "MIXED",
+      "cta": "SELL",
+      "confidence": 75,
+      "reason": "Weekly death cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-11-24",
+        "periods_since_cross": 18,
+        "spread_pct": 13.304506,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-10-09",
+        "periods_since_cross": 10,
+        "spread_pct": -4.312363,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "DXY",
+      "provider_symbol": "DX-Y.NYB",
+      "market": "CONTEXT",
+      "theme": "us_dollar",
+      "as_of": "2026-12-18",
+      "current_price": 106.290001,
+      "sma50": 103.382601,
+      "sma200": 100.7078,
+      "weekly_ma30": 101.3968,
+      "weekly_ma50": 100.28028,
+      "trend": "BULLISH",
+      "cta": "BUY",
+      "confidence": 100,
+      "reason": "Weekly golden cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-04-08",
+        "periods_since_cross": 180,
+        "spread_pct": 2.656001,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-04-02",
+        "periods_since_cross": 37,
+        "spread_pct": 1.1134,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "US30Y",
+      "provider_symbol": "^TYX",
+      "market": "CONTEXT",
+      "theme": "us_30y_yield",
+      "as_of": "2026-12-18",
+      "current_price": 5.372,
+      "sma50": 5.36428,
+      "sma200": 5.16077,
+      "weekly_ma30": 5.245267,
+      "weekly_ma50": 5.09896,
+      "trend": "BULLISH",
+      "cta": "BUY",
+      "confidence": 100,
+      "reason": "Weekly golden cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-03-13",
+        "periods_since_cross": 194,
+        "spread_pct": 3.943404,
+        "phase": "AGING"
+      },
+      "weekly_cross": {
+        "alignment": "GOLDEN",
+        "cross_status": "NONE",
+        "last_cross_status": "GOLDEN",
+        "last_cross_date": "2026-05-22",
+        "periods_since_cross": 30,
+        "spread_pct": 2.869343,
+        "phase": "ACTIVE"
+      }
+    },
+    {
+      "symbol": "BTC",
+      "provider_symbol": "BTC-USD",
+      "market": "CONTEXT",
+      "theme": "crypto_risk_appetite",
+      "as_of": "2026-12-20",
+      "current_price": 46374.601562,
+      "sma50": 59596.146406,
+      "sma200": 68809.808867,
+      "weekly_ma30": 68794.141016,
+      "weekly_ma50": 71283.596953,
+      "trend": "BEARISH",
+      "cta": "SELL",
+      "confidence": 100,
+      "reason": "Weekly death cross remains confirmed or active.",
+      "daily_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-12-04",
+        "periods_since_cross": 16,
+        "spread_pct": -13.390042,
+        "phase": "ACTIVE"
+      },
+      "weekly_cross": {
+        "alignment": "DEATH",
+        "cross_status": "NONE",
+        "last_cross_status": "DEATH",
+        "last_cross_date": "2026-02-22",
+        "periods_since_cross": 43,
+        "spread_pct": -3.492326,
+        "phase": "ACTIVE"
+      },
+      "weekly_data_as_of": "2026-12-20",
+      "weekly_expected_as_of": "2026-12-20",
+      "weekly_data_status": "CURRENT"
+    }
+  ],
+  "us_session_cutoff_policy": "exclude_current_New_York_daily_bar_until_16:15_America/New_York",
+  "excluded_incomplete_us_session": null,
+  "us_short_term_risk_context": {
+    "schema_version": "1.0",
+    "expected_as_of": "2026-12-18",
+    "price_basis": "adjusted_close",
+    "data_status": "READY",
+    "decision_authority": "SHORT_TERM_CONTEXT_ONLY_NO_CTA_OVERRIDE",
+    "results": [
+      {
+        "symbol": "VIX",
+        "provider_symbol": "^VIX",
+        "expected_as_of": "2026-12-18",
+        "as_of": "2026-12-18",
+        "data_status": "READY",
+        "value": 17.389999389648438,
+        "unit": "index_points",
+        "price_basis": "adjusted_close",
+        "decision_authority": "SHORT_TERM_CONTEXT_ONLY",
+        "source": "yahoo_finance_raw",
+        "source_url": "https://finance.yahoo.com/quote/^VIX/history/",
+        "observation_sha256": "b3ba47073f644852b84c8cc5c8d5a2d9c54b0c241fa20c66c2ba341e87aa5c12"
+      },
+      {
+        "symbol": "DXY",
+        "provider_symbol": "DX-Y.NYB",
+        "expected_as_of": "2026-12-18",
+        "as_of": "2026-12-18",
+        "data_status": "READY",
+        "value": 106.29000091552734,
+        "unit": "index_points",
+        "price_basis": "adjusted_close",
+        "decision_authority": "SHORT_TERM_CONTEXT_ONLY",
+        "source": "yahoo_finance_raw",
+        "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB/history/",
+        "observation_sha256": "997991e67e28711544f362b6c53b2234aec6fcb93ff76110d02f9770a9e04d30"
+      },
+      {
+        "symbol": "US10Y",
+        "provider_symbol": "^TNX",
+        "expected_as_of": "2026-12-18",
+        "as_of": "2026-12-18",
+        "data_status": "READY",
+        "value": 4.979000091552734,
+        "unit": "percent",
+        "price_basis": "adjusted_close",
+        "decision_authority": "SHORT_TERM_CONTEXT_ONLY",
+        "source": "yahoo_finance_raw",
+        "source_url": "https://finance.yahoo.com/quote/^TNX/history/",
+        "observation_sha256": "1867d4d5dd09293d9e043bb6cae3f70e2a84a72129cc5fd781783a772492519a"
+      },
+      {
+        "symbol": "US30Y",
+        "provider_symbol": "^TYX",
+        "expected_as_of": "2026-12-18",
+        "as_of": "2026-12-18",
+        "data_status": "READY",
+        "value": 5.372000217437744,
+        "unit": "percent",
+        "price_basis": "adjusted_close",
+        "decision_authority": "SHORT_TERM_CONTEXT_ONLY",
+        "source": "yahoo_finance_raw",
+        "source_url": "https://finance.yahoo.com/quote/^TYX/history/",
+        "observation_sha256": "1f8d30f54f31985e36e66d1185d32978a0a4b1c5ae0f4f4c0260bfe4167eab1d"
+      },
+      {
+        "symbol": "SOX",
+        "provider_symbol": "^SOX",
+        "expected_as_of": "2026-12-18",
+        "as_of": "2026-12-18",
+        "data_status": "READY",
+        "value": 10194.41015625,
+        "unit": "index_points",
+        "price_basis": "adjusted_close",
+        "decision_authority": "SHORT_TERM_CONTEXT_ONLY",
+        "source": "yahoo_finance_raw",
+        "source_url": "https://finance.yahoo.com/quote/^SOX/history/",
+        "observation_sha256": "b16a8df2e9fa22bd785d25e1fb45aab2c4850bcca4d4a9fdbe1fbfa20c52ea5a"
+      }
+    ]
+  },
+  "us_universe_quarterly_review": {
+    "review_period": "2026Q3",
+    "review_cutoff": "2026-09-30",
+    "evidence_session": "2026-10-02",
+    "status": "COMPLETE_NO_CHANGE",
+    "universe_version": "2026Q3-v1",
+    "membership_action": "NO_CHANGE",
+    "universe_size": 70,
+    "reviewed_at": "2026-10-03",
+    "next_scheduled_review_as_of": "2026-12-31"
+  },
+  "us_portfolio_dual_system_scores": {
+    "schema_version": "2.0",
+    "score_version": "onecool_us_dual_v2",
+    "classification": "Onecool proxy scores; not IBD official ratings",
+    "expected_as_of": "2026-12-18",
+    "price_basis": "adjusted_close",
+    "data_status": "READY",
+    "thresholds": {
+      "canslim": 70,
+      "minervini": 80
+    },
+    "fundamentals_policy": "same-run shared inputs; missing or stale inputs are Unknown",
+    "results": [
+      {
+        "symbol": "BABA",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-09-30",
+        "fundamental_sources": [
+          "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm",
+          "https://data.alibabagroup.com/ecms-files/1514386754/b0f928b2-88f0-469d-905e-a714d19fb913/2026%20SEC%20Form%2020-F.pdf"
+        ],
+        "fundamentals_published_as_of": "2026-11-19",
+        "liquidity_average_50d_usd": 996369993.5,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 39,
+        "minervini_score": 5,
+        "passes_dual_system": false
+      },
+      {
+        "symbol": "XYZ",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-09-30",
+        "fundamental_sources": [
+          "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+          "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm"
+        ],
+        "fundamentals_published_as_of": "2026-11-03",
+        "liquidity_average_50d_usd": 475361634.46,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 39,
+        "minervini_score": 55,
+        "passes_dual_system": false
+      },
+      {
+        "symbol": "SWKS",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-10-02",
+        "fundamental_sources": [
+          "https://www.sec.gov/Archives/edgar/data/4127/000000412726000055/swks-20261002.htm",
+          "https://www.sec.gov/Archives/edgar/data/4127/000000412726000052/q426earningsreleaseformex9.htm"
+        ],
+        "fundamentals_published_as_of": "2026-11-10",
+        "liquidity_average_50d_usd": 339823124.68,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 26,
+        "minervini_score": 78,
+        "passes_dual_system": false
+      },
+      {
+        "symbol": "RH",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-10-31",
+        "fundamental_sources": [
+          "https://ir.rh.com/news-events/detail/296/rh-reports-third-quarter-fiscal-2026-results",
+          "https://www.sec.gov/Archives/edgar/data/1528849/000110465926037775/rh-20260331xex99d2.htm"
+        ],
+        "fundamentals_published_as_of": "2026-12-10",
+        "liquidity_average_50d_usd": 125593558.96,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 28,
+        "minervini_score": 8,
+        "passes_dual_system": false
+      },
+      {
+        "symbol": "UPBD",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-09-30",
+        "fundamental_sources": [
+          "https://www.sec.gov/Archives/edgar/data/933036/000119312526438271/upbd-20260930.htm",
+          "https://www.sec.gov/Archives/edgar/data/933036/000093303626000008/upbd-20251231.htm"
+        ],
+        "fundamentals_published_as_of": "2026-10-30",
+        "liquidity_average_50d_usd": 36420479.93,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 56,
+        "minervini_score": 100,
+        "passes_dual_system": false
+      }
+    ]
+  },
+  "daily_top5_scan": {
+    "schema_version": "1.0",
+    "scan_version": "onecool_us_breakout_v1",
+    "score_version": "onecool_us_dual_v2",
+    "thresholds": {
+      "canslim": 70,
+      "minervini": 80
+    },
+    "classification": "Onecool proxy scores; not IBD official ratings",
+    "expected_as_of": "2026-12-18",
+    "data_status": "PARTIAL",
+    "price_basis": "adjusted_close",
+    "universe_size": 70,
+    "universe_governance": {
+      "version": "2026Q3-v1",
+      "target_size": 70,
+      "membership_mode": "VERSIONED_QUARTERLY_GOVERNANCE",
+      "review_cadence": "QUARTERLY_AFTER_LAST_FULL_US_SESSION",
+      "last_reviewed_as_of": "2026-10-02",
+      "next_scheduled_review_as_of": "2026-12-31",
+      "minimum_history_sessions": 252,
+      "minimum_50d_dollar_liquidity_usd": 20000000,
+      "emergency_review_triggers": [
+        "DELISTING_OR_TRADING_TERMINATION",
+        "COMPLETED_MERGER_OR_TICKER_RETIREMENT",
+        "IDENTITY_OR_SECURITY_TYPE_INVALIDATED"
+      ],
+      "daily_membership_mutation": false,
+      "change_control": "VERSION_BUMP_AND_AUDIT_RECORD_REQUIRED"
+    },
+    "validated_count": 63,
+    "coverage_status": "COMPLETE_WITH_VALIDATION_FAILURES",
+    "validated_coverage_pct": 90.0,
+    "research_scope": "FULL_UNIVERSE_ASSESSED_VALIDATED_SUBSET_RANKED",
+    "minimum_technical_confidence": 90,
+    "formal_breakout_count": 4,
+    "top5": [
+      {
+        "symbol": "CSCO",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-10-24",
+        "fundamental_sources": [
+          "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m08/cisco-reports-fourth-quarter-earnings.html",
+          "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+        ],
+        "fundamentals_published_as_of": "2026-11-12",
+        "liquidity_average_50d_usd": 2558225663.45,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 70,
+        "minervini_score": 87,
+        "passes_dual_system": true,
+        "company_name": "Cisco Systems, Inc.",
+        "security_type": "COMMON_STOCK",
+        "rank_score": 80.65,
+        "status": "BREAKOUT",
+        "trigger": "維持突破區且成交量至少為50日均量1.5倍",
+        "formal_breakout": true,
+        "super_growth_bucket": "B",
+        "super_growth_reason": "VALUATION_INPUTS_UNAVAILABLE_OR_STALE",
+        "quality_gate_status": {
+          "competitive_advantage": {
+            "status": "PASS",
+            "as_of": "2026-11-12",
+            "rationale": "企業網路裝機基礎及安全、觀測產品組合支持交叉銷售。",
+            "sources": [
+              "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "structural_growth_runway": {
+            "status": "PASS",
+            "as_of": "2026-11-12",
+            "rationale": "本季營收年增24%，公司預期FY27超大規模客戶AI基建營收90億美元。",
+            "sources": [
+              "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "financial_quality": {
+            "status": "PASS",
+            "as_of": "2026-11-12",
+            "rationale": "GAAP營業利益率30.2%，季營業現金流44億美元。",
+            "sources": [
+              "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "business_risk_and_governance": {
+            "status": "PASS",
+            "as_of": "2026-11-12",
+            "rationale": "追蹤AI訂單轉營收、競爭與併購整合。",
+            "sources": [
+              "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "circle_of_competence": {
+            "status": "UNKNOWN",
+            "as_of": null,
+            "rationale": null,
+            "sources": [],
+            "data_gap": "MISSING_SOURCE_BACKED_CIRCLE_OF_COMPETENCE_ASSESSMENT",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "valuation": {
+            "status": "UNKNOWN",
+            "as_of": "2026-12-18",
+            "rationale": "Current-session valuation model not yet validated.",
+            "sources": [],
+            "data_gap": "MISSING_SOURCE_BACKED_VALUATION_ASSESSMENT",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          }
+        },
+        "evidence_coverage": "PARTIAL",
+        "missing_evidence": [
+          "circle_of_competence",
+          "valuation"
+        ],
+        "quality_data_gaps": {},
+        "valuation_posture": "UNRESOLVED_WITH_SPECIFIC_GAP",
+        "cyclical_review_required": false,
+        "evidence_as_of": null,
+        "manual_confirmation_required": [
+          "circle_of_competence"
+        ],
+        "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
+        "decision_authority": "RESEARCH_QUALITY_ONLY",
+        "quality_gate_application": "FORMAL_NEW_CANDIDATE_RESEARCH_GATE",
+        "action_eligibility": "RESEARCH_ONLY_VALUATION_DATA_GAP",
+        "valuation_input_collection": {
+          "as_of": "2026-12-18",
+          "status": "PARTIAL",
+          "gaps": [
+            "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
+          ],
+          "price_basis": "adjusted_close",
+          "inputs": {
+            "adjusted_close": 130.97000122070312
+          },
+          "sources": [
+            "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json"
+          ],
+          "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "CSCO",
+            "as_of": "2026-12-18",
+            "url": "https://finance.yahoo.com/quote/CSCO/history/"
+          },
+          "price_observation": {
+            "date": "2026-12-18",
+            "adjusted_close": 130.97000122070312,
+            "raw_close": 130.97000122070312,
+            "provider": "yahoo_finance_adjusted_batch"
+          },
+          "price_sha256": "d5967023e37574926af41841738ede6adee0995a8b037de75eccdcb993b720a3",
+          "fundamental_fetch_status": "FETCH_FAILED",
+          "fetch_error_type": "HTTPError"
+        },
+        "lynch_research": {
+          "version": "onecool_lynch_research_v1",
+          "company_type": {
+            "status": "PROVISIONAL",
+            "primary": "FAST_GROWER",
+            "candidates": [
+              "FAST_GROWER"
+            ],
+            "evidence": [
+              {
+                "field": "verified_quality_gates",
+                "value": [
+                  "structural_growth_runway",
+                  "financial_quality"
+                ],
+                "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
+              }
+            ],
+            "unresolved_categories": [
+              "SLOW_GROWER",
+              "STALWART",
+              "CYCLICAL",
+              "TURNAROUND",
+              "ASSET_PLAY"
+            ]
+          },
+          "investment_story": {
+            "status": "EVIDENCE_ONLY",
+            "evidence": [
+              {
+                "field": "competitive_advantage",
+                "value": "PASS",
+                "as_of": "2026-11-12",
+                "rationale": "企業網路裝機基礎及安全、觀測產品組合支持交叉銷售。",
+                "sources": [
+                  "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+                ]
+              },
+              {
+                "field": "structural_growth_runway",
+                "value": "PASS",
+                "as_of": "2026-11-12",
+                "rationale": "本季營收年增24%，公司預期FY27超大規模客戶AI基建營收90億美元。",
+                "sources": [
+                  "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+                ]
+              },
+              {
+                "field": "financial_quality",
+                "value": "PASS",
+                "as_of": "2026-11-12",
+                "rationale": "GAAP營業利益率30.2%，季營業現金流44億美元。",
+                "sources": [
+                  "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+                ]
+              },
+              {
+                "field": "business_risk_and_governance",
+                "value": "PASS",
+                "as_of": "2026-11-12",
+                "rationale": "追蹤AI訂單轉營收、競爭與併購整合。",
+                "sources": [
+                  "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+                ]
+              }
+            ],
+            "required_manual_confirmation": [
+              "BUSINESS_DRIVER",
+              "DURABILITY",
+              "MANAGEMENT_EXECUTION"
+            ]
+          },
+          "story_break_conditions": [
+            {
+              "condition": "VERIFIED_COMPETITIVE_ADVANTAGE_FAILS",
+              "meaning": "Investment story requires review"
+            },
+            {
+              "condition": "VERIFIED_STRUCTURAL_GROWTH_RUNWAY_FAILS",
+              "meaning": "Growth story requires review"
+            },
+            {
+              "condition": "VERIFIED_FINANCIAL_QUALITY_OR_GOVERNANCE_FAILS",
+              "meaning": "Quality story requires review"
+            }
+          ],
+          "policy": {
+            "decision_authority": "NONE",
+            "ranking_effect": "NONE",
+            "score_effect": "NONE",
+            "cta_effect": "NONE",
+            "action_effect": "NONE",
+            "observation_is_research_lead_only": true,
+            "manual_confirmation_required": true
+          }
+        }
+      },
+      {
+        "symbol": "ANET",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-06-30",
+        "fundamental_sources": [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json"
+        ],
+        "fundamentals_published_as_of": "2026-08-05",
+        "liquidity_average_50d_usd": 1518771687.59,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 69,
+        "minervini_score": 100,
+        "passes_dual_system": false,
+        "company_name": "Arista Networks, Inc.",
+        "security_type": "COMMON_STOCK",
+        "rank_score": 86.05,
+        "status": "BREAKOUT",
+        "trigger": "維持突破區且成交量至少為50日均量1.5倍",
+        "formal_breakout": true,
+        "super_growth_bucket": "B",
+        "super_growth_reason": "VALUATION_INPUTS_UNAVAILABLE_OR_STALE",
+        "quality_gate_status": {
+          "competitive_advantage": {
+            "status": "PASS",
+            "as_of": "2026-11-03",
+            "rationale": "EOS與開放AI網路架構形成差異化。",
+            "sources": [
+              "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "structural_growth_runway": {
+            "status": "PASS",
+            "as_of": "2026-11-03",
+            "rationale": "第三季營收年增58.5%，資料中心及AI網路帶動。",
+            "sources": [
+              "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "financial_quality": {
+            "status": "PASS",
+            "as_of": "2026-11-03",
+            "rationale": "第三季GAAP營業利益率44.9%，稀釋EPS 1.22美元。",
+            "sources": [
+              "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "business_risk_and_governance": {
+            "status": "PASS",
+            "as_of": "2026-11-03",
+            "rationale": "追蹤大客戶資本支出、供應集中及出口風險。",
+            "sources": [
+              "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "circle_of_competence": {
+            "status": "UNKNOWN",
+            "as_of": null,
+            "rationale": null,
+            "sources": [],
+            "data_gap": "MISSING_SOURCE_BACKED_CIRCLE_OF_COMPETENCE_ASSESSMENT",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "valuation": {
+            "status": "UNKNOWN",
+            "as_of": "2026-12-18",
+            "rationale": "Current-session valuation model not yet validated.",
+            "sources": [],
+            "data_gap": "MISSING_SOURCE_BACKED_VALUATION_ASSESSMENT",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          }
+        },
+        "evidence_coverage": "PARTIAL",
+        "missing_evidence": [
+          "circle_of_competence",
+          "valuation"
+        ],
+        "quality_data_gaps": {},
+        "valuation_posture": "UNRESOLVED_WITH_SPECIFIC_GAP",
+        "cyclical_review_required": false,
+        "evidence_as_of": "2026-10-07",
+        "manual_confirmation_required": [
+          "circle_of_competence"
+        ],
+        "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
+        "decision_authority": "RESEARCH_QUALITY_ONLY",
+        "quality_gate_application": "FORMAL_NEW_CANDIDATE_RESEARCH_GATE",
+        "action_eligibility": "RESEARCH_ONLY_VALUATION_DATA_GAP",
+        "valuation_input_collection": {
+          "as_of": "2026-12-18",
+          "status": "PARTIAL",
+          "gaps": [
+            "OFFICIAL_REFERENCE_EXPIRED_OR_NOT_POINT_IN_TIME",
+            "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
+          ],
+          "price_basis": "adjusted_close",
+          "inputs": {
+            "adjusted_close": 226.1999969482422
+          },
+          "sources": [
+            "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json"
+          ],
+          "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "ANET",
+            "as_of": "2026-12-18",
+            "url": "https://finance.yahoo.com/quote/ANET/history/"
+          },
+          "price_observation": {
+            "date": "2026-12-18",
+            "adjusted_close": 226.1999969482422,
+            "raw_close": 226.1999969482422,
+            "provider": "yahoo_finance_adjusted_batch"
+          },
+          "price_sha256": "37e30e77acef29b8151d6aa960c7dd49c2cf7861bcb324de2d829bf3c0f0c48a",
+          "official_reference_status": "REJECTED",
+          "fundamental_fetch_status": "FETCH_FAILED",
+          "fetch_error_type": "HTTPError"
+        },
+        "lynch_research": {
+          "version": "onecool_lynch_research_v1",
+          "company_type": {
+            "status": "PROVISIONAL",
+            "primary": "FAST_GROWER",
+            "candidates": [
+              "FAST_GROWER"
+            ],
+            "evidence": [
+              {
+                "field": "verified_quality_gates",
+                "value": [
+                  "structural_growth_runway",
+                  "financial_quality"
+                ],
+                "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
+              }
+            ],
+            "unresolved_categories": [
+              "SLOW_GROWER",
+              "STALWART",
+              "CYCLICAL",
+              "TURNAROUND",
+              "ASSET_PLAY"
+            ]
+          },
+          "investment_story": {
+            "status": "EVIDENCE_ONLY",
+            "evidence": [
+              {
+                "field": "competitive_advantage",
+                "value": "PASS",
+                "as_of": "2026-11-03",
+                "rationale": "EOS與開放AI網路架構形成差異化。",
+                "sources": [
+                  "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+                ]
+              },
+              {
+                "field": "structural_growth_runway",
+                "value": "PASS",
+                "as_of": "2026-11-03",
+                "rationale": "第三季營收年增58.5%，資料中心及AI網路帶動。",
+                "sources": [
+                  "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+                ]
+              },
+              {
+                "field": "financial_quality",
+                "value": "PASS",
+                "as_of": "2026-11-03",
+                "rationale": "第三季GAAP營業利益率44.9%，稀釋EPS 1.22美元。",
+                "sources": [
+                  "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+                ]
+              },
+              {
+                "field": "business_risk_and_governance",
+                "value": "PASS",
+                "as_of": "2026-11-03",
+                "rationale": "追蹤大客戶資本支出、供應集中及出口風險。",
+                "sources": [
+                  "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx"
+                ]
+              }
+            ],
+            "required_manual_confirmation": [
+              "BUSINESS_DRIVER",
+              "DURABILITY",
+              "MANAGEMENT_EXECUTION"
+            ]
+          },
+          "story_break_conditions": [
+            {
+              "condition": "VERIFIED_COMPETITIVE_ADVANTAGE_FAILS",
+              "meaning": "Investment story requires review"
+            },
+            {
+              "condition": "VERIFIED_STRUCTURAL_GROWTH_RUNWAY_FAILS",
+              "meaning": "Growth story requires review"
+            },
+            {
+              "condition": "VERIFIED_FINANCIAL_QUALITY_OR_GOVERNANCE_FAILS",
+              "meaning": "Quality story requires review"
+            }
+          ],
+          "policy": {
+            "decision_authority": "NONE",
+            "ranking_effect": "NONE",
+            "score_effect": "NONE",
+            "cta_effect": "NONE",
+            "action_effect": "NONE",
+            "observation_is_research_lead_only": true,
+            "manual_confirmation_required": true
+          }
+        }
+      },
+      {
+        "symbol": "THC",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-06-30",
+        "fundamental_sources": [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0000070318.json"
+        ],
+        "fundamentals_published_as_of": "2026-07-29",
+        "liquidity_average_50d_usd": 225517219.03,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 59,
+        "minervini_score": 100,
+        "passes_dual_system": false,
+        "company_name": "Tenet Healthcare Corporation",
+        "security_type": "COMMON_STOCK",
+        "rank_score": 81.55,
+        "status": "BREAKOUT",
+        "trigger": "維持突破區且成交量至少為50日均量1.5倍",
+        "formal_breakout": true,
+        "super_growth_bucket": "A",
+        "super_growth_reason": "SUPER_GROWTH_QUALIFIED",
+        "quality_gate_status": {
+          "competitive_advantage": {
+            "status": "PASS",
+            "as_of": "2026-10-29",
+            "rationale": "USPI 持有 535 家門診手術中心及 25 家外科醫院的權益，分布 37 州，具規模及醫師網絡優勢。",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "structural_growth_runway": {
+            "status": "PASS",
+            "as_of": "2026-10-29",
+            "rationale": "第三季門診事業調整後 EBITDA 年增 9.1%，全年集團展望上修；分開看門診成長與合約終止收入。",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "financial_quality": {
+            "status": "PASS",
+            "as_of": "2026-10-29",
+            "rationale": "前三季營運現金流 35.07 億美元；淨負債／調整後 EBITDA 為 2.11 倍；估值使用調整後 EPS 指引低端並核對現金流。",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "business_risk_and_governance": {
+            "status": "PASS",
+            "as_of": "2026-10-29",
+            "rationale": "CommonSpirit 合約時程變更帶來一次性追認；給付、少數股東分配與槓桿仍是主要風險。",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "circle_of_competence": {
+            "status": "UNKNOWN",
+            "as_of": "2026-10-13",
+            "rationale": "正式建倉前確認醫療給付、NCI與營運驅動，不阻擋研究排名。",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Second-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+            ],
+            "data_gap": "PRE_TRADE_USER_CONFIRMATION_ONLY",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "valuation": {
+            "status": "PASS",
+            "as_of": "2026-12-18",
+            "rationale": "Uses the low end of current FY2026 adjusted EPS outlook; payer mix, leverage, NCI and one-time contract effects constrain the range.",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": "FORWARD_ADJUSTED_PE_WITH_NCI_FCF_CROSSCHECK",
+            "price_as_of": "2026-12-18",
+            "valid_through": "2026-12-18",
+            "inputs": {
+              "price": 297.239990234375,
+              "denominator": 22.05,
+              "multiple": 13.48027166595805,
+              "fair_range": [
+                8.18482232093811,
+                14.487697477735976
+              ]
+            }
+          }
+        },
+        "evidence_coverage": "PARTIAL",
+        "missing_evidence": [
+          "circle_of_competence"
+        ],
+        "quality_data_gaps": {},
+        "valuation_posture": "ATTRACTIVE_OR_FAIR",
+        "cyclical_review_required": false,
+        "evidence_as_of": "2026-10-29",
+        "manual_confirmation_required": [
+          "circle_of_competence"
+        ],
+        "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
+        "decision_authority": "RESEARCH_QUALITY_ONLY",
+        "quality_gate_application": "FORMAL_NEW_CANDIDATE_RESEARCH_GATE",
+        "action_eligibility": "REQUIRES_CIRCLE_OF_COMPETENCE_CONFIRMATION_AND_MARKET_GATES",
+        "valuation_input_collection": {
+          "as_of": "2026-12-18",
+          "status": "COMPLETE",
+          "gaps": [],
+          "price_basis": "adjusted_close",
+          "inputs": {
+            "adjusted_close": 297.239990234375
+          },
+          "sources": [
+            "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "THC",
+            "as_of": "2026-12-18",
+            "url": "https://finance.yahoo.com/quote/THC/history/"
+          },
+          "price_observation": {
+            "date": "2026-12-18",
+            "adjusted_close": 297.239990234375,
+            "raw_close": 297.239990234375,
+            "provider": "yahoo_finance_adjusted_batch"
+          },
+          "price_sha256": "e4a952a01f4fcd53dbe8d5e70fb7b01338c09274194a1ee17d78857cb58aa9f2",
+          "official_reference_status": "VERIFIED",
+          "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
+          "company_name": "Tenet Healthcare Corporation",
+          "official_reference": {
+            "symbol": "THC",
+            "company_name": "Tenet Healthcare Corporation",
+            "published_at": "2026-10-29",
+            "valid_through": "2027-01-27",
+            "reviewed_as_of": "2026-11-07",
+            "sources": [
+              "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "reported_facts": {
+              "FY26_adjusted_EPS_guidance": [
+                22.05,
+                23.01
+              ],
+              "FY26_adjusted_FCF_million": [
+                2825,
+                3125
+              ],
+              "net_debt_to_adjusted_EBITDA": 2.11
+            },
+            "model_gaps": [],
+            "refresh_on": [
+              "NEW_EARNINGS_OR_GUIDANCE",
+              "MATERIAL_CORPORATE_EVENT",
+              "REFERENCE_EXPIRY"
+            ],
+            "valuation_model": {
+              "method": "FORWARD_ADJUSTED_PE_WITH_NCI_FCF_CROSSCHECK",
+              "denominator": 22.05,
+              "currency": "USD",
+              "share_basis": "listed_security",
+              "normalization_bridge": {
+                "formula": "Low end of FY2026 adjusted diluted EPS outlook 22.05",
+                "limitations": "Adjusted outlook excludes specified one-time items; FCF and leverage are cross-checks, not double deductions."
+              },
+              "denominator_source": [
+                "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+              ],
+              "fair_range": [
+                8.18482232093811,
+                14.487697477735976
+              ],
+              "scenarios": [
+                {
+                  "name": "conservative",
+                  "years": 5,
+                  "growth": 0.05,
+                  "required_return": 0.12,
+                  "terminal_growth": 0.02,
+                  "cash_conversion": 0.55,
+                  "terminal_cash_conversion": 0.8
+                },
+                {
+                  "name": "base",
+                  "years": 5,
+                  "growth": 0.08,
+                  "required_return": 0.1,
+                  "terminal_growth": 0.03,
+                  "cash_conversion": 0.65,
+                  "terminal_cash_conversion": 0.85
+                }
+              ],
+              "policy_version": "onecool_equity_screen_v1",
+              "rationale": "Uses the low end of current FY2026 adjusted EPS outlook; payer mix, leverage, NCI and one-time contract effects constrain the range.",
+              "fair_range_rationale": "Uses the low end of current FY2026 adjusted EPS outlook; payer mix, leverage, NCI and one-time contract effects constrain the range.",
+              "fair_range_sources": [
+                "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx",
+                "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+              ],
+              "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
+              "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE"
+            },
+            "review_note": "Recovery review on Oct27 for Oct26 price cutoff only. Official earnings/guidance source reopened. Existing analyst model retained, not new issuer guidance; no future validity extension. New earnings or material events require re-review.",
+            "source_review": {
+              "status": "VERIFIED_CURRENT_OFFICIAL",
+              "checked_at": "2026-11-07T00:35:00+00:00",
+              "information_cutoff": "2026-11-06"
+            }
+          }
+        },
+        "lynch_research": {
+          "version": "onecool_lynch_research_v1",
+          "company_type": {
+            "status": "PROVISIONAL",
+            "primary": "FAST_GROWER",
+            "candidates": [
+              "FAST_GROWER"
+            ],
+            "evidence": [
+              {
+                "field": "verified_quality_gates",
+                "value": [
+                  "structural_growth_runway",
+                  "financial_quality"
+                ],
+                "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
+              }
+            ],
+            "unresolved_categories": [
+              "SLOW_GROWER",
+              "STALWART",
+              "CYCLICAL",
+              "TURNAROUND",
+              "ASSET_PLAY"
+            ]
+          },
+          "investment_story": {
+            "status": "EVIDENCE_ONLY",
+            "evidence": [
+              {
+                "field": "competitive_advantage",
+                "value": "PASS",
+                "as_of": "2026-10-29",
+                "rationale": "USPI 持有 535 家門診手術中心及 25 家外科醫院的權益，分布 37 州，具規模及醫師網絡優勢。",
+                "sources": [
+                  "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+                ]
+              },
+              {
+                "field": "structural_growth_runway",
+                "value": "PASS",
+                "as_of": "2026-10-29",
+                "rationale": "第三季門診事業調整後 EBITDA 年增 9.1%，全年集團展望上修；分開看門診成長與合約終止收入。",
+                "sources": [
+                  "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+                ]
+              },
+              {
+                "field": "financial_quality",
+                "value": "PASS",
+                "as_of": "2026-10-29",
+                "rationale": "前三季營運現金流 35.07 億美元；淨負債／調整後 EBITDA 為 2.11 倍；估值使用調整後 EPS 指引低端並核對現金流。",
+                "sources": [
+                  "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+                ]
+              },
+              {
+                "field": "business_risk_and_governance",
+                "value": "PASS",
+                "as_of": "2026-10-29",
+                "rationale": "CommonSpirit 合約時程變更帶來一次性追認；給付、少數股東分配與槓桿仍是主要風險。",
+                "sources": [
+                  "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx"
+                ]
+              },
+              {
+                "field": "valuation",
+                "value": "PASS",
+                "as_of": "2026-12-18",
+                "rationale": "Uses the low end of current FY2026 adjusted EPS outlook; payer mix, leverage, NCI and one-time contract effects constrain the range.",
+                "sources": [
+                  "https://investor.tenethealth.com/press-releases/press-release-details/2026/Tenet-Reports-Strong-Third-Quarter-2026-Results-Raises-2026-Financial-Outlook/default.aspx",
+                  "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+                ]
+              }
+            ],
+            "required_manual_confirmation": [
+              "BUSINESS_DRIVER",
+              "DURABILITY",
+              "MANAGEMENT_EXECUTION"
+            ]
+          },
+          "story_break_conditions": [
+            {
+              "condition": "VERIFIED_COMPETITIVE_ADVANTAGE_FAILS",
+              "meaning": "Investment story requires review"
+            },
+            {
+              "condition": "VERIFIED_STRUCTURAL_GROWTH_RUNWAY_FAILS",
+              "meaning": "Growth story requires review"
+            },
+            {
+              "condition": "VERIFIED_FINANCIAL_QUALITY_OR_GOVERNANCE_FAILS",
+              "meaning": "Quality story requires review"
+            }
+          ],
+          "policy": {
+            "decision_authority": "NONE",
+            "ranking_effect": "NONE",
+            "score_effect": "NONE",
+            "cta_effect": "NONE",
+            "action_effect": "NONE",
+            "observation_is_research_lead_only": true,
+            "manual_confirmation_required": true
+          }
+        }
+      },
+      {
+        "symbol": "PANW",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-10-31",
+        "fundamental_sources": [
+          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+          "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+        ],
+        "fundamentals_published_as_of": "2026-11-18",
+        "liquidity_average_50d_usd": 2969449110.37,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 56,
+        "minervini_score": 100,
+        "passes_dual_system": false,
+        "company_name": "Palo Alto Networks, Inc.",
+        "security_type": "COMMON_STOCK",
+        "rank_score": 80.2,
+        "status": "BREAKOUT",
+        "trigger": "維持突破區且成交量至少為50日均量1.5倍",
+        "formal_breakout": true,
+        "super_growth_bucket": "B",
+        "super_growth_reason": "VALUATION_ABOVE_DISCIPLINED_RANGE",
+        "quality_gate_status": {
+          "competitive_advantage": {
+            "status": "PASS",
+            "as_of": "2026-12-09",
+            "rationale": "整合網路、雲端與身分安全，次世代資安 ARR 97.3 億美元，支持跨產品銷售與平台規模。",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+              "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "structural_growth_runway": {
+            "status": "PASS",
+            "as_of": "2026-12-09",
+            "rationale": "季度營收增39%、RPO增35%；包含併購影響，不把報表增幅直接當成長期有機成長。",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+              "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "financial_quality": {
+            "status": "PASS",
+            "as_of": "2026-12-09",
+            "rationale": "當季營運現金流19.29億美元、資本支出0.87億；GAAP淨利含一次性稅務影響，且股票薪酬顯著。 營業利益降至 0.96 億美元，扣資本支出後現金流 18.42 億美元。",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+              "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "business_risk_and_governance": {
+            "status": "PASS",
+            "as_of": "2026-12-09",
+            "rationale": "CyberArk 整合、Applied Compute 擬收購、股票薪酬及稅務波動為主要風險；現有公開資料未否決研究資格。",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+              "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "circle_of_competence": {
+            "status": "UNKNOWN",
+            "as_of": null,
+            "rationale": null,
+            "sources": [],
+            "data_gap": "MISSING_SOURCE_BACKED_CIRCLE_OF_COMPETENCE_ASSESSMENT",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "valuation": {
+            "status": "FAIL",
+            "as_of": "2026-12-18",
+            "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
+            "price_as_of": "2026-12-18",
+            "valid_through": "2026-12-18",
+            "inputs": {
+              "price": 487.45001220703125,
+              "denominator": 4.28,
+              "multiple": 113.89018976799795,
+              "fair_range": [
+                10.967922434785155,
+                20.72128219980715
+              ]
+            }
+          }
+        },
+        "evidence_coverage": "PARTIAL",
+        "missing_evidence": [
+          "circle_of_competence"
+        ],
+        "quality_data_gaps": {},
+        "valuation_posture": "ABOVE_DISCIPLINED_RANGE",
+        "cyclical_review_required": false,
+        "evidence_as_of": "2026-11-18",
+        "manual_confirmation_required": [
+          "circle_of_competence"
+        ],
+        "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
+        "decision_authority": "RESEARCH_QUALITY_ONLY",
+        "quality_gate_application": "FORMAL_NEW_CANDIDATE_RESEARCH_GATE",
+        "action_eligibility": "RESEARCH_ONLY_VALUATION_TOO_HIGH",
+        "valuation_input_collection": {
+          "as_of": "2026-12-18",
+          "status": "COMPLETE",
+          "gaps": [],
+          "price_basis": "adjusted_close",
+          "inputs": {
+            "adjusted_close": 487.45001220703125
+          },
+          "sources": [
+            "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PANW",
+            "as_of": "2026-12-18",
+            "url": "https://finance.yahoo.com/quote/PANW/history/"
+          },
+          "price_observation": {
+            "date": "2026-12-18",
+            "adjusted_close": 487.45001220703125,
+            "raw_close": 487.45001220703125,
+            "provider": "yahoo_finance_adjusted_batch"
+          },
+          "price_sha256": "d7d91cef4c1c8b9c8f29353cd9b235758861162baca80a86ebf176529f28650c",
+          "official_reference_status": "VERIFIED",
+          "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
+          "company_name": "Palo Alto Networks, Inc.",
+          "official_reference": {
+            "symbol": "PANW",
+            "company_name": "Palo Alto Networks, Inc.",
+            "published_at": "2026-11-18",
+            "valid_through": "2027-02-01",
+            "sources": [
+              "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "reported_facts": {
+              "FY27_adjusted_EPS_guidance": [
+                4.26,
+                4.3
+              ]
+            },
+            "model_gaps": [],
+            "refresh_on": [
+              "NEW_EARNINGS_OR_GUIDANCE",
+              "MATERIAL_CORPORATE_EVENT",
+              "REFERENCE_EXPIRY"
+            ],
+            "valuation_model": {
+              "method": "FORWARD_NON_GAAP_PE_WITH_CASH_CONVERSION_STRESS",
+              "denominator": 4.28,
+              "currency": "USD",
+              "share_basis": "listed_security",
+              "normalization_bridge": {
+                "formula": "(4.26 + 4.30) / 2",
+                "limitations": "Issuer non-GAAP guidance for existing consolidated group; no unclosed acquisition uplift."
+              },
+              "denominator_source": [
+                "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results"
+              ],
+              "fair_range": [
+                10.967922434785155,
+                20.72128219980715
+              ],
+              "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+              "fair_range_rationale": "Explicit Onecool scenarios, independent of market price.",
+              "fair_range_sources": [
+                "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+              ],
+              "scenarios": [
+                {
+                  "name": "conservative",
+                  "years": 5,
+                  "growth": 0.1,
+                  "required_return": 0.12,
+                  "terminal_growth": 0.025,
+                  "cash_conversion": 0.65,
+                  "terminal_cash_conversion": 0.8
+                },
+                {
+                  "name": "base",
+                  "years": 5,
+                  "growth": 0.16,
+                  "required_return": 0.1,
+                  "terminal_growth": 0.03,
+                  "cash_conversion": 0.75,
+                  "terminal_cash_conversion": 0.85
+                }
+              ],
+              "policy_version": "onecool_equity_screen_v1",
+              "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE"
+            }
+          }
+        },
+        "lynch_research": {
+          "version": "onecool_lynch_research_v1",
+          "company_type": {
+            "status": "PROVISIONAL",
+            "primary": "FAST_GROWER",
+            "candidates": [
+              "FAST_GROWER"
+            ],
+            "evidence": [
+              {
+                "field": "verified_quality_gates",
+                "value": [
+                  "structural_growth_runway",
+                  "financial_quality"
+                ],
+                "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
+              }
+            ],
+            "unresolved_categories": [
+              "SLOW_GROWER",
+              "STALWART",
+              "CYCLICAL",
+              "TURNAROUND",
+              "ASSET_PLAY"
+            ]
+          },
+          "investment_story": {
+            "status": "EVIDENCE_ONLY",
+            "evidence": [
+              {
+                "field": "competitive_advantage",
+                "value": "PASS",
+                "as_of": "2026-12-09",
+                "rationale": "整合網路、雲端與身分安全，次世代資安 ARR 97.3 億美元，支持跨產品銷售與平台規模。",
+                "sources": [
+                  "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+                  "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+                ]
+              },
+              {
+                "field": "structural_growth_runway",
+                "value": "PASS",
+                "as_of": "2026-12-09",
+                "rationale": "季度營收增39%、RPO增35%；包含併購影響，不把報表增幅直接當成長期有機成長。",
+                "sources": [
+                  "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+                  "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+                ]
+              },
+              {
+                "field": "financial_quality",
+                "value": "PASS",
+                "as_of": "2026-12-09",
+                "rationale": "當季營運現金流19.29億美元、資本支出0.87億；GAAP淨利含一次性稅務影響，且股票薪酬顯著。 營業利益降至 0.96 億美元，扣資本支出後現金流 18.42 億美元。",
+                "sources": [
+                  "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+                  "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+                ]
+              },
+              {
+                "field": "business_risk_and_governance",
+                "value": "PASS",
+                "as_of": "2026-12-09",
+                "rationale": "CyberArk 整合、Applied Compute 擬收購、股票薪酬及稅務波動為主要風險；現有公開資料未否決研究資格。",
+                "sources": [
+                  "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+                  "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial"
+                ]
+              },
+              {
+                "field": "valuation",
+                "value": "FAIL",
+                "as_of": "2026-12-18",
+                "rationale": "Issuer EPS guidance midpoint with five-year cash conversion stress reflecting stock compensation and integration risk.",
+                "sources": [
+                  "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results",
+                  "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+                ]
+              }
+            ],
+            "required_manual_confirmation": [
+              "BUSINESS_DRIVER",
+              "DURABILITY",
+              "MANAGEMENT_EXECUTION"
+            ]
+          },
+          "story_break_conditions": [
+            {
+              "condition": "VERIFIED_COMPETITIVE_ADVANTAGE_FAILS",
+              "meaning": "Investment story requires review"
+            },
+            {
+              "condition": "VERIFIED_STRUCTURAL_GROWTH_RUNWAY_FAILS",
+              "meaning": "Growth story requires review"
+            },
+            {
+              "condition": "VERIFIED_FINANCIAL_QUALITY_OR_GOVERNANCE_FAILS",
+              "meaning": "Quality story requires review"
+            }
+          ],
+          "policy": {
+            "decision_authority": "NONE",
+            "ranking_effect": "NONE",
+            "score_effect": "NONE",
+            "cta_effect": "NONE",
+            "action_effect": "NONE",
+            "observation_is_research_lead_only": true,
+            "manual_confirmation_required": true
+          }
+        }
+      },
+      {
+        "symbol": "PLTR",
+        "price_as_of": "2026-12-18",
+        "fundamentals_as_of": "2026-06-30",
+        "fundamental_sources": [
+          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json"
+        ],
+        "fundamentals_published_as_of": "2026-08-04",
+        "liquidity_average_50d_usd": 4153273347.95,
+        "liquidity_minimum_50d_usd": 20000000,
+        "liquidity_status": "PASSED",
+        "new_entry_eligible": true,
+        "validation_warnings": [],
+        "price_basis": "adjusted_close",
+        "score_version": "onecool_us_dual_v2",
+        "thresholds": {
+          "canslim": 70,
+          "minervini": 80
+        },
+        "technical_confidence": 100,
+        "validation_status": "PASSED",
+        "validation_errors": [],
+        "canslim_score": 82,
+        "minervini_score": 96,
+        "passes_dual_system": true,
+        "company_name": "Palantir Technologies Inc.",
+        "security_type": "COMMON_STOCK",
+        "rank_score": 85.1,
+        "status": "WAIT",
+        "trigger": "突破52週高點且成交量至少為50日均量1.5倍",
+        "formal_breakout": false,
+        "super_growth_bucket": "B",
+        "super_growth_reason": "VALUATION_INPUTS_UNAVAILABLE_OR_STALE",
+        "quality_gate_status": {
+          "competitive_advantage": {
+            "status": "PASS",
+            "as_of": "2026-11-02",
+            "rationale": "Foundry、Ontology與AIP嵌入客戶工作流，支持差異化。",
+            "sources": [
+              "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+              "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "structural_growth_runway": {
+            "status": "PASS",
+            "as_of": "2026-11-02",
+            "rationale": "第三季營收年增96%，美國商業營收年增148%；需追蹤續約。",
+            "sources": [
+              "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+              "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "financial_quality": {
+            "status": "PASS",
+            "as_of": "2026-11-02",
+            "rationale": "第三季GAAP稀釋EPS 0.44，九個月1.19；估值保留股權薪酬影響。",
+            "sources": [
+              "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+              "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "business_risk_and_governance": {
+            "status": "PASS",
+            "as_of": "2026-11-02",
+            "rationale": "追蹤美國政府預算與合約、創辦人表決權集中及稀釋。",
+            "sources": [
+              "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+              "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+              "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+            ],
+            "data_gap": null,
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "circle_of_competence": {
+            "status": "UNKNOWN",
+            "as_of": null,
+            "rationale": null,
+            "sources": [],
+            "data_gap": "MISSING_SOURCE_BACKED_CIRCLE_OF_COMPETENCE_ASSESSMENT",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          },
+          "valuation": {
+            "status": "UNKNOWN",
+            "as_of": "2026-12-18",
+            "rationale": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
+            "sources": [],
+            "data_gap": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
+            "validation_errors": [],
+            "method": null,
+            "price_as_of": null,
+            "valid_through": null,
+            "inputs": {}
+          }
+        },
+        "evidence_coverage": "PARTIAL",
+        "missing_evidence": [
+          "circle_of_competence",
+          "valuation"
+        ],
+        "quality_data_gaps": {},
+        "valuation_posture": "UNRESOLVED_WITH_SPECIFIC_GAP",
+        "cyclical_review_required": false,
+        "evidence_as_of": "2026-10-08",
+        "manual_confirmation_required": [
+          "circle_of_competence"
+        ],
+        "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
+        "decision_authority": "RESEARCH_QUALITY_ONLY",
+        "quality_gate_application": "FORMAL_NEW_CANDIDATE_RESEARCH_GATE",
+        "action_eligibility": "RESEARCH_ONLY_VALUATION_DATA_GAP",
+        "valuation_input_collection": {
+          "as_of": "2026-12-18",
+          "status": "PARTIAL",
+          "gaps": [
+            "OFFICIAL_REFERENCE_EXPIRED_OR_NOT_POINT_IN_TIME",
+            "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
+            "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
+          ],
+          "price_basis": "adjusted_close",
+          "inputs": {
+            "adjusted_close": 204.25999450683594
+          },
+          "sources": [
+            "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json"
+          ],
+          "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PLTR",
+            "as_of": "2026-12-18",
+            "url": "https://finance.yahoo.com/quote/PLTR/history/"
+          },
+          "price_observation": {
+            "date": "2026-12-18",
+            "adjusted_close": 204.25999450683594,
+            "raw_close": 204.25999450683594,
+            "provider": "yahoo_finance_adjusted_batch"
+          },
+          "price_sha256": "5702d9281a8ddb87a834f292fa6f8271a25873957a98236a5661bde838c60ec9",
+          "official_reference_status": "REJECTED",
+          "official_disclosure_watch": {
+            "as_of": "2026-12-18",
+            "status": "FETCH_OR_VALIDATION_FAILED",
+            "filings": [],
+            "decision_authority": "RESEARCH_REFRESH_ONLY_NO_CTA_OR_SCORE_EFFECT",
+            "source": "https://data.sec.gov/submissions/CIK0001321655.json",
+            "error_type": "HTTPError",
+            "next_action": "RETRY_DURING_NEXT_EXISTING_SCAN"
+          },
+          "fundamental_fetch_status": "FETCH_FAILED",
+          "fetch_error_type": "HTTPError"
+        },
+        "lynch_research": {
+          "version": "onecool_lynch_research_v1",
+          "company_type": {
+            "status": "PROVISIONAL",
+            "primary": "FAST_GROWER",
+            "candidates": [
+              "FAST_GROWER"
+            ],
+            "evidence": [
+              {
+                "field": "verified_quality_gates",
+                "value": [
+                  "structural_growth_runway",
+                  "financial_quality"
+                ],
+                "interpretation": "FAST_GROWTH_CANDIDATE_NOT_DURABILITY_PROOF"
+              }
+            ],
+            "unresolved_categories": [
+              "SLOW_GROWER",
+              "STALWART",
+              "CYCLICAL",
+              "TURNAROUND",
+              "ASSET_PLAY"
+            ]
+          },
+          "investment_story": {
+            "status": "EVIDENCE_ONLY",
+            "evidence": [
+              {
+                "field": "competitive_advantage",
+                "value": "PASS",
+                "as_of": "2026-11-02",
+                "rationale": "Foundry、Ontology與AIP嵌入客戶工作流，支持差異化。",
+                "sources": [
+                  "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+                  "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+                  "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+                ]
+              },
+              {
+                "field": "structural_growth_runway",
+                "value": "PASS",
+                "as_of": "2026-11-02",
+                "rationale": "第三季營收年增96%，美國商業營收年增148%；需追蹤續約。",
+                "sources": [
+                  "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+                  "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+                  "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+                ]
+              },
+              {
+                "field": "financial_quality",
+                "value": "PASS",
+                "as_of": "2026-11-02",
+                "rationale": "第三季GAAP稀釋EPS 0.44，九個月1.19；估值保留股權薪酬影響。",
+                "sources": [
+                  "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+                  "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+                  "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+                ]
+              },
+              {
+                "field": "business_risk_and_governance",
+                "value": "PASS",
+                "as_of": "2026-11-02",
+                "rationale": "追蹤美國政府預算與合約、創辦人表決權集中及稀釋。",
+                "sources": [
+                  "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+                  "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+                  "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+                ]
+              }
+            ],
+            "required_manual_confirmation": [
+              "BUSINESS_DRIVER",
+              "DURABILITY",
+              "MANAGEMENT_EXECUTION"
+            ]
+          },
+          "story_break_conditions": [
+            {
+              "condition": "VERIFIED_COMPETITIVE_ADVANTAGE_FAILS",
+              "meaning": "Investment story requires review"
+            },
+            {
+              "condition": "VERIFIED_STRUCTURAL_GROWTH_RUNWAY_FAILS",
+              "meaning": "Growth story requires review"
+            },
+            {
+              "condition": "VERIFIED_FINANCIAL_QUALITY_OR_GOVERNANCE_FAILS",
+              "meaning": "Quality story requires review"
+            }
+          ],
+          "policy": {
+            "decision_authority": "NONE",
+            "ranking_effect": "NONE",
+            "score_effect": "NONE",
+            "cta_effect": "NONE",
+            "action_effect": "NONE",
+            "observation_is_research_lead_only": true,
+            "manual_confirmation_required": true
+          }
+        }
+      }
+    ],
+    "exclusions": [
+      {
+        "symbol": "BA",
+        "technical_confidence": 100,
+        "reason": "Reviewed nonpositive prior EPS; growth comparison is not meaningful under the existing rule",
+        "assessment_status": "RULE_EXCLUDED",
+        "reviewed_evidence": {
+          "symbol": "BA",
+          "status": "NONPOSITIVE_COMPARISON_BASE",
+          "review_status": "VERIFIED",
+          "period_end": "2026-09-30",
+          "prior_period_end": "2025-09-30",
+          "current_eps": -0.26,
+          "prior_eps": -7.14,
+          "published_as_of": "2026-10-27",
+          "valid_through": "2027-01-20",
+          "source_url": "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Third-Quarter-Results/default.aspx",
+          "reviewed_as_of": "2026-10-30",
+          "accounting_basis": "us-gaap",
+          "currency": "USD",
+          "review_note": "Official Q3 2026 GAAP diluted EPS was -0.26 versus -7.14. The nonpositive current and prior bases make the growth comparison inapplicable; rule-excluded and never scored."
+        },
+        "fundamental_fetch_status": "RULE_EXCLUDED_REVIEWED",
+        "latest_fetch_attempt_status": "SEC_FETCH_FAILED",
+        "fundamental_validation_detail": "SEC_FETCH_FAILED"
+      },
+      {
+        "symbol": "CRWD",
+        "technical_confidence": 100,
+        "reason": "Reviewed nonpositive prior EPS; growth comparison is not meaningful under the existing rule",
+        "assessment_status": "RULE_EXCLUDED",
+        "reviewed_evidence": {
+          "symbol": "CRWD",
+          "status": "NONPOSITIVE_COMPARISON_BASE",
+          "review_status": "VERIFIED",
+          "period_end": "2026-10-31",
+          "prior_period_end": "2025-10-31",
+          "current_eps": 0.02,
+          "prior_eps": -0.03,
+          "published_as_of": "2026-11-23",
+          "valid_through": "2027-02-19",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm",
+          "reviewed_as_of": "2026-11-24",
+          "accounting_basis": "us-gaap",
+          "currency": "USD",
+          "review_note": "FY2027 Q3 released before the regular session close; prior GAAP diluted EPS is negative.",
+          "published_by": "2026-11-23T08:00:00-05:00",
+          "publication_time_source": "https://ir.crowdstrike.com/events-and-presentations"
+        },
+        "fundamental_fetch_status": "RULE_EXCLUDED_REVIEWED",
+        "latest_fetch_attempt_status": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+        "fundamental_validation_detail": "SEC_ACCESS_DENIED_BATCH_SKIPPED"
+      },
+      {
+        "symbol": "MRVL",
+        "technical_confidence": 100,
+        "reason": "Reviewed nonpositive prior EPS; growth comparison is not meaningful under the existing rule",
+        "assessment_status": "RULE_EXCLUDED",
+        "reviewed_evidence": {
+          "symbol": "MRVL",
+          "status": "NONPOSITIVE_COMPARISON_BASE",
+          "review_status": "VERIFIED",
+          "period_end": "2026-01-31",
+          "prior_period_end": "2025-02-01",
+          "current_eps": 3.07,
+          "prior_eps": -1.02,
+          "published_as_of": "2026-03-11",
+          "valid_through": "2027-03-01",
+          "source_url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001835632-26-000006/q426_8kx1312026ex-991.htm",
+          "reviewed_as_of": "2026-10-30",
+          "review_note": "Official FY2026 GAAP diluted EPS was 3.07 versus FY2025 -1.02. The annual comparison base remains negative, so MRVL is rule-excluded and never scored.",
+          "comparison_scope": "annual_eps"
+        },
+        "fundamental_fetch_status": "RULE_EXCLUDED_REVIEWED",
+        "latest_fetch_attempt_status": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+        "fundamental_validation_detail": "SEC_ACCESS_DENIED_BATCH_SKIPPED"
+      },
+      {
+        "symbol": "MU",
+        "technical_confidence": 100,
+        "reason": "fundamental validation unavailable",
+        "fundamental_fetch_status": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+        "fundamental_validation_detail": "SEC_ACCESS_DENIED_BATCH_SKIPPED"
+      },
+      {
+        "symbol": "SNDK",
+        "technical_confidence": 100,
+        "reason": "Reviewed nonpositive prior EPS; growth comparison is not meaningful under the existing rule",
+        "assessment_status": "RULE_EXCLUDED",
+        "reviewed_evidence": {
+          "symbol": "SNDK",
+          "status": "NONPOSITIVE_COMPARISON_BASE",
+          "review_status": "VERIFIED",
+          "period_end": "2026-07-03",
+          "prior_period_end": "2025-06-27",
+          "current_eps": 73.76,
+          "prior_eps": -11.32,
+          "published_as_of": "2026-08-05",
+          "valid_through": "2027-01-25",
+          "source_url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-fourth-quarter-2026-financial-results",
+          "reviewed_as_of": "2026-10-31",
+          "review_note": "Official FY2026 GAAP diluted EPS was 73.76 versus FY2025 -11.32. The annual comparison base remains negative after the Q1 FY2027 release, so EPS growth is inapplicable and SNDK remains rule-excluded.",
+          "next_earnings_source": "https://www.sandisk.com/company/newsroom/press-releases/2026/2026-09-29-sandisk-to-report-first-quarter-fiscal-year-2027-results-on-october-29-2026",
+          "comparison_scope": "annual_eps"
+        },
+        "fundamental_fetch_status": "RULE_EXCLUDED_REVIEWED",
+        "latest_fetch_attempt_status": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+        "fundamental_validation_detail": "SEC_ACCESS_DENIED_BATCH_SKIPPED"
+      },
+      {
+        "symbol": "SNOW",
+        "technical_confidence": 100,
+        "reason": "Reviewed nonpositive prior EPS; growth comparison is not meaningful under the existing rule",
+        "assessment_status": "RULE_EXCLUDED",
+        "reviewed_evidence": {
+          "symbol": "SNOW",
+          "status": "NONPOSITIVE_COMPARISON_BASE",
+          "review_status": "VERIFIED",
+          "period_end": "2026-10-31",
+          "prior_period_end": "2025-10-31",
+          "current_eps": -0.65,
+          "prior_eps": -0.87,
+          "published_as_of": "2026-12-02",
+          "valid_through": "2027-02-26",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm",
+          "reviewed_as_of": "2026-12-04",
+          "accounting_basis": "us-gaap",
+          "currency": "USD",
+          "review_note": "FY2027 Q3 GAAP diluted loss per share -0.65 versus -0.87. After-close filing eligible from December 3; rule-excluded, not scored.",
+          "next_earnings_source": "https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/",
+          "published_by": "2026-12-02T16:06:39-05:00",
+          "publication_time_source": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/0001640147-26-000046-index.html"
+        },
+        "fundamental_fetch_status": "RULE_EXCLUDED_REVIEWED",
+        "latest_fetch_attempt_status": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+        "fundamental_validation_detail": "SEC_ACCESS_DENIED_BATCH_SKIPPED"
+      },
+      {
+        "symbol": "SYM",
+        "technical_confidence": 100,
+        "reason": "Reviewed nonpositive prior EPS; growth comparison is not meaningful under the existing rule",
+        "assessment_status": "RULE_EXCLUDED",
+        "reviewed_evidence": {
+          "symbol": "SYM",
+          "status": "NONPOSITIVE_COMPARISON_BASE",
+          "review_status": "VERIFIED",
+          "period_end": "2026-09-26",
+          "prior_period_end": "2025-09-27",
+          "current_eps": 0.09,
+          "prior_eps": -0.02,
+          "published_as_of": "2026-11-23",
+          "valid_through": "2027-02-19",
+          "source_url": "https://ir.symbotic.com/static-files/1d378ad5-b290-427b-983e-86030712cad9",
+          "reviewed_as_of": "2026-11-25",
+          "accounting_basis": "us-gaap",
+          "currency": "USD",
+          "review_note": "FY2026 Q4 was issued after the November 23 close and is eligible from November 24; prior comparable GAAP diluted EPS was negative."
+        },
+        "fundamental_fetch_status": "RULE_EXCLUDED_REVIEWED",
+        "latest_fetch_attempt_status": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+        "fundamental_validation_detail": "SEC_ACCESS_DENIED_BATCH_SKIPPED"
+      }
+    ],
+    "rule_excluded_count": 6,
+    "rule_excluded_symbols": [
+      "BA",
+      "CRWD",
+      "MRVL",
+      "SNDK",
+      "SNOW",
+      "SYM"
+    ],
+    "data_validation_failed_count": 1,
+    "data_validation_failed_symbols": [
+      "MU"
+    ],
+    "assessment_count": 70,
+    "unassessed_count": 0,
+    "assessment_status": "COMPLETE",
+    "price_fetch_diagnostics": {},
+    "fundamental_fetch_status": {
+      "AAPL": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "ABBV": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "ABNB": "REVIEWED_OFFICIAL_REFERENCE",
+      "ADBE": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "ADI": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "AMD": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "AMAT": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "AMGN": "REVIEWED_OFFICIAL_REFERENCE",
+      "AMZN": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "ANET": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "APP": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "AVGO": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "AXP": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "BKNG": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "CAT": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "CEG": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "CLS": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "COIN": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "COST": "REVIEWED_OFFICIAL_REFERENCE",
+      "CRDO": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "CSCO": "REVIEWED_OFFICIAL_REFERENCE",
+      "CVX": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "DDOG": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "DE": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "DELL": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "DUOL": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "ETN": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "GE": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "GEV": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "GILD": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "GOOGL": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "GS": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "HOOD": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "IBM": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "JPM": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "KLAC": "REVIEWED_OFFICIAL_REFERENCE",
+      "LLY": "REVIEWED_OFFICIAL_REFERENCE",
+      "LRCX": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "MA": "REVIEWED_OFFICIAL_REFERENCE",
+      "META": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "MPWR": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "MRVL": "RULE_EXCLUDED_REVIEWED",
+      "MS": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "MSFT": "REVIEWED_OFFICIAL_REFERENCE",
+      "MU": "SEC_ACCESS_DENIED_BATCH_SKIPPED",
+      "NFLX": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "NOW": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "NVDA": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "ORCL": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "PANW": "REVIEWED_OFFICIAL_REFERENCE",
+      "PLTR": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "QCOM": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "RTX": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "SPOT": "REVIEWED_OFFICIAL_REFERENCE",
+      "THC": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "TSM": "REVIEWED_OFFICIAL_REFERENCE",
+      "TSLA": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "UBER": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "V": "REVIEWED_OFFICIAL_REFERENCE",
+      "VRT": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "WAB": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "WDC": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "WMT": "CACHED_POINT_IN_TIME_SEC_VERIFIED",
+      "XYZ": "REVIEWED_OFFICIAL_REFERENCE",
+      "GD": "REVIEWED_OFFICIAL_REFERENCE",
+      "BABA": "REVIEWED_OFFICIAL_REFERENCE",
+      "SWKS": "REVIEWED_OFFICIAL_REFERENCE",
+      "RH": "REVIEWED_OFFICIAL_REFERENCE",
+      "UPBD": "REVIEWED_OFFICIAL_REFERENCE",
+      "BA": "RULE_EXCLUDED_REVIEWED",
+      "CRWD": "RULE_EXCLUDED_REVIEWED",
+      "SNDK": "RULE_EXCLUDED_REVIEWED",
+      "SNOW": "RULE_EXCLUDED_REVIEWED",
+      "SYM": "RULE_EXCLUDED_REVIEWED"
+    },
+    "valuation_input_refresh_status": "COMPLETED_WITH_PER_SYMBOL_STATUS",
+    "super_growth_quality_gate": {
+      "framework": "LIN_TZU_YANG_QUALITY_PLUS_ONECOOL_CTA_TIMING",
+      "scope": "NEW_US_STOCK_CANDIDATES_ONLY",
+      "bucket_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 0,
+        "REJECT": 0,
+        "INNOVATION_OPTION": 0,
+        "EXISTING_POSITION": 0
+      },
+      "ranking_policy": "ANNOTATE_ONLY; NEVER_REORDER_TECHNICAL_SCAN",
+      "missing_evidence_policy": "UNKNOWN_NEVER_INFERRED",
+      "valuation_policy": "DATED_INPUTS_REQUIRED; FAIL_MEANS_TOO_EXPENSIVE; UNKNOWN_MUST_NAME_ONE_SPECIFIC_DATA_GAP",
+      "circle_of_competence_policy": "PRE_TRADE_USER_CONFIRMATION_NOT_DAILY_RESEARCH_BLOCKER",
+      "existing_position_policy": "NO_AUTOMATIC_EXIT_OR_DOWNGRADE",
+      "innovation_option_policy": "TSLA_AND_SPCX_EXEMPT",
+      "canslim_role": "CONCEPTUAL_CROSSWALK_ONLY_NOT_AN_EXTRA_SCORE"
+    },
+    "lynch_research_layer": {
+      "framework": "PETER_LYNCH_COMPANY_TYPE_AND_STORY",
+      "scope": "DAILY_TOP5_RESEARCH_ANNOTATION_ONLY",
+      "ranking_policy": "ANNOTATE_ONLY; NEVER_REORDER_OR_RESCORE",
+      "action_policy": "NO_CTA_OR_ACTION_AUTHORITY",
+      "missing_evidence_policy": "UNCLASSIFIED_NEVER_INFERRED"
+    },
+    "publication_status": "CURRENT"
+  },
+  "corporate_action_validation": [],
+  "provider_fallback_policy": "yahoo_finance_raw_primary; alpha_vantage_core_price_fallback; tiingo_parallel_verified_terminal_scan_repair; coinbase_verified_btc_completed_day_repair; partial_current_scan_only_with_explicit_validation_failures; last_successful_cache_on_failure"
+}
