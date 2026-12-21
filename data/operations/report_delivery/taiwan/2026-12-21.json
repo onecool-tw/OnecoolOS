@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-21",
-  "generated_at": "2026-12-21T19:00:08.520+08:00",
+  "generated_at": "2026-12-21T20:42:07.697+08:00",
   "execution_slot": "19:00_RECOVERY",
-  "execution_status": "PARTIAL",
-  "delivery_status": "FAILED",
+  "execution_status": "SUCCESS",
+  "delivery_status": "PREPARED",
   "writeback_status": "VERIFIED",
-  "delivery_evidence_sha256": "6d84a3a3fbb1440fa68cd3257d81cb836c789b9848e5c0afb5078fb9bc1bfab7",
+  "delivery_evidence_sha256": "56855d17e6908582a445d4bd24c8b60a8c896150c48bbd26c1e2230a3eefcacf",
   "snapshot_sha256": "0339329e31139529bb8e1e61a9cdc8983910691bb3be6be9efcc346450638a89",
   "channels": {
     "conversation": {
@@ -15,9 +15,9 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "FAILED",
-      "observed_at": "2026-12-21T19:00:08.520+08:00",
-      "evidence_sha256": "6d84a3a3fbb1440fa68cd3257d81cb836c789b9848e5c0afb5078fb9bc1bfab7"
+      "status": "DELIVERED",
+      "observed_at": "2026-12-21T20:42:07.697+08:00",
+      "evidence_sha256": "56855d17e6908582a445d4bd24c8b60a8c896150c48bbd26c1e2230a3eefcacf"
     },
     "artifact": {
       "status": "DELIVERED",
@@ -37,13 +37,13 @@
     "RECOVERY_PRODUCER_STEPS_VERIFIED",
     "FINAL_GATES_READY",
     "SNAPSHOT_AND_ARTIFACT_READBACK_VERIFIED",
-    "EMAIL_DEDUP_CHECKED"
+    "EMAIL_DEDUP_CHECKED",
+    "AUTHORIZED_EMAIL_ACKNOWLEDGED",
+    "PRIVATE_EVIDENCE_READBACK_VERIFIED"
   ],
-  "failed_steps": [
-    "EMAIL_AUTOMATIC_APPROVAL_REJECTED"
-  ],
+  "failed_steps": [],
   "pending_steps": [
     "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "EMAIL_REQUIRES_VERIFIED_AUTHORIZATION_NO_AUTO_RESEND"
+  "next_action": "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT_ONLY_NO_RESEND"
 }
