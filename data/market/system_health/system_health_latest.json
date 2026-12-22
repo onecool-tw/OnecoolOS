@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-22T00:51:46.841100+00:00",
+  "generated_at": "2026-12-22T03:28:20.932033+00:00",
   "taipei_date": "2026-12-22",
-  "status": "BLOCKED",
+  "status": "PARTIAL",
   "scope_status": {
-    "morning": "BLOCKED",
+    "morning": "PARTIAL",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -60,7 +60,7 @@
       },
       {
         "report_id": "home",
-        "expected_report_date": "2026-12-12",
+        "expected_report_date": "2026-12-22",
         "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
@@ -77,11 +77,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
+  "action_readiness": "LIMITED",
   "counts": {
-    "ready": 19,
+    "ready": 20,
     "partial": 1,
-    "blocked": 1
+    "blocked": 0
   },
   "modules": [
     {
@@ -91,7 +91,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-21",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -104,9 +104,9 @@
       "label": "Bitcoin completed UTC day",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2026-12-21 through 2026-12-21",
-      "observed_as_of": "2026-12-20",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-21",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -121,7 +121,7 @@
       "critical": true,
       "status": "PARTIAL",
       "reason": "assessment complete 70/70; validated 63, rule-excluded 6, validation-failed 1",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-21",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": false,
       "impacted_reports": [
@@ -135,7 +135,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-21",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -149,7 +149,7 @@
       "critical": true,
       "status": "READY",
       "reason": "all symbols current",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-21",
       "recovery_workflow": "update-etf-cta.yml",
       "retryable": true,
       "impacted_reports": [
@@ -384,28 +384,13 @@
   ],
   "issues": [
     {
-      "module_id": "bitcoin_daily",
-      "label": "Bitcoin completed UTC day",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2026-12-21 through 2026-12-21",
-      "observed_as_of": "2026-12-20",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "基金日報",
-        "基金週報"
-      ]
-    },
-    {
       "module_id": "us_breakout_scan",
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
       "status": "PARTIAL",
       "reason": "assessment complete 70/70; validated 63, rule-excluded 6, validation-failed 1",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-21",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": false,
       "impacted_reports": [
@@ -413,9 +398,7 @@
       ]
     }
   ],
-  "recovery_workflows": [
-    "update-market-dashboard.yml"
-  ],
-  "issue_fingerprint": "32eb6b6544a715eca273ac06dcdc9a8601c3b2a2ea19338f842a9fec44ff3296",
+  "recovery_workflows": [],
+  "issue_fingerprint": "606339d813713e1aac1089b7f89f2abd7a1d5c880754743b0299d3552d21555d",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
