@@ -17,22 +17,22 @@
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
-      "sha256": "58ba42690f2d85f8496695a1c7ee1f3aaa00669da00da70309eb10df566ab757"
+      "sha256": "c5780c00d8df0ab4e22c184838d13ee8dfa1b5300f93108233fbe69ca85bc58c"
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "54f46c33e65cfbe2fef072fa9d1d509b3fbc8c190fa9476df247768d023854e2"
+      "sha256": "6a87fb0f55a73c1f7a89bb8cb31243d04b3b35a9ac17728bbfc6611b611c5476"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "89af67953e1f766d8665685804b980018671134ab913f670045fdde0bdc4ea11"
+      "sha256": "595da2075d92ddc2deb150a7398d5e19ca4a5c45d33839e1edf4204d81718d96"
     }
   },
   "source_generated_at": {
     "dashboard": "2026-12-22T08:33:16.957377+00:00",
     "screen": null,
-    "cta": "2026-12-22T04:00:56.843482+00:00",
-    "context": "2026-12-22T08:34:19.830711+00:00"
+    "cta": "2026-12-22T08:35:26.263217+00:00",
+    "context": "2026-12-22T08:35:39.169618+00:00"
   },
   "screen_as_of": "2026-12-21",
   "display_status": "STALE",
@@ -43,24 +43,19 @@
     "taiwan_cta_dates": {
       "0050": "2026-12-22",
       "2330": "2026-12-22",
-      "2408": "2026-12-21",
-      "3036": "2026-12-21",
-      "2344": "2026-12-21",
-      "2317": "2026-12-21",
-      "2357": "2026-12-21"
+      "2408": "2026-12-22",
+      "3036": "2026-12-22",
+      "2344": "2026-12-22",
+      "2317": "2026-12-22",
+      "2357": "2026-12-22"
     },
     "issues": [
       "screen_not_current",
       "2408_price_not_current",
-      "2408_cta_not_current",
       "3036_price_not_current",
-      "3036_cta_not_current",
       "2344_price_not_current",
-      "2344_cta_not_current",
       "2317_price_not_current",
-      "2317_cta_not_current",
-      "2357_price_not_current",
-      "2357_cta_not_current"
+      "2357_price_not_current"
     ],
     "scope": "TAIWAN_PRICE_VALUATION_AND_CTA_ONLY",
     "consumer_rule": "INCOMPLETE_MEANS_NO_NEW_EXPOSURE_AND_NO_UNCHANGED_RANKING_CLAIM",
@@ -113,8 +108,7 @@
     "issues": [
       "SCREEN_EXPECTED_AS_OF_MISMATCH",
       "MARKET_PRESSURE_AS_OF_MISMATCH",
-      "REPORT_READINESS_NOT_READY",
-      "MARKET_PRESSURE_INPUTS_NOT_READY"
+      "REPORT_READINESS_NOT_READY"
     ],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
@@ -133,26 +127,19 @@
     "consumer_rule": "STALE_OR_UNKNOWN_ASIA_CTA_BLOCKS_FINAL_EMAIL"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-22",
-    "issues": [
-      "pressure_inputs_wrong_requested_date",
-      "margin_not_current",
-      "volatility_fetch_failed",
-      "volatility_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-22T04:00:42.752747+00:00",
-    "requested_as_of": "2026-12-21",
-    "status": "UPDATE_INCOMPLETE",
-    "attempts_used": 3,
-    "issues": [
-      "volatility:FETCH_FAILED"
-    ],
+    "generated_at": "2026-12-22T08:35:14.427261+00:00",
+    "requested_as_of": "2026-12-22",
+    "status": "READY",
+    "attempts_used": 1,
+    "issues": [],
     "sources": {
       "margin": {
         "status": "VERIFIED",
@@ -175,15 +162,18 @@
           }
         },
         "error": null,
+        "official_lag_accepted": true,
+        "availability_basis": "LATEST_OFFICIAL_BEFORE_SAME_DAY_PUBLICATION",
+        "requested_as_of": "2026-12-22",
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261221&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "FETCH_FAILED",
-        "as_of": null,
-        "value": null,
-        "error": "HTTPError",
-        "download_error": "HTTPError",
-        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261221",
+        "status": "VERIFIED",
+        "as_of": "2026-12-22",
+        "value": 37.44,
+        "value_basis": "LAST_1_MIN_AVG",
+        "error": null,
+        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261222",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
@@ -238,7 +228,7 @@
         "status": "NORMAL",
         "label": "正常",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-21T06:05:15.311850+00:00",
+        "observed_at": "2026-12-22T08:35:31.816682+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2408&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "61d1e7b93cade308b71e45ef02278857f8b3bc27c1586fadac4329f999a32e4e",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -490,13 +480,13 @@
       },
       "individual_cta": {
         "symbol": "2408",
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "cta": "WATCH",
         "state": "WEEKLY_BULLISH_DAILY_BEARISH",
         "update_status": "CURRENT",
         "price_basis": "locally_adjusted_close",
         "weekly_data_as_of": "2026-12-18",
-        "source_data_as_of": "2026-12-21",
+        "source_data_as_of": "2026-12-22",
         "error": null
       }
     },
@@ -518,7 +508,7 @@
         "status": "REVIEW",
         "label": "需留意",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-21T06:05:15.311850+00:00",
+        "observed_at": "2026-12-22T08:35:31.816682+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3036&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "8bdb866dd1390abfe63e9fd2266dade600c58f628b9808efc8759f8a2bbd48dd",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -769,13 +759,13 @@
       },
       "individual_cta": {
         "symbol": "3036",
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "cta": "WATCH",
         "state": "WEEKLY_BULLISH_DAILY_BEARISH",
         "update_status": "CURRENT",
         "price_basis": "locally_adjusted_close",
         "weekly_data_as_of": "2026-12-18",
-        "source_data_as_of": "2026-12-21",
+        "source_data_as_of": "2026-12-22",
         "error": null
       }
     },
@@ -797,7 +787,7 @@
         "status": "REVIEW",
         "label": "需留意",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-21T06:05:15.311850+00:00",
+        "observed_at": "2026-12-22T08:35:31.816682+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "1dc516a8ef0e8f4ae3522612ef3e044395fe1e808e3bcca1509d9c16cc2e6daf",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -1051,13 +1041,13 @@
       },
       "individual_cta": {
         "symbol": "2344",
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "cta": "WATCH",
         "state": "WEEKLY_BULLISH_DAILY_BEARISH",
         "update_status": "CURRENT",
         "price_basis": "locally_adjusted_close",
         "weekly_data_as_of": "2026-12-18",
-        "source_data_as_of": "2026-12-21",
+        "source_data_as_of": "2026-12-22",
         "error": null
       }
     },
@@ -1079,7 +1069,7 @@
         "status": "REVIEW",
         "label": "需留意",
         "as_of": "2026Q3",
-        "observed_at": "2026-12-21T06:05:15.311850+00:00",
+        "observed_at": "2026-12-22T08:35:31.816682+00:00",
         "source_url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2317&SYEAR=2026&SSEASON=3&REPORT_ID=C",
         "source_sha256": "e36c31ebf16711b7e002489bf8d2c6f16211dfb208a50bb790c29293e7a0e1c4",
         "scope": "CONSOLIDATED_THREE_STATEMENTS",
@@ -1328,13 +1318,13 @@
       },
       "individual_cta": {
         "symbol": "2317",
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "cta": "WATCH",
         "state": "WEEKLY_BULLISH_DAILY_BEARISH",
         "update_status": "CURRENT",
         "price_basis": "locally_adjusted_close",
         "weekly_data_as_of": "2026-12-18",
-        "source_data_as_of": "2026-12-21",
+        "source_data_as_of": "2026-12-22",
         "error": null
       }
     },
@@ -1606,13 +1596,13 @@
       },
       "individual_cta": {
         "symbol": "2357",
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "cta": "BUY",
         "state": "WEEKLY_BULLISH_DAILY_BULLISH",
         "update_status": "CURRENT",
         "price_basis": "locally_adjusted_close",
         "weekly_data_as_of": "2026-12-18",
-        "source_data_as_of": "2026-12-21",
+        "source_data_as_of": "2026-12-22",
         "error": null
       }
     }
