@@ -13,7 +13,7 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "f20f2c9226b6a4cf11fefa0ae1673cfa4c43f623e272bd9e6a8b25b0bf5ce637"
+      "sha256": "e63f995fad8d14824865e81ca35858e0548fd48521e75897dba1e1ce693fcd42"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
@@ -25,36 +25,48 @@
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "af72458a22a97b3e03fff433a78632bda59c7cec3d23fdd7f94e74f1c76b7756"
+      "sha256": "89af67953e1f766d8665685804b980018671134ab913f670045fdde0bdc4ea11"
     }
   },
   "source_generated_at": {
-    "dashboard": "2026-12-22T03:56:40.453421+00:00",
+    "dashboard": "2026-12-22T08:33:16.957377+00:00",
     "screen": null,
     "cta": "2026-12-22T04:00:56.843482+00:00",
-    "context": "2026-12-22T04:01:02.522110+00:00"
+    "context": "2026-12-22T08:34:19.830711+00:00"
   },
   "screen_as_of": "2026-12-21",
-  "display_status": "CURRENT",
+  "display_status": "STALE",
   "report_readiness": {
-    "status": "READY",
-    "expected_as_of": "2026-12-21",
+    "status": "UPDATE_INCOMPLETE",
+    "expected_as_of": "2026-12-22",
     "screen_as_of": "2026-12-21",
     "taiwan_cta_dates": {
-      "0050": "2026-12-21",
-      "2330": "2026-12-21",
+      "0050": "2026-12-22",
+      "2330": "2026-12-22",
       "2408": "2026-12-21",
       "3036": "2026-12-21",
       "2344": "2026-12-21",
       "2317": "2026-12-21",
       "2357": "2026-12-21"
     },
-    "issues": [],
+    "issues": [
+      "screen_not_current",
+      "2408_price_not_current",
+      "2408_cta_not_current",
+      "3036_price_not_current",
+      "3036_cta_not_current",
+      "2344_price_not_current",
+      "2344_cta_not_current",
+      "2317_price_not_current",
+      "2317_cta_not_current",
+      "2357_price_not_current",
+      "2357_cta_not_current"
+    ],
     "scope": "TAIWAN_PRICE_VALUATION_AND_CTA_ONLY",
     "consumer_rule": "INCOMPLETE_MEANS_NO_NEW_EXPOSURE_AND_NO_UNCHANGED_RANKING_CLAIM",
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
-  "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
+  "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
   "market_pressure": {
     "as_of": "2026-12-21",
     "status": "CURRENT",
@@ -89,16 +101,19 @@
     "data_quality": "READY"
   },
   "market_pressure_freshness": {
-    "expected_as_of": "2026-12-21",
+    "expected_as_of": "2026-12-22",
     "as_of": "2026-12-21",
     "source_status": "CURRENT",
-    "status": "CURRENT",
-    "same_day_current": true,
+    "status": "STALE_LAST_KNOWN",
+    "same_day_current": false,
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
     "status": "UPDATE_INCOMPLETE",
     "issues": [
+      "SCREEN_EXPECTED_AS_OF_MISMATCH",
+      "MARKET_PRESSURE_AS_OF_MISMATCH",
+      "REPORT_READINESS_NOT_READY",
       "MARKET_PRESSURE_INPUTS_NOT_READY"
     ],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
@@ -107,11 +122,11 @@
     "status": "READY",
     "symbols": {
       "1306": {
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "update_status": "CURRENT"
       },
       "069500": {
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "update_status": "CURRENT"
       }
     },
@@ -119,8 +134,10 @@
   },
   "market_pressure_input_readiness": {
     "status": "UPDATE_INCOMPLETE",
-    "expected_as_of": "2026-12-21",
+    "expected_as_of": "2026-12-22",
     "issues": [
+      "pressure_inputs_wrong_requested_date",
+      "margin_not_current",
       "volatility_fetch_failed",
       "volatility_not_current"
     ],
@@ -175,31 +192,31 @@
   "market_cta": {
     "0050": {
       "symbol": "0050",
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "cta": "HOLD",
       "trend": "BULLISH"
     },
     "2330": {
       "symbol": "2330",
-      "as_of": "2026-12-21",
-      "cta": "HOLD",
-      "trend": "BULLISH"
+      "as_of": "2026-12-22",
+      "cta": "WATCH",
+      "trend": "MIXED"
     },
     "1306": {
       "symbol": "1306",
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "cta": "HOLD",
       "trend": "BULLISH",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-21"
+      "source_data_as_of": "2026-12-22"
     },
     "069500": {
       "symbol": "069500",
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "cta": "WATCH",
       "trend": "MIXED",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-21"
+      "source_data_as_of": "2026-12-22"
     }
   },
   "top5": [
@@ -215,7 +232,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
+      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "NORMAL",
@@ -495,7 +512,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
+      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -774,7 +791,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
+      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -1056,7 +1073,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
+      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -1333,7 +1350,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
+      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
