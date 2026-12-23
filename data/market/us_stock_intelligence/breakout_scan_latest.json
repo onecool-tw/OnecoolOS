@@ -191,18 +191,18 @@
         ],
         "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
         "price_source": {
-          "provider": "yahoo_finance_adjusted_batch",
+          "provider": "verified_adjusted_history_cache",
           "symbol": "PLTR",
           "as_of": "2026-12-22",
-          "url": "https://finance.yahoo.com/quote/PLTR/history/"
+          "url": null
         },
         "price_observation": {
           "date": "2026-12-22",
           "adjusted_close": 205.75,
           "raw_close": 205.75,
-          "provider": "yahoo_finance_adjusted_batch"
+          "provider": "verified_adjusted_history_cache"
         },
-        "price_sha256": "1567627c4bc8c63503a07f41f030bfb9bb8691292b06a56c6155ac3ceaf321e2",
+        "price_sha256": "cb76eaaae2bb8ecb6457a7c1dfb1fc3ff1f42784098265f66211b52ed88ab7c4",
         "official_reference_status": "REJECTED",
         "official_disclosure_watch": {
           "as_of": "2026-12-22",
@@ -468,18 +468,18 @@
         ],
         "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
         "price_source": {
-          "provider": "yahoo_finance_adjusted_batch",
+          "provider": "verified_adjusted_history_cache",
           "symbol": "ANET",
           "as_of": "2026-12-22",
-          "url": "https://finance.yahoo.com/quote/ANET/history/"
+          "url": null
         },
         "price_observation": {
           "date": "2026-12-22",
           "adjusted_close": 226.3000030517578,
           "raw_close": 226.3000030517578,
-          "provider": "yahoo_finance_adjusted_batch"
+          "provider": "verified_adjusted_history_cache"
         },
-        "price_sha256": "98fe236cf75182d8d1e006d451d02cb1717ded7a8d6644c945e7f850831590ca",
+        "price_sha256": "fb028d5ac6f94b4a514b07ba241fec9ab872aa58bfe3ec58046d7f107569ca26",
         "official_reference_status": "REJECTED",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
@@ -728,18 +728,18 @@
         ],
         "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
         "price_source": {
-          "provider": "yahoo_finance_adjusted_batch",
+          "provider": "verified_adjusted_history_cache",
           "symbol": "CSCO",
           "as_of": "2026-12-22",
-          "url": "https://finance.yahoo.com/quote/CSCO/history/"
+          "url": null
         },
         "price_observation": {
           "date": "2026-12-22",
           "adjusted_close": 130.6199951171875,
           "raw_close": 130.6199951171875,
-          "provider": "yahoo_finance_adjusted_batch"
+          "provider": "verified_adjusted_history_cache"
         },
-        "price_sha256": "dca452ee2b8a4c5880c7d9b0befeced9655c2627ec57e3c77006f30c5d1b7699",
+        "price_sha256": "79d296473f42aa01c28628bb701521c9c451c02b115352a31d50dd076a224cc2",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
       },
@@ -987,18 +987,18 @@
         ],
         "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
         "price_source": {
-          "provider": "yahoo_finance_adjusted_batch",
+          "provider": "verified_adjusted_history_cache",
           "symbol": "AMZN",
           "as_of": "2026-12-22",
-          "url": "https://finance.yahoo.com/quote/AMZN/history/"
+          "url": null
         },
         "price_observation": {
           "date": "2026-12-22",
           "adjusted_close": 272.8299865722656,
           "raw_close": 272.8299865722656,
-          "provider": "yahoo_finance_adjusted_batch"
+          "provider": "verified_adjusted_history_cache"
         },
-        "price_sha256": "e5a56922e8913418244239171a01dd77241c477b219cabc139d8de738ea3a12c",
+        "price_sha256": "2f17028464bfc399d879ffb1691413316d1ae39c86479f829ad3ed7a8229d5c2",
         "fundamental_fetch_status": "FETCH_FAILED",
         "fetch_error_type": "HTTPError"
       },
@@ -1209,18 +1209,18 @@
         ],
         "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
-          "provider": "yahoo_finance_adjusted_batch",
+          "provider": "verified_adjusted_history_cache",
           "symbol": "THC",
           "as_of": "2026-12-22",
-          "url": "https://finance.yahoo.com/quote/THC/history/"
+          "url": null
         },
         "price_observation": {
           "date": "2026-12-22",
           "adjusted_close": 309.04998779296875,
           "raw_close": 309.04998779296875,
-          "provider": "yahoo_finance_adjusted_batch"
+          "provider": "verified_adjusted_history_cache"
         },
-        "price_sha256": "9b1f8e96b12d5382a2b7635edde59467f01cdc8f576a3ba9354dd52f1955d3df",
+        "price_sha256": "d33e7f22002afdb32a86d7c483dcfc906ac27eb5d48b8eef7b6d04b0d36ee6a8",
         "official_reference_status": "VERIFIED",
         "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
         "company_name": "Tenet Healthcare Corporation",
@@ -1585,300 +1585,374 @@
   "assessment_status": "COMPLETE",
   "price_fetch_diagnostics": {
     "ABNB": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "ABBV": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "ADBE": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "ABBV": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "AAPL": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "AMD": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "AMAT": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "ADI": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "AMD": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "AMGN": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "APP": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "AMZN": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "ANET": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
-    "AVGO": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+    "AMZN": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
-    "AXP": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+    "APP": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "BKNG": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "AVGO": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "AXP": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "BA": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "CAT": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "COIN": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "CLS": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "CEG": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "CLS": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "CAT": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "COIN": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "COST": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "CRDO": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "CRWD": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "CRDO": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "CSCO": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "CVX": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "DE": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "DELL": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "DDOG": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "DELL": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "CVX": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "DUOL": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "GEV": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "ETN": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "GE": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
-    "GILD": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+    "GEV": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "GOOGL": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
-    "HOOD": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "GS": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+    "GILD": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "IBM": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
-    "JPM": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+    "DE": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "KLAC": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "LLY": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "META": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "LRCX": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "GS": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "HOOD": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "META": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "MA": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "MPWR": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
-    "MRVL": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "MSFT": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+    "JPM": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "MS": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "MSFT": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "MRVL": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "MU": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "NOW": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "NFLX": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "ORCL": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "NVDA": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "PANW": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "PLTR": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "ORCL": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "PANW": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "SNDK": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "QCOM": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "SNOW": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "RTX": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "SPOT": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "SYM": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "QCOM": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "THC": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "TSM": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "TSLA": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "UBER": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "V": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "VRT": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "WDC": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "WAB": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "WMT": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "XYZ": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "WDC": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "WMT": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "GD": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "RH": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "SWKS": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
-    },
-    "UPBD": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     },
     "BABA": {
-      "status": "YAHOO_CHART_REQUEST_OR_VALIDATION_FAILED",
-      "error_type": "ValueError"
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "SWKS": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "RH": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
+    },
+    "UPBD": {
+      "status": "RECOVERED_FROM_VERIFIED_ADJUSTED_HISTORY_CACHE",
+      "observations": 252,
+      "last_date": "2026-12-22"
     }
   },
   "fundamental_fetch_status": {
