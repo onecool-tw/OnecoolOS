@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-24",
-  "generated_at": "2026-12-24T18:04:59+08:00",
-  "execution_slot": "18:00_PRIMARY",
-  "execution_status": "PARTIAL",
+  "generated_at": "2026-12-24T19:02:42+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": null,
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "7a17bc0fb9d5b8e57ee41011fd5a1d89fb2bdb387d633c0f1fd78fc8a9bfaa14",
   "snapshot_sha256": "a5bf8d84331148b088e1bb9380cc8f203f57f01e17b228f9465f1764014c46e7",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-24T19:02:42+08:00",
+      "evidence_sha256": "7a17bc0fb9d5b8e57ee41011fd5a1d89fb2bdb387d633c0f1fd78fc8a9bfaa14"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-24T19:02:06+08:00",
+      "evidence_sha256": "9b50b418aa9f28d1c2cd778fa4acc4a08a5fa8eb3ea021f334cd4052506811ee"
     }
   },
   "data_as_of": {
@@ -39,14 +39,17 @@
     "DASHBOARD_PRODUCER_VERIFIED",
     "BACKGROUND_CTA_STEP_VERIFIED",
     "PRESSURE_PERSISTENCE_SUCCESS_AND_SSOT_READBACK",
-    "SNAPSHOT_PRESSURE_OBJECT_MATCH_VERIFIED"
+    "SNAPSHOT_PRESSURE_OBJECT_MATCH_VERIFIED",
+    "FINAL_SNAPSHOT_FULL_CONSISTENCY_VERIFIED",
+    "ARTIFACT_READBACK_VERIFIED",
+    "FINAL_SNAPSHOT_HASH_VERIFIED",
+    "EMAIL_DEDUP_CHECKED",
+    "EMAIL_ACKNOWLEDGED",
+    "PRIVATE_EVIDENCE_PERSISTED"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "FINAL_SNAPSHOT_FULL_CONSISTENCY_RECHECK",
-    "OWNER_REPORT_ARTIFACT_WRITE_AND_READBACK",
-    "EMAIL_FINAL_VERSION_DEDUP_AND_DELIVERY",
     "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "REUSE_VERIFIED_SAME_DAY_PRESSURE_AND_RESUME_FINAL_SNAPSHOT_VERIFICATION_AT_19"
+  "next_action": "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT_ONLY_NO_RESEND"
 }
