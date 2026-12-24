@@ -25,7 +25,7 @@
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "017635469e2fa84bc2719060027f24b63590648de51a22c18d3cc067f0f235de"
+      "sha256": "4011f9ba8e64e9d2c60708d4123895067fb866437f620a34955482cea8b17e46"
     }
   },
   "source_generated_at": {
@@ -56,14 +56,14 @@
   },
   "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "market_pressure": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "status": "CURRENT",
     "light": "RED",
     "action": "PAUSE_NEW_EXPOSURE",
     "reason": [
-      "TWSE TAIEX 37,271.13, down 1,396.36 (-3.61%); shares 11,690,813,461 vs 9,861,485,569. The index fell on higher share volume; above the 12/15 closing low 36,102.06.",
-      "TAIFEX TX 202701 day-session last 37,391 (settlement 37,364), basis +119.87 vs +284.51. Foreign all-month net short OI 98,603, down 6,563; daily trading net +6,938 is separate. TXO volume/OI PCR 75.65%/45.46% on the weekly expiry session. Same-day VERIFIED LAST_1_MIN_AVG rose to 39.16 from 37.44. Combined release conditions are not met; retain RED.",
-      "TWSE foreign +103.90, trusts -77.19, dealers -58.75, total -32.04 in TWD 100m. Verified 12/22 credit (accepted official lag): financing TWD424.333126bn, up TWD0.327416bn; short balance 210,009 trading units, up 17,033 versus the current official table's prior 192,976 units (one unit above the previous cache)."
+      "TWSE TAIEX 38,040.02, up 768.89 (+2.06%); shares 7,991,929,712 vs 11,690,813,461. The index rebounded on lower volume without a new closing low; one rebound session after the 12/23 selloff does not meet the two-session release rule.",
+      "TAIFEX TX January 2027 day-session close 38,306 (settlement 38,287); basis +265.98 vs +119.87. Foreign all-month net short OI 99,484, up 881; daily trading net -1,467 is separate. TXO volume/OI PCR 125.24%/59.95% vs 75.65%/45.46%. Same-day VERIFIED LAST_1_MIN_AVG eased to 37.89 from 39.16, while foreign net short OI rose. Combined release conditions not met; retain RED.",
+      "TWSE foreign +253.00, trusts -27.09, dealers +20.69, total +246.59 in TWD 100m. Verified 12/23 credit (accepted lag): financing TWD420.230102bn, down TWD4.103024bn; short balance 225,216 trading units, up 15,207."
     ],
     "confirmed_inputs": {
       "spot": true,
@@ -75,13 +75,13 @@
       "margin": true
     },
     "input_data_as_of": {
-      "spot": "2026-12-23",
-      "futures": "2026-12-23",
-      "foreign_futures_oi": "2026-12-23",
-      "pcr": "2026-12-23",
-      "volatility": "2026-12-23",
-      "institutional_flow": "2026-12-23",
-      "margin": "2026-12-22"
+      "spot": "2026-12-24",
+      "futures": "2026-12-24",
+      "foreign_futures_oi": "2026-12-24",
+      "pcr": "2026-12-24",
+      "volatility": "2026-12-24",
+      "institutional_flow": "2026-12-24",
+      "margin": "2026-12-23"
     },
     "previous_light": "RED",
     "changed": false,
@@ -90,17 +90,15 @@
   },
   "market_pressure_freshness": {
     "expected_as_of": "2026-12-24",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "source_status": "CURRENT",
-    "status": "STALE_LAST_KNOWN",
-    "same_day_current": false,
+    "status": "CURRENT",
+    "same_day_current": true,
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "MARKET_PRESSURE_AS_OF_MISMATCH"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
