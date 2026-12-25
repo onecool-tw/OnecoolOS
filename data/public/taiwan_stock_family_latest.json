@@ -13,7 +13,7 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "5124895a8d3b421550f13fea4bfb90e1b5bc791a8a95ac25daa0f81346c7e17d"
+      "sha256": "1f9e3f4bf565a839df31623c610304041d12b711e0599a7d584d6889bfcfd0f1"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
@@ -21,18 +21,18 @@
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "2e013e708581425bc0deba31920459e8c7527cdcaa6a5fc0639fc7a4d822e0c6"
+      "sha256": "4ed038f4cf391b24847c4c54ef03d02a65c4fede32c7109c3beabcf7268ce612"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "27334a943f87b8ab37b5b1baa68ea2ee0a2039cddc3765856ec4e27bc4516553"
+      "sha256": "d7162f3dfe8a91f923f877b295b26862b7dd9befc0600a48a4bb48e8a083df67"
     }
   },
   "source_generated_at": {
-    "dashboard": "2026-12-25T02:41:32.151801+00:00",
+    "dashboard": "2026-12-25T08:25:34.498052+00:00",
     "screen": null,
-    "cta": "2026-12-25T02:45:02.590422+00:00",
-    "context": "2026-12-25T02:45:07.131655+00:00"
+    "cta": "2026-12-25T08:25:44.092493+00:00",
+    "context": "2026-12-25T08:25:47.725652+00:00"
   },
   "screen_as_of": "2026-12-24",
   "display_status": "CURRENT",
@@ -97,17 +97,15 @@
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "MARKET_PRESSURE_INPUTS_NOT_READY"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
     "status": "READY",
     "symbols": {
       "1306": {
-        "as_of": "2026-12-24",
+        "as_of": "2026-12-25",
         "update_status": "CURRENT"
       },
       "069500": {
@@ -118,24 +116,19 @@
     "consumer_rule": "STALE_OR_UNKNOWN_ASIA_CTA_BLOCKS_FINAL_EMAIL"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-24",
-    "issues": [
-      "volatility_fetch_failed",
-      "volatility_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2026-12-25T02:44:51.253017+00:00",
+    "generated_at": "2026-12-25T08:25:33.741977+00:00",
     "requested_as_of": "2026-12-24",
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "attempts_used": 3,
-    "issues": [
-      "volatility:FETCH_FAILED"
-    ],
+    "issues": [],
     "sources": {
       "margin": {
         "status": "VERIFIED",
@@ -161,16 +154,20 @@
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261224&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "FETCH_FAILED",
-        "as_of": null,
-        "value": null,
-        "error": "HTTPError",
-        "download_error": "HTTPError",
+        "status": "VERIFIED",
+        "as_of": "2026-12-24",
+        "value": 37.89,
+        "value_basis": "LAST_1_MIN_AVG",
+        "error": null,
         "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261224",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
-    "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION"
+    "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION",
+    "volatility_refresh": {
+      "status": "RETAINED_VERIFIED_CACHE",
+      "error": "HTTPError"
+    }
   },
   "market_cta": {
     "0050": {
@@ -187,11 +184,11 @@
     },
     "1306": {
       "symbol": "1306",
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "cta": "HOLD",
       "trend": "BULLISH",
       "update_status": "CURRENT",
-      "source_data_as_of": "2026-12-24"
+      "source_data_as_of": "2026-12-25"
     },
     "069500": {
       "symbol": "069500",
