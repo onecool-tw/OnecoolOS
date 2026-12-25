@@ -118,10 +118,13 @@ def test_input_verification_changes_require_new_snapshot(root):
         export_snapshot(root, check=True)
 
 
-@pytest.mark.parametrize('field,value', [('cta', 'WATCH'), ('update_status', 'UNKNOWN')])
-def test_cta_changes_require_new_snapshot(root, field, value):
+@pytest.mark.parametrize('field,values', [('cta', ('WATCH', 'BUY')), ('update_status', ('UNKNOWN', 'CURRENT'))])
+def test_cta_changes_require_new_snapshot(root, field, values):
     original = export_snapshot(root)
     symbol = original['top5'][0]['symbol']
+    current = original['top5'][0]['individual_cta'][field]
+    value = next(candidate for candidate in values if candidate != current)
+
     def update_cache(obj):
         next(row for row in obj['results'] if row['symbol'] == symbol)[field] = value
     change(root, 'cta', update_cache)
