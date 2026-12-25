@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-25T08:23:36.730869+00:00",
+  "generated_at": "2026-12-25T08:26:46.301383+00:00",
   "taipei_date": "2026-12-25",
-  "status": "BLOCKED",
+  "status": "READY",
   "scope_status": {
     "morning": "READY",
-    "asia": "BLOCKED",
+    "asia": "READY",
     "weekly": "READY"
   },
   "report_delivery": {
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
+  "action_readiness": "SAFE",
   "counts": {
-    "ready": 20,
+    "ready": 21,
     "partial": 0,
-    "blocked": 1
+    "blocked": 0
   },
   "modules": [
     {
@@ -250,8 +250,8 @@
       "label": "Japan/Korea CTA freshness",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "1306 CURRENT as_of 2026-12-24 expected 2026-12-25",
+      "status": "READY",
+      "reason": "both local-market CTAs current",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -373,26 +373,8 @@
       ]
     }
   ],
-  "issues": [
-    {
-      "module_id": "asia_country_cta",
-      "label": "Japan/Korea CTA freshness",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "1306 CURRENT as_of 2026-12-24 expected 2026-12-25",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報",
-        "基金週報"
-      ]
-    }
-  ],
-  "recovery_workflows": [
-    "update-market-dashboard.yml"
-  ],
-  "issue_fingerprint": "dc71c5c005e0660e909bb173bb6ff7e42ba177c409f92279dc6b536df2ca38d5",
+  "issues": [],
+  "recovery_workflows": [],
+  "issue_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
