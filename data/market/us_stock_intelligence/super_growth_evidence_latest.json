@@ -1340,29 +1340,38 @@
       "symbol": "ANET",
       "gates": {
         "valuation": {
+          "status": "FAIL",
+          "as_of": "2026-12-24",
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
           "method": "TTM_GAAP_EPS",
-          "denominator": 3.73,
-          "currency": "USD",
-          "share_basis": "listed_security",
-          "normalization_bridge": {
-            "formula": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
-            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          "rationale": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
+          "sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "ANET",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/ANET/history/"
           },
           "denominator_source": [
             "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
             "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
           ],
-          "fair_range": [
-            11.706016943173438,
-            26.830094105061647
-          ],
-          "rationale": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
           "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
           "fair_range_sources": [
             "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
             "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
             "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
           ],
+          "normalization_bridge": {
+            "formula": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
           "scenarios": [
             {
               "name": "conservative",
@@ -1383,23 +1392,7 @@
               "terminal_cash_conversion": 0.95
             }
           ],
-          "policy_version": "onecool_equity_two_stage_screen_v1",
-          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
           "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
-          "status": "FAIL",
-          "as_of": "2026-12-24",
-          "price_as_of": "2026-12-24",
-          "valid_through": "2026-12-24",
-          "price_source": {
-            "provider": "yahoo_finance_adjusted_batch",
-            "symbol": "ANET",
-            "as_of": "2026-12-24",
-            "url": "https://finance.yahoo.com/quote/ANET/history/"
-          },
-          "sources": [
-            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
-            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
-          ],
           "inputs": {
             "price": 234.5399932861328,
             "denominator": 3.73,
@@ -1445,19 +1438,17 @@
       },
       "valuation_input_collection": {
         "as_of": "2026-12-24",
-        "status": "PARTIAL",
-        "gaps": [
-          "OFFICIAL_REFERENCE_EXPIRED_OR_NOT_POINT_IN_TIME",
-          "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
-        ],
+        "status": "COMPLETE",
+        "gaps": [],
         "price_basis": "adjusted_close",
         "inputs": {
           "adjusted_close": 234.5399932861328
         },
         "sources": [
-          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json"
+          "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+          "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
         ],
-        "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+        "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "ANET",
@@ -1471,9 +1462,76 @@
           "provider": "yahoo_finance_adjusted_batch"
         },
         "price_sha256": "5271325163e8f96080e33ba43a1736ca79b5fb0a37d7c609131fb1f3e687cec5",
-        "official_reference_status": "REJECTED",
-        "fundamental_fetch_status": "FETCH_FAILED",
-        "fetch_error_type": "HTTPError"
+        "official_reference_status": "VERIFIED",
+        "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
+        "company_name": "Arista Networks, Inc.",
+        "official_reference": {
+          "symbol": "ANET",
+          "company_name": "Arista Networks, Inc.",
+          "published_at": "2026-11-03",
+          "valid_through": "2027-01-05",
+          "sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+          ],
+          "reported_facts": {
+            "formula": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00."
+          },
+          "model_gaps": [],
+          "refresh_on": [
+            "NEW_EARNINGS_OR_GUIDANCE",
+            "MATERIAL_CORPORATE_EVENT",
+            "REFERENCE_EXPIRY"
+          ],
+          "valuation_model": {
+            "method": "TTM_GAAP_EPS",
+            "denominator": 3.73,
+            "currency": "USD",
+            "share_basis": "listed_security",
+            "normalization_bridge": {
+              "formula": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
+              "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+            },
+            "denominator_source": [
+              "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+              "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+            ],
+            "fair_range": [
+              11.706016943173438,
+              26.830094105061647
+            ],
+            "rationale": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
+            "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+            "fair_range_sources": [
+              "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+              "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "scenarios": [
+              {
+                "name": "conservative",
+                "years": 5,
+                "growth": 0.1,
+                "required_return": 0.12,
+                "terminal_growth": 0.02,
+                "cash_conversion": 0.7,
+                "terminal_cash_conversion": 0.9
+              },
+              {
+                "name": "base",
+                "years": 5,
+                "growth": 0.2,
+                "required_return": 0.1,
+                "terminal_growth": 0.03,
+                "cash_conversion": 0.8,
+                "terminal_cash_conversion": 0.95
+              }
+            ],
+            "policy_version": "onecool_equity_two_stage_screen_v1",
+            "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+            "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF"
+          }
+        }
       },
       "company_name": "Arista Networks, Inc.",
       "as_of": "2026-10-07",
@@ -2379,29 +2437,38 @@
       "symbol": "PLTR",
       "gates": {
         "valuation": {
+          "status": "FAIL",
+          "as_of": "2026-12-24",
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
           "method": "TTM_SBC_INCLUSIVE_OPERATING_EARNINGS_NORMALIZED_TAX_CURRENT_SHARE_PROXY",
-          "denominator": 1.020903627377011,
-          "currency": "USD",
-          "share_basis": "listed_security",
-          "normalization_bridge": {
-            "formula": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
-            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          "rationale": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
+          "sources": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PLTR",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/PLTR/history/"
           },
           "denominator_source": [
             "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
             "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
           ],
-          "fair_range": [
-            17.286971202475158,
-            39.014996003927735
-          ],
-          "rationale": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
           "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
           "fair_range_sources": [
             "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
             "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf",
             "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
           ],
+          "normalization_bridge": {
+            "formula": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
           "scenarios": [
             {
               "name": "conservative",
@@ -2422,23 +2489,7 @@
               "terminal_cash_conversion": 0.95
             }
           ],
-          "policy_version": "onecool_equity_two_stage_screen_v1",
-          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
           "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
-          "status": "FAIL",
-          "as_of": "2026-12-24",
-          "price_as_of": "2026-12-24",
-          "valid_through": "2026-12-24",
-          "price_source": {
-            "provider": "yahoo_finance_adjusted_batch",
-            "symbol": "PLTR",
-            "as_of": "2026-12-24",
-            "url": "https://finance.yahoo.com/quote/PLTR/history/"
-          },
-          "sources": [
-            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
-            "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
-          ],
           "inputs": {
             "price": 208.16000366210938,
             "denominator": 1.020903627377011,
@@ -2492,20 +2543,17 @@
       },
       "valuation_input_collection": {
         "as_of": "2026-12-24",
-        "status": "PARTIAL",
-        "gaps": [
-          "OFFICIAL_REFERENCE_EXPIRED_OR_NOT_POINT_IN_TIME",
-          "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
-          "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
-        ],
+        "status": "COMPLETE",
+        "gaps": [],
         "price_basis": "adjusted_close",
         "inputs": {
           "adjusted_close": 208.16000366210938
         },
         "sources": [
-          "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json"
+          "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+          "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
         ],
-        "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+        "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "PLTR",
@@ -2519,18 +2567,76 @@
           "provider": "yahoo_finance_adjusted_batch"
         },
         "price_sha256": "2dfb84c7ea643d7c639b089b857045b4571db496716d17e50e8a4ca07e932c71",
-        "official_reference_status": "REJECTED",
-        "official_disclosure_watch": {
-          "as_of": "2026-12-24",
-          "status": "FETCH_OR_VALIDATION_FAILED",
-          "filings": [],
-          "decision_authority": "RESEARCH_REFRESH_ONLY_NO_CTA_OR_SCORE_EFFECT",
-          "source": "https://data.sec.gov/submissions/CIK0001321655.json",
-          "error_type": "HTTPError",
-          "next_action": "RETRY_DURING_NEXT_EXISTING_SCAN"
-        },
-        "fundamental_fetch_status": "FETCH_FAILED",
-        "fetch_error_type": "HTTPError"
+        "official_reference_status": "VERIFIED",
+        "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
+        "company_name": "Palantir Technologies Inc.",
+        "official_reference": {
+          "symbol": "PLTR",
+          "company_name": "Palantir Technologies Inc.",
+          "published_at": "2026-11-16",
+          "valid_through": "2027-01-05",
+          "sources": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
+          ],
+          "reported_facts": {
+            "formula": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained."
+          },
+          "model_gaps": [],
+          "refresh_on": [
+            "NEW_EARNINGS_OR_GUIDANCE",
+            "MATERIAL_CORPORATE_EVENT",
+            "REFERENCE_EXPIRY"
+          ],
+          "valuation_model": {
+            "method": "TTM_SBC_INCLUSIVE_OPERATING_EARNINGS_NORMALIZED_TAX_CURRENT_SHARE_PROXY",
+            "denominator": 1.020903627377011,
+            "currency": "USD",
+            "share_basis": "listed_security",
+            "normalization_bridge": {
+              "formula": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
+              "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+            },
+            "denominator_source": [
+              "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+              "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
+            ],
+            "fair_range": [
+              17.286971202475158,
+              39.014996003927735
+            ],
+            "rationale": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
+            "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+            "fair_range_sources": [
+              "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+              "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "scenarios": [
+              {
+                "name": "conservative",
+                "years": 5,
+                "growth": 0.2,
+                "required_return": 0.12,
+                "terminal_growth": 0.02,
+                "cash_conversion": 0.7,
+                "terminal_cash_conversion": 0.9
+              },
+              {
+                "name": "base",
+                "years": 5,
+                "growth": 0.3,
+                "required_return": 0.1,
+                "terminal_growth": 0.03,
+                "cash_conversion": 0.8,
+                "terminal_cash_conversion": 0.95
+              }
+            ],
+            "policy_version": "onecool_equity_two_stage_screen_v1",
+            "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+            "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF"
+          }
+        }
       },
       "as_of": "2026-10-08",
       "business_model": "Gotham government/defense software; Foundry data operations; AIP enterprise AI workflow integration; Apollo software deployment. Revenue driven by subscriptions, maintenance and services.",
@@ -5029,27 +5135,35 @@
       "symbol": "CSCO",
       "gates": {
         "valuation": {
+          "status": "FAIL",
+          "as_of": "2026-12-24",
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
           "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
-          "denominator": 4.41,
-          "currency": "USD",
-          "share_basis": "listed_security",
-          "normalization_bridge": {
-            "formula": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
-            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          "rationale": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "CSCO",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/CSCO/history/"
           },
           "denominator_source": [
             "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
           ],
-          "fair_range": [
-            8.975822601594695,
-            16.77689536136645
-          ],
-          "rationale": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
           "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
           "fair_range_sources": [
             "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
             "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
           ],
+          "normalization_bridge": {
+            "formula": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
           "scenarios": [
             {
               "name": "conservative",
@@ -5070,22 +5184,7 @@
               "terminal_cash_conversion": 0.95
             }
           ],
-          "policy_version": "onecool_equity_two_stage_screen_v1",
-          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
           "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
-          "status": "FAIL",
-          "as_of": "2026-12-24",
-          "price_as_of": "2026-12-24",
-          "valid_through": "2026-12-24",
-          "price_source": {
-            "provider": "yahoo_finance_adjusted_batch",
-            "symbol": "CSCO",
-            "as_of": "2026-12-24",
-            "url": "https://finance.yahoo.com/quote/CSCO/history/"
-          },
-          "sources": [
-            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
-          ],
           "inputs": {
             "price": 133.22999572753906,
             "denominator": 4.41,
@@ -5131,18 +5230,16 @@
       },
       "valuation_input_collection": {
         "as_of": "2026-12-24",
-        "status": "PARTIAL",
-        "gaps": [
-          "SEC_COMPANYFACTS_FETCH_OR_IDENTITY_VALIDATION_FAILED"
-        ],
+        "status": "COMPLETE",
+        "gaps": [],
         "price_basis": "adjusted_close",
         "inputs": {
           "adjusted_close": 133.22999572753906
         },
         "sources": [
-          "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json"
+          "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
         ],
-        "decision_authority": "REFERENCE_INPUTS_ONLY_NOT_FAIR_VALUE",
+        "decision_authority": "REVIEWED_SOURCE_BACKED_VALUATION_MODEL",
         "price_source": {
           "provider": "yahoo_finance_adjusted_batch",
           "symbol": "CSCO",
@@ -5156,8 +5253,73 @@
           "provider": "yahoo_finance_adjusted_batch"
         },
         "price_sha256": "7859a1bb187de53164aa606a7ef5407ad605108d3a5d532c2f395d51e1d8a474",
-        "fundamental_fetch_status": "FETCH_FAILED",
-        "fetch_error_type": "HTTPError"
+        "official_reference_status": "VERIFIED",
+        "fundamental_fetch_status": "REVIEWED_OFFICIAL_REFERENCE",
+        "company_name": "Cisco Systems, Inc.",
+        "official_reference": {
+          "symbol": "CSCO",
+          "company_name": "Cisco Systems, Inc.",
+          "published_at": "2026-11-12",
+          "valid_through": "2027-01-05",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ],
+          "reported_facts": {
+            "formula": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance."
+          },
+          "model_gaps": [],
+          "refresh_on": [
+            "NEW_EARNINGS_OR_GUIDANCE",
+            "MATERIAL_CORPORATE_EVENT",
+            "REFERENCE_EXPIRY"
+          ],
+          "valuation_model": {
+            "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
+            "denominator": 4.41,
+            "currency": "USD",
+            "share_basis": "listed_security",
+            "normalization_bridge": {
+              "formula": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
+              "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+            },
+            "denominator_source": [
+              "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+            ],
+            "fair_range": [
+              8.975822601594695,
+              16.77689536136645
+            ],
+            "rationale": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
+            "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+            "fair_range_sources": [
+              "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
+              "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+            ],
+            "scenarios": [
+              {
+                "name": "conservative",
+                "years": 5,
+                "growth": 0.03,
+                "required_return": 0.12,
+                "terminal_growth": 0.02,
+                "cash_conversion": 0.75,
+                "terminal_cash_conversion": 0.9
+              },
+              {
+                "name": "base",
+                "years": 5,
+                "growth": 0.08,
+                "required_return": 0.1,
+                "terminal_growth": 0.03,
+                "cash_conversion": 0.85,
+                "terminal_cash_conversion": 0.95
+              }
+            ],
+            "policy_version": "onecool_equity_two_stage_screen_v1",
+            "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+            "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF"
+          }
+        }
       }
     },
     {
