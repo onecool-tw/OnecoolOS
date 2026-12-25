@@ -1340,10 +1340,75 @@
       "symbol": "ANET",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "method": "TTM_GAAP_EPS",
+          "denominator": 3.73,
+          "currency": "USD",
+          "share_basis": "listed_security",
+          "normalization_bridge": {
+            "formula": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "denominator_source": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+          ],
+          "fair_range": [
+            11.706016943173438,
+            26.830094105061647
+          ],
+          "rationale": "FY2025 diluted EPS 2.75 + 9M2026 2.98 − 9M2025 2.00.",
+          "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+          "fair_range_sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.1,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.7,
+              "terminal_cash_conversion": 0.9
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.2,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.8,
+              "terminal_cash_conversion": 0.95
+            }
+          ],
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
+          "status": "FAIL",
           "as_of": "2026-12-24",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "ANET",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/ANET/history/"
+          },
+          "sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+          ],
+          "inputs": {
+            "price": 234.5399932861328,
+            "denominator": 3.73,
+            "multiple": 62.87935476840022,
+            "fair_range": [
+              11.706016943173438,
+              26.830094105061647
+            ]
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -2314,11 +2379,75 @@
       "symbol": "PLTR",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "method": "TTM_SBC_INCLUSIVE_OPERATING_EARNINGS_NORMALIZED_TAX_CURRENT_SHARE_PROXY",
+          "denominator": 1.020903627377011,
+          "currency": "USD",
+          "share_basis": "listed_security",
+          "normalization_bridge": {
+            "formula": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "denominator_source": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
+          ],
+          "fair_range": [
+            17.286971202475158,
+            39.014996003927735
+          ],
+          "rationale": "(1,414,015 + 2,750,847 − 838,621) × 0.79 / 2,573,926; USD and shares in thousands. SBC retained.",
+          "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+          "fair_range_sources": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.2,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.7,
+              "terminal_cash_conversion": 0.9
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.3,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.8,
+              "terminal_cash_conversion": 0.95
+            }
+          ],
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
+          "status": "FAIL",
           "as_of": "2026-12-24",
-          "rationale": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
-          "sources": [],
-          "data_gap": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE"
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PLTR",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/PLTR/history/"
+          },
+          "sources": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/2025%20FY%20PLTR%2010-K.pdf"
+          ],
+          "inputs": {
+            "price": 208.16000366210938,
+            "denominator": 1.020903627377011,
+            "multiple": 203.89780002734545,
+            "fair_range": [
+              17.286971202475158,
+              39.014996003927735
+            ]
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -4900,10 +5029,72 @@
       "symbol": "CSCO",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
+          "denominator": 4.41,
+          "currency": "USD",
+          "share_basis": "listed_security",
+          "normalization_bridge": {
+            "formula": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "denominator_source": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ],
+          "fair_range": [
+            8.975822601594695,
+            16.77689536136645
+          ],
+          "rationale": "(4.38 + 4.44) / 2, issuer FY2027 GAAP diluted EPS guidance.",
+          "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+          "fair_range_sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.03,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.75,
+              "terminal_cash_conversion": 0.9
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.08,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.85,
+              "terminal_cash_conversion": 0.95
+            }
+          ],
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
+          "status": "FAIL",
           "as_of": "2026-12-24",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "CSCO",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/CSCO/history/"
+          },
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx"
+          ],
+          "inputs": {
+            "price": 133.22999572753906,
+            "denominator": 4.41,
+            "multiple": 30.21088338492949,
+            "fair_range": [
+              8.975822601594695,
+              16.77689536136645
+            ]
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -5050,13 +5241,75 @@
       "symbol": "AMZN",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "method": "TTM_OPERATING_EARNINGS_NORMALIZED_TAX_CURRENT_SHARE_PROXY",
+          "denominator": 7.54406990575533,
+          "currency": "USD",
+          "share_basis": "listed_security",
+          "normalization_bridge": {
+            "formula": "(79,975 + 79,389 − 54,998) × 0.79 / 10,929; USD and shares in millions. Operating income excludes Anthropic investment gains.",
+            "limitations": "Screening estimate; scenario inputs and any 21% normalized tax are analyst assumptions."
+          },
+          "denominator_source": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+          ],
+          "fair_range": [
+            9.473054102620003,
+            20.546134836835158
+          ],
+          "rationale": "Operating earnings exclude investment gains; official TTM FCF is negative $42.4bn, so scenario cash conversion is discounted.",
+          "fair_range_rationale": "Five-year discounted earnings and terminal cash conversion; independent of share price.",
+          "fair_range_sources": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/docs/operations/us-valuation-inputs.md"
+          ],
+          "scenarios": [
+            {
+              "name": "conservative",
+              "years": 5,
+              "growth": 0.08,
+              "required_return": 0.12,
+              "terminal_growth": 0.02,
+              "cash_conversion": 0.5,
+              "terminal_cash_conversion": 0.85
+            },
+            {
+              "name": "base",
+              "years": 5,
+              "growth": 0.15,
+              "required_return": 0.1,
+              "terminal_growth": 0.03,
+              "cash_conversion": 0.7,
+              "terminal_cash_conversion": 0.9
+            }
+          ],
+          "policy_version": "onecool_equity_two_stage_screen_v1",
+          "assumption_authority": "ONECOOL_ANALYST_NOT_ISSUER_GUIDANCE",
+          "research_grade": "SCREENING_SCENARIO_NOT_FULL_DCF",
+          "status": "FAIL",
           "as_of": "2026-12-24",
           "price_as_of": "2026-12-24",
-          "rationale": "A post-Q3 normalized EPS/FCF bridge stripping Anthropic gains and a documented forward valuation range have not been verified.",
+          "valid_through": "2026-12-24",
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "AMZN",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/AMZN/history/"
+          },
           "sources": [
-            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
-          ]
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+            "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf"
+          ],
+          "inputs": {
+            "price": 274.2099914550781,
+            "denominator": 7.54406990575533,
+            "multiple": 36.347753252642164,
+            "fair_range": [
+              9.473054102620003,
+              20.546134836835158
+            ]
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
