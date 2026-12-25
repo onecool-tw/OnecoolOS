@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-25T03:28:35.523073+00:00",
+  "generated_at": "2026-12-25T03:31:00.448517+00:00",
   "taipei_date": "2026-12-25",
   "status": "BLOCKED",
   "scope_status": {
-    "morning": "BLOCKED",
+    "morning": "READY",
     "asia": "BLOCKED",
     "weekly": "READY"
   },
@@ -70,9 +70,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 19,
+    "ready": 20,
     "partial": 0,
-    "blocked": 2
+    "blocked": 1
   },
   "modules": [
     {
@@ -153,11 +153,11 @@
       "label": "Fund NAV CTA",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "generation timestamp missing, invalid or older than scheduled date 2026-12-25",
+      "status": "READY",
+      "reason": "current",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "基金日報",
         "基金週報"
@@ -375,21 +375,6 @@
   ],
   "issues": [
     {
-      "module_id": "fund_nav_cta",
-      "label": "Fund NAV CTA",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "generation timestamp missing, invalid or older than scheduled date 2026-12-25",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "基金日報",
-        "基金週報"
-      ]
-    },
-    {
       "module_id": "taiwan_pressure_inputs",
       "label": "Taiwan official pressure inputs",
       "scope": "asia",
@@ -405,9 +390,8 @@
     }
   ],
   "recovery_workflows": [
-    "update-fund-nav-cta.yml",
     "update-taiwan-stock-screen.yml"
   ],
-  "issue_fingerprint": "13cb25f989bedcbd89d0dcc25923c79765669442259e7053bd9c80e8cbeda7b2",
+  "issue_fingerprint": "34c186ac5e441f734cdec23fea5cad208fa3c96fbaf0a35d15bb36478a6e312c",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
