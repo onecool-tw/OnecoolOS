@@ -1340,10 +1340,32 @@
       "symbol": "ANET",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-24",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
+          "method": "TTM_GAAP_EPS",
+          "inputs": {
+            "price": 234.5399932861328,
+            "denominator": 3.73,
+            "multiple": 62.87935476840022,
+            "fair_range": [
+              11.66,
+              26.0204
+            ]
+          },
+          "rationale": "Same-session verified adjusted close; retain previously reviewed earnings denominator and Onecool scenario range.",
+          "sources": [
+            "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000010/ex991q425-earningsrelease.htm",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "ANET",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/ANET/history/"
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -2314,11 +2336,32 @@
       "symbol": "PLTR",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-24",
-          "rationale": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE",
-          "sources": [],
-          "data_gap": "CURRENT_DISCLOSURE_CHECK_UNAVAILABLE"
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
+          "method": "TTM_GAAP_EPS",
+          "inputs": {
+            "price": 208.16000366210938,
+            "denominator": 1.43,
+            "multiple": 145.56643612734922,
+            "fair_range": [
+              13.61835,
+              37.74312
+            ]
+          },
+          "rationale": "Same-session verified adjusted close; retain previously reviewed earnings denominator and Onecool scenario range.",
+          "sources": [
+            "https://investors.palantir.com/files/2026%20Q3%20PLTR%2010-Q.pdf",
+            "https://investors.palantir.com/files/Palantir%20-%20Q4%202025%20Investor%20Presentation.pdf",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "PLTR",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/PLTR/history/"
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -4900,10 +4943,31 @@
       "symbol": "CSCO",
       "gates": {
         "valuation": {
-          "status": "UNKNOWN",
+          "status": "FAIL",
           "as_of": "2026-12-24",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-24",
+          "valid_through": "2026-12-24",
+          "method": "FY27_GAAP_GUIDANCE_MIDPOINT_PE",
+          "inputs": {
+            "price": 133.22999572753906,
+            "denominator": 4.41,
+            "multiple": 30.21088338492949,
+            "fair_range": [
+              9.17235,
+              18.22317
+            ]
+          },
+          "rationale": "Same-session verified adjusted close; retain previously reviewed earnings denominator and Onecool scenario range.",
+          "sources": [
+            "https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx",
+            "https://github.com/onecool-tw/OnecoolOS/blob/main/data/market/us_stock_intelligence/breakout_scan_latest.json"
+          ],
+          "price_source": {
+            "provider": "yahoo_finance_adjusted_batch",
+            "symbol": "CSCO",
+            "as_of": "2026-12-24",
+            "url": "https://finance.yahoo.com/quote/CSCO/history/"
+          }
         },
         "competitive_advantage": {
           "status": "PASS",
@@ -5052,8 +5116,43 @@
         "valuation": {
           "status": "UNKNOWN",
           "as_of": "2026-12-24",
-          "rationale": "Current-session valuation model not yet validated.",
-          "sources": []
+          "price_as_of": "2026-12-24",
+          "rationale": "A post-Q3 normalized EPS/FCF bridge stripping Anthropic gains and a documented forward valuation range have not been verified.",
+          "sources": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+          ]
+        },
+        "competitive_advantage": {
+          "status": "PASS",
+          "as_of": "2026-10-29",
+          "rationale": "AWS scale and retail fulfillment network support both enterprise and consumer segments.",
+          "sources": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+          ]
+        },
+        "structural_growth_runway": {
+          "status": "PASS",
+          "as_of": "2026-10-29",
+          "rationale": "AWS sales increased 39.3% year-over-year; retail growth was positive in both geographic segments.",
+          "sources": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+          ]
+        },
+        "financial_quality": {
+          "status": "PASS",
+          "as_of": "2026-10-29",
+          "rationale": "Operating income rose to $28.1bn and trailing operating cash flow to $168.3bn; separate Anthropic investment gains from recurring results.",
+          "sources": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+          ]
+        },
+        "business_risk_and_governance": {
+          "status": "UNKNOWN",
+          "as_of": "2026-10-29",
+          "rationale": "Monitor capital spending, antitrust exposure and the concentration of incremental growth in AWS.",
+          "sources": [
+            "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+          ]
         }
       },
       "valuation_input_collection": {
