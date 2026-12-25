@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-25",
-  "generated_at": "2026-12-25T18:00:34+08:00",
-  "execution_slot": "18:00_PRIMARY",
-  "execution_status": "PARTIAL",
-  "delivery_status": "UNKNOWN",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": null,
+  "generated_at": "2026-12-25T19:01:01+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
+  "delivery_status": "PREPARED",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "dc4723e064a24d3e3d05adcb767dae2a236dc492822c636b76364e4f2f44b9a8",
   "snapshot_sha256": "13d8b4eca773a43920f2df53923238d26a464824168843f94d43300b580033d7",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-25T19:01:01+08:00",
+      "evidence_sha256": "dc4723e064a24d3e3d05adcb767dae2a236dc492822c636b76364e4f2f44b9a8"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-25T19:00:15+08:00",
+      "evidence_sha256": "984e06001d83a90b924191c4559c7f9b2f06568ee9576c559718e308346cfa3f"
     }
   },
   "data_as_of": {
@@ -32,9 +32,10 @@
     "spot": "2026-12-24",
     "derivatives": "2026-12-24",
     "volatility": "2026-12-24",
-    "margin": "2026-12-23",
+    "margin": "2026-12-24",
     "japan": "2026-12-25",
-    "korea": "2026-12-24"
+    "korea": "2026-12-24",
+    "margin_input_to_pressure": "2026-12-23"
   },
   "prior_delivery": {
     "report_date": "2026-12-24",
@@ -48,14 +49,16 @@
     "EXISTING_OFFICIAL_PRESSURE_SSOT_REUSED_AND_READBACK_VERIFIED",
     "CURRENT_SNAPSHOT_CONSISTENCY_VERIFIED",
     "PRIOR_ARTIFACT_AND_EMAIL_EVIDENCE_REVERIFIED",
-    "SNAPSHOT_VERSION_DIFFERENCE_IDENTIFIED"
+    "SNAPSHOT_VERSION_DIFFERENCE_IDENTIFIED",
+    "UPDATED_EXISTING_ARTIFACT_VERIFIED",
+    "FINAL_SNAPSHOT_VERSION_VERIFIED",
+    "EMAIL_DEDUP_PREVIOUS_VERSION_ONLY",
+    "GMAIL_ACKNOWLEDGED",
+    "PRIVATE_EVIDENCE_PERSISTED"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "RECHECK_FINAL_SNAPSHOT_VERSION",
-    "VERIFY_OR_UPDATE_EXISTING_TRADING_DATE_ARTIFACT",
-    "FINAL_VERSION_EMAIL_DEDUP_AND_DELIVERY_DECISION",
-    "OWNER_DELIVERY"
+    "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "REUSE_12_24_PRESSURE_AND_REVIEW_12_25_JAPAN_CTA_DATE_REFRESH_AGAINST_PREVIOUSLY_DELIVERED_SNAPSHOT; RETAIN_TAIWAN_TRADING_DATE_AND_EXISTING_ARTIFACT_IDENTITY"
+  "next_action": "DO_NOT_RESEND_VERIFIED_SNAPSHOT"
 }
