@@ -74,6 +74,8 @@ INNOVATION_OPTION_CONFIGS = {
 }
 US_MARKET_TIME_ZONE = ZoneInfo("America/New_York")
 US_DAILY_BAR_READY_TIME = time(16, 15)
+# https://www.nyse.com/trade/hours-calendars (2026 Christmas Day)
+US_CASH_SESSION_CLOSURES = frozenset({date(2026, 12, 25)})
 
 
 def _supports_corporate_action_validation(config) -> bool:
@@ -98,7 +100,7 @@ def _us_session_repair_candidate(reference_time=None) -> date:
     candidate = local.date()
     if local.time() < US_DAILY_BAR_READY_TIME:
         candidate -= timedelta(days=1)
-    while candidate.weekday() >= 5:
+    while candidate.weekday() >= 5 or candidate in US_CASH_SESSION_CLOSURES:
         candidate -= timedelta(days=1)
     return candidate
 
@@ -111,6 +113,8 @@ def _completed_symbol_bars(config, bars, reference_time=None):
         # Yahoo crypto daily bars are UTC days. Today's bar is provisional.
         cutoff = now.astimezone(UTC).date()
         return [bar for bar in bars if bar.trading_date < cutoff]
+    if config.market == "US":
+        return [bar for bar in bars if bar.trading_date not in US_CASH_SESSION_CLOSURES]
     return completed_daily_bars(bars, config.market, reference_time)
 
 
