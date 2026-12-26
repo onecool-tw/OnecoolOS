@@ -3,14 +3,31 @@
   "report_date": "2026-12-26",
   "generated_at": "2026-12-26T03:28:30.149Z",
   "delivery_status": "PREPARED",
-  "writeback_status": "UNKNOWN",
+  "writeback_status": "VERIFIED",
   "delivery_evidence_sha256": null,
   "channels": {
     "conversation": {
       "status": "UNKNOWN"
     },
     "artifact": {
-      "status": "UNKNOWN"
+      "status": "DELIVERED",
+      "observed_at": "2026-12-26T03:34:23.581Z",
+      "evidence_sha256": "bcc181fd7812830e43907da1913ae952eae408743fb4fc93d53dfdc9a0f91a87"
     }
-  }
+  },
+  "run_status": "PARTIAL",
+  "data_as_of": {
+    "fund_nav_min": "2026-12-23",
+    "fund_nav_max": "2026-12-24",
+    "bitcoin": "2026-12-24"
+  },
+  "completed_steps": [
+    "fund_cache_recovery",
+    "history_validation",
+    "artifact_readback"
+  ],
+  "failed_steps": [
+    "bitcoin_freshness"
+  ],
+  "next_step": "verify_bitcoin_and_pending_weekly_nav"
 }
