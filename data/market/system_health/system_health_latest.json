@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-26T14:23:32.724753+00:00",
-  "taipei_date": "2026-12-26",
-  "status": "READY",
+  "generated_at": "2026-12-27T15:08:24.205517+00:00",
+  "taipei_date": "2026-12-27",
+  "status": "BLOCKED",
   "scope_status": {
-    "morning": "READY",
+    "morning": "BLOCKED",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -59,11 +59,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "SAFE",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 21,
+    "ready": 20,
     "partial": 0,
-    "blocked": 0
+    "blocked": 1
   },
   "modules": [
     {
@@ -86,8 +86,8 @@
       "label": "Bitcoin completed UTC day",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "BTC date/CTA missing or invalid; expected 2026-12-26 through 2026-12-26",
       "observed_as_of": "2026-12-25",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -258,7 +258,7 @@
       "critical": false,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-20",
+      "observed_as_of": "2026-12-27",
       "recovery_workflow": "update-fund-weekly-analytics.yml",
       "retryable": false,
       "impacted_reports": [
@@ -272,7 +272,7 @@
       "critical": false,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-17",
+      "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-fund-weekly-analytics.yml",
       "retryable": false,
       "impacted_reports": [
@@ -286,7 +286,7 @@
       "critical": false,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-20",
+      "observed_as_of": "2026-12-27",
       "recovery_workflow": "update-fund-weekly-analytics.yml",
       "retryable": false,
       "impacted_reports": [
@@ -300,7 +300,7 @@
       "critical": false,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-25",
       "recovery_workflow": "update-fund-weekly-analytics.yml",
       "retryable": false,
       "impacted_reports": [
@@ -314,7 +314,7 @@
       "critical": false,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-18",
+      "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-fund-weekly-analytics.yml",
       "retryable": false,
       "impacted_reports": [
@@ -342,7 +342,7 @@
       "critical": false,
       "status": "READY",
       "reason": "current and reviewed",
-      "observed_as_of": "2026-12-20",
+      "observed_as_of": "2026-12-27",
       "recovery_workflow": null,
       "retryable": false,
       "impacted_reports": [
@@ -356,7 +356,7 @@
       "critical": true,
       "status": "READY",
       "reason": "validation PASS",
-      "observed_as_of": "2026-12-20",
+      "observed_as_of": "2026-12-27",
       "recovery_workflow": null,
       "retryable": false,
       "impacted_reports": [
@@ -364,8 +364,26 @@
       ]
     }
   ],
-  "issues": [],
-  "recovery_workflows": [],
-  "issue_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "issues": [
+    {
+      "module_id": "bitcoin_daily",
+      "label": "Bitcoin completed UTC day",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "BTC date/CTA missing or invalid; expected 2026-12-26 through 2026-12-26",
+      "observed_as_of": "2026-12-25",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
+    }
+  ],
+  "recovery_workflows": [
+    "update-market-dashboard.yml"
+  ],
+  "issue_fingerprint": "94e2b9fee4dd46148a31ae46e6f908f976d9a31f5c03c81ecc67bfccdcd308f1",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
