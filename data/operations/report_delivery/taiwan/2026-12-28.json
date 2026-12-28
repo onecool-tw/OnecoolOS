@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-28",
-  "generated_at": "2026-12-28T19:05:07+08:00",
+  "generated_at": "2026-12-28T19:07:02+08:00",
   "execution_slot": "19:00_RECOVERY",
-  "execution_status": "PARTIAL",
+  "execution_status": "SUCCESS",
   "delivery_status": "PREPARED",
   "writeback_status": "VERIFIED",
-  "delivery_evidence_sha256": null,
+  "delivery_evidence_sha256": "679b032a5af70e769519fb4e827f432b371a60cbefd25c447e97cdd03ba0050d",
   "snapshot_sha256": "1e0daeb809261467908590cc47bfca0880fd68d162bfb9671059be39a0ab3ff4",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-28T19:07:02+08:00",
+      "evidence_sha256": "679b032a5af70e769519fb4e827f432b371a60cbefd25c447e97cdd03ba0050d"
     },
     "artifact": {
       "status": "DELIVERED",
-      "observed_at": "2026-12-28T19:05:07+08:00",
-      "evidence_sha256": "cdf71ad6018bd9bdc74fafae0d4c5e3cccde30413b6c402f7dcf5f45ee37291b"
+      "observed_at": "2026-12-28T19:06:21+08:00",
+      "evidence_sha256": "aad6340573ea5ed034e58adc0b22da917abc31d4dd4d7d9f65f2854c75bcc07e"
     }
   },
   "data_as_of": {
@@ -42,15 +42,15 @@
     "SNAPSHOT_PRESSURE_OBJECT_MATCH_VERIFIED",
     "SCREEN_CTA_AND_CONTEXT_RECOVERY_CONFIRMED",
     "SNAPSHOT_RECHECK_VERIFIED",
-    "ARTIFACT_READBACK_VERIFIED"
+    "ARTIFACT_READBACK_VERIFIED",
+    "ASIA_HEALTH_READY",
+    "FINAL_ARTIFACT_VERSION_READBACK_VERIFIED",
+    "EMAIL_DEDUP_CHECKED",
+    "GMAIL_ACKNOWLEDGED"
   ],
-  "failed_steps": [
-    "ASIA_SYSTEM_HEALTH_GATE_BLOCKED"
-  ],
+  "failed_steps": [],
   "pending_steps": [
-    "RECHECK_ASIA_SYSTEM_HEALTH",
-    "EMAIL_FINAL_VERSION_DEDUP_AND_DELIVERY",
     "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "RECHECK_PUBLISHED_ASIA_HEALTH_BEFORE_EMAIL; PRESERVE_VERIFIED_PRESSURE"
+  "next_action": "DO_NOT_RESEND_VERIFIED_SNAPSHOT"
 }
