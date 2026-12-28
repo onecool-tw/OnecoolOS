@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-28T11:55:41.735636+00:00",
-  "taipei_date": "2026-12-28",
-  "status": "PARTIAL",
+  "generated_at": "2026-12-28T17:38:48.566408+00:00",
+  "taipei_date": "2026-12-29",
+  "status": "BLOCKED",
   "scope_status": {
-    "morning": "READY",
+    "morning": "BLOCKED",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -14,7 +14,7 @@
     "reports": [
       {
         "report_id": "taiwan",
-        "expected_report_date": "2026-12-25",
+        "expected_report_date": "2026-12-28",
         "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 20,
+    "ready": 15,
     "partial": 1,
-    "blocked": 0
+    "blocked": 5
   },
   "modules": [
     {
@@ -80,8 +80,8 @@
       "label": "Market Dashboard",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "data is stale",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -110,8 +110,8 @@
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "data is stale",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -124,8 +124,8 @@
       "label": "US Portfolio Scores",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "data is stale",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -138,8 +138,8 @@
       "label": "ETF CTA",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "all symbols current",
+      "status": "BLOCKED",
+      "reason": "cache missing, invalid, or stale",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-etf-cta.yml",
       "retryable": true,
@@ -153,11 +153,11 @@
       "label": "Fund NAV CTA",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "seven-fund cache missing, incomplete, or stale",
       "observed_as_of": "2026-12-24",
       "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": false,
+      "retryable": true,
       "impacted_reports": [
         "基金日報",
         "基金週報"
@@ -375,6 +375,79 @@
   ],
   "issues": [
     {
+      "module_id": "market_dashboard",
+      "label": "Market Dashboard",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "data is stale",
+      "observed_as_of": "2026-12-24",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "Market Dashboard",
+        "美股日報"
+      ]
+    },
+    {
+      "module_id": "us_breakout_scan",
+      "label": "US Breakout Scan",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "data is stale",
+      "observed_as_of": "2026-12-24",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "美股日報"
+      ]
+    },
+    {
+      "module_id": "us_portfolio_scores",
+      "label": "US Portfolio Scores",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "data is stale",
+      "observed_as_of": "2026-12-24",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "美股日報"
+      ]
+    },
+    {
+      "module_id": "etf_cta",
+      "label": "ETF CTA",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "cache missing, invalid, or stale",
+      "observed_as_of": "2026-12-24",
+      "recovery_workflow": "update-etf-cta.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
+    },
+    {
+      "module_id": "fund_nav_cta",
+      "label": "Fund NAV CTA",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "seven-fund cache missing, incomplete, or stale",
+      "observed_as_of": "2026-12-24",
+      "recovery_workflow": "update-fund-nav-cta.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
+    },
+    {
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
@@ -389,7 +462,11 @@
       ]
     }
   ],
-  "recovery_workflows": [],
-  "issue_fingerprint": "bca5833fa42cfcfb75f03b2b6cb567dd9a28c82bb89042926440f967b6114631",
+  "recovery_workflows": [
+    "update-etf-cta.yml",
+    "update-fund-nav-cta.yml",
+    "update-market-dashboard.yml"
+  ],
+  "issue_fingerprint": "e2dac8bcbb70604415b902cf1b5a6abde638b9570cf95d5dbe390ea6ea1b90f2",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
