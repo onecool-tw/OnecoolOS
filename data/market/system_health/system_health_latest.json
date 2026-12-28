@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-28T20:09:04.094801+00:00",
+  "generated_at": "2026-12-28T20:14:52.035484+00:00",
   "taipei_date": "2026-12-29",
   "status": "BLOCKED",
   "scope_status": {
@@ -70,9 +70,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 15,
+    "ready": 16,
     "partial": 1,
-    "blocked": 5
+    "blocked": 4
   },
   "modules": [
     {
@@ -153,11 +153,11 @@
       "label": "Fund NAV CTA",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "seven-fund cache missing, incomplete, or stale",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "基金日報",
         "基金週報"
@@ -433,21 +433,6 @@
       ]
     },
     {
-      "module_id": "fund_nav_cta",
-      "label": "Fund NAV CTA",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "seven-fund cache missing, incomplete, or stale",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "基金日報",
-        "基金週報"
-      ]
-    },
-    {
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
@@ -464,9 +449,8 @@
   ],
   "recovery_workflows": [
     "update-etf-cta.yml",
-    "update-fund-nav-cta.yml",
     "update-market-dashboard.yml"
   ],
-  "issue_fingerprint": "e2dac8bcbb70604415b902cf1b5a6abde638b9570cf95d5dbe390ea6ea1b90f2",
+  "issue_fingerprint": "e2886f10558cc1602125e9ef5138140e48e73e780a40a48c4fe55091dba371aa",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
