@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-28T10:03:13.329119+00:00",
+  "generated_at": "2026-12-28T11:05:53.304168+00:00",
   "taipei_date": "2026-12-28",
-  "status": "BLOCKED",
+  "status": "PARTIAL",
   "scope_status": {
     "morning": "READY",
-    "asia": "BLOCKED",
+    "asia": "READY",
     "weekly": "READY"
   },
   "report_delivery": {
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
+  "action_readiness": "LIMITED",
   "counts": {
-    "ready": 17,
-    "partial": 0,
-    "blocked": 4
+    "ready": 20,
+    "partial": 1,
+    "blocked": 0
   },
   "modules": [
     {
@@ -182,9 +182,9 @@
       "label": "Standalone Taiwan 0050/2330 CTA",
       "scope": "asia",
       "critical": false,
-      "status": "BLOCKED",
-      "reason": "standalone cutoff 2026-12-24; expected matching symbols in 2026-12-28 to 2026-12-28",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "current standalone CTA cache",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-taiwan-cta.yml",
       "retryable": true,
       "impacted_reports": []
@@ -194,9 +194,9 @@
       "label": "Taiwan Stock Screen",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -207,12 +207,12 @@
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "coverage incomplete or stale",
-      "observed_as_of": "2026-12-24",
+      "critical": false,
+      "status": "PARTIAL",
+      "reason": "current 199, stale 0, unknown 1; insufficient history: 7823 奧義賽博-KY創: weekly observations 46/50; waiting for actual market observations, not a provider retry.",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "台股日報"
       ]
@@ -222,9 +222,9 @@
       "label": "Taiwan Daily Context",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
       "impacted_reports": [
@@ -375,64 +375,21 @@
   ],
   "issues": [
     {
-      "module_id": "taiwan_standalone_cta",
-      "label": "Standalone Taiwan 0050/2330 CTA",
-      "scope": "asia",
-      "critical": false,
-      "status": "BLOCKED",
-      "reason": "standalone cutoff 2026-12-24; expected matching symbols in 2026-12-28 to 2026-12-28",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-taiwan-cta.yml",
-      "retryable": true,
-      "impacted_reports": []
-    },
-    {
-      "module_id": "taiwan_stock_screen",
-      "label": "Taiwan Stock Screen",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "coverage incomplete or stale",
-      "observed_as_of": "2026-12-24",
+      "critical": false,
+      "status": "PARTIAL",
+      "reason": "current 199, stale 0, unknown 1; insufficient history: 7823 奧義賽博-KY創: weekly observations 46/50; waiting for actual market observations, not a provider retry.",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "台股日報"
-      ]
-    },
-    {
-      "module_id": "taiwan_daily_context",
-      "label": "Taiwan Daily Context",
-      "scope": "asia",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "台股日報"
       ]
     }
   ],
-  "recovery_workflows": [
-    "update-taiwan-cta.yml",
-    "update-taiwan-stock-screen.yml"
-  ],
-  "issue_fingerprint": "fb024bd6d3db76ca564847b5ebd74baf70a988b67796cfa3062e9ec97ad0eb46",
+  "recovery_workflows": [],
+  "issue_fingerprint": "bca5833fa42cfcfb75f03b2b6cb567dd9a28c82bb89042926440f967b6114631",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
