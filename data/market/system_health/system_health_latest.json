@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-29T03:27:34.657075+00:00",
+  "generated_at": "2026-12-29T03:29:39.518157+00:00",
   "taipei_date": "2026-12-29",
-  "status": "BLOCKED",
+  "status": "PARTIAL",
   "scope_status": {
-    "morning": "BLOCKED",
+    "morning": "PARTIAL",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
+  "action_readiness": "LIMITED",
   "counts": {
-    "ready": 15,
-    "partial": 1,
-    "blocked": 5
+    "ready": 19,
+    "partial": 2,
+    "blocked": 0
   },
   "modules": [
     {
@@ -80,9 +80,9 @@
       "label": "Market Dashboard",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -95,9 +95,9 @@
       "label": "Bitcoin completed UTC day",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2026-12-28 through 2026-12-28",
-      "observed_as_of": "2026-12-27",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -110,11 +110,11 @@
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
+      "status": "PARTIAL",
+      "reason": "assessment complete 70/70; validated 40, rule-excluded 6, validation-failed 24",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "美股日報"
       ]
@@ -124,9 +124,9 @@
       "label": "US Portfolio Scores",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -138,9 +138,9 @@
       "label": "ETF CTA",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "cache missing, invalid, or stale",
-      "observed_as_of": "2026-12-24",
+      "status": "READY",
+      "reason": "all symbols current",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-etf-cta.yml",
       "retryable": true,
       "impacted_reports": [
@@ -375,76 +375,17 @@
   ],
   "issues": [
     {
-      "module_id": "market_dashboard",
-      "label": "Market Dashboard",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "Market Dashboard",
-        "美股日報"
-      ]
-    },
-    {
-      "module_id": "bitcoin_daily",
-      "label": "Bitcoin completed UTC day",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2026-12-28 through 2026-12-28",
-      "observed_as_of": "2026-12-27",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "基金日報",
-        "基金週報"
-      ]
-    },
-    {
       "module_id": "us_breakout_scan",
       "label": "US Breakout Scan",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
+      "status": "PARTIAL",
+      "reason": "assessment complete 70/70; validated 40, rule-excluded 6, validation-failed 24",
+      "observed_as_of": "2026-12-28",
       "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
+      "retryable": false,
       "impacted_reports": [
         "美股日報"
-      ]
-    },
-    {
-      "module_id": "us_portfolio_scores",
-      "label": "US Portfolio Scores",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "data is stale",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "美股日報"
-      ]
-    },
-    {
-      "module_id": "etf_cta",
-      "label": "ETF CTA",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "cache missing, invalid, or stale",
-      "observed_as_of": "2026-12-24",
-      "recovery_workflow": "update-etf-cta.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "基金日報",
-        "基金週報"
       ]
     },
     {
@@ -462,10 +403,7 @@
       ]
     }
   ],
-  "recovery_workflows": [
-    "update-etf-cta.yml",
-    "update-market-dashboard.yml"
-  ],
-  "issue_fingerprint": "e6b2350d1f85e3584d8e4a990f2ef946d646a998ffb78bed606d72645871d988",
+  "recovery_workflows": [],
+  "issue_fingerprint": "609567df9ed653b68d39633f21a1835d8d63ca1f989287af3b93b0f7282b6ffd",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
