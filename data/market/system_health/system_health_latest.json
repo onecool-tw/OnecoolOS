@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-29T10:04:25.207460+00:00",
+  "generated_at": "2026-12-29T10:06:01.243283+00:00",
   "taipei_date": "2026-12-29",
-  "status": "BLOCKED",
+  "status": "PARTIAL",
   "scope_status": {
     "morning": "PARTIAL",
     "asia": "READY",
@@ -68,11 +68,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
+  "action_readiness": "LIMITED",
   "counts": {
-    "ready": 18,
+    "ready": 19,
     "partial": 2,
-    "blocked": 1
+    "blocked": 0
   },
   "modules": [
     {
@@ -182,9 +182,9 @@
       "label": "Standalone Taiwan 0050/2330 CTA",
       "scope": "asia",
       "critical": false,
-      "status": "BLOCKED",
-      "reason": "standalone cutoff 2026-12-28; expected matching symbols in 2026-12-29 to 2026-12-29",
-      "observed_as_of": "2026-12-28",
+      "status": "READY",
+      "reason": "current standalone CTA cache",
+      "observed_as_of": "2026-12-29",
       "recovery_workflow": "update-taiwan-cta.yml",
       "retryable": true,
       "impacted_reports": []
@@ -389,18 +389,6 @@
       ]
     },
     {
-      "module_id": "taiwan_standalone_cta",
-      "label": "Standalone Taiwan 0050/2330 CTA",
-      "scope": "asia",
-      "critical": false,
-      "status": "BLOCKED",
-      "reason": "standalone cutoff 2026-12-28; expected matching symbols in 2026-12-29 to 2026-12-29",
-      "observed_as_of": "2026-12-28",
-      "recovery_workflow": "update-taiwan-cta.yml",
-      "retryable": true,
-      "impacted_reports": []
-    },
-    {
       "module_id": "taiwan_candidate_cta",
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
@@ -415,9 +403,7 @@
       ]
     }
   ],
-  "recovery_workflows": [
-    "update-taiwan-cta.yml"
-  ],
-  "issue_fingerprint": "76dba3763f6a3d6f2beab5f8e8616ea5eb636e8e06edf7027b13f1987cbbc8db",
+  "recovery_workflows": [],
+  "issue_fingerprint": "609567df9ed653b68d39633f21a1835d8d63ca1f989287af3b93b0f7282b6ffd",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
