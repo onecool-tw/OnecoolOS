@@ -1,13 +1,13 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-29",
-  "generated_at": "2026-12-29T18:03:29+08:00",
-  "execution_slot": "18:00_PRIMARY",
-  "execution_status": "PARTIAL",
-  "delivery_status": "UNKNOWN",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": null,
-  "snapshot_sha256": "4dc2146832db3f1e43762429470d483b711d0b3d17eaada18eefd93561ab4b30",
+  "generated_at": "2026-12-29T19:01:25+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
+  "delivery_status": "PREPARED",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "71d47cd9066cff3264d40a01546713a93fca7159a5f0c3bebebd67fa87f9d7f7",
+  "snapshot_sha256": "22945961d73d50924c04d88b31550587c25674182819b4bede2438758d29fc1e",
   "channels": {
     "conversation": {
       "status": "UNKNOWN",
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-29T19:01:25+08:00",
+      "evidence_sha256": "71d47cd9066cff3264d40a01546713a93fca7159a5f0c3bebebd67fa87f9d7f7"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-29T19:00:09+08:00",
+      "evidence_sha256": "eb1e96ac086008525e9af732a10107fe6041ccb9b01bf2fa2fd7289fcde87c11"
     }
   },
   "data_as_of": {
@@ -39,13 +39,15 @@
     "DASHBOARD_PRODUCER_VERIFIED",
     "BACKGROUND_CTA_STEP_VERIFIED",
     "PRESSURE_PERSISTENCE_SUCCESS_AND_SSOT_READBACK",
-    "SNAPSHOT_FULL_CONSISTENCY_VERIFIED"
+    "SNAPSHOT_FULL_CONSISTENCY_VERIFIED",
+    "SCREEN_SCORE_REFRESH_RECONCILED",
+    "FINAL_ARTIFACT_READBACK_VERIFIED",
+    "EMAIL_DEDUP_CHECKED",
+    "GMAIL_ACKNOWLEDGED"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "OWNER_REPORT_ARTIFACT_WRITE_AND_READBACK",
-    "EMAIL_FINAL_VERSION_DEDUP_AND_DELIVERY",
-    "OWNER_DELIVERY"
+    "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "REUSE_SAME_DAY_VERIFIED_PRESSURE_AND_RECHECK_SNAPSHOT_BEFORE_ARTIFACT_AND_EMAIL"
+  "next_action": "DO_NOT_RESEND_VERIFIED_SNAPSHOT"
 }
