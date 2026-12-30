@@ -1,12 +1,12 @@
 {
   "report_id": "taiwan",
   "report_date": "2026-12-30",
-  "generated_at": "2026-12-30T18:04:25+08:00",
-  "execution_slot": "18:00_PRIMARY",
-  "execution_status": "PARTIAL",
-  "delivery_status": "UNKNOWN",
-  "writeback_status": "UNKNOWN",
-  "delivery_evidence_sha256": null,
+  "generated_at": "2026-12-30T19:04:05+08:00",
+  "execution_slot": "19:00_RECOVERY",
+  "execution_status": "SUCCESS",
+  "delivery_status": "PREPARED",
+  "writeback_status": "VERIFIED",
+  "delivery_evidence_sha256": "68102d5006bdf23626fd0e605345e37303cb1d3f193448e1eb7e89de5f3e18cb",
   "snapshot_sha256": "010596426c74f901f35d7fb6e47f00ef8fa1608e6401f4dace095bb2faf0c0a6",
   "channels": {
     "conversation": {
@@ -15,14 +15,14 @@
       "evidence_sha256": null
     },
     "email": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-30T19:04:05+08:00",
+      "evidence_sha256": "68102d5006bdf23626fd0e605345e37303cb1d3f193448e1eb7e89de5f3e18cb"
     },
     "artifact": {
-      "status": "UNKNOWN",
-      "observed_at": null,
-      "evidence_sha256": null
+      "status": "DELIVERED",
+      "observed_at": "2026-12-30T19:03:26+08:00",
+      "evidence_sha256": "78b5102dd8edcf1040b505cddf3a6adf31fa3a71433b8ea2a0c6643be83310e9"
     }
   },
   "data_as_of": {
@@ -39,13 +39,14 @@
     "DASHBOARD_PRODUCER_VERIFIED",
     "BACKGROUND_CTA_STEP_VERIFIED",
     "PRESSURE_PERSISTENCE_SUCCESS_AND_SSOT_READBACK",
-    "SNAPSHOT_FULL_CONSISTENCY_VERIFIED"
+    "SNAPSHOT_FULL_CONSISTENCY_VERIFIED",
+    "FINAL_ARTIFACT_READBACK_VERIFIED",
+    "EMAIL_DEDUP_CHECKED",
+    "GMAIL_ACKNOWLEDGED"
   ],
   "failed_steps": [],
   "pending_steps": [
-    "OWNER_REPORT_ARTIFACT_WRITE_AND_READBACK",
-    "EMAIL_FINAL_VERSION_DEDUP_AND_DELIVERY",
-    "OWNER_DELIVERY"
+    "OBSERVE_CONVERSATION_ACKNOWLEDGEMENT"
   ],
-  "next_action": "REUSE_VERIFIED_SAME_DAY_PRESSURE_AND_RECHECK_SNAPSHOT_BEFORE_ARTIFACT_AND_EMAIL"
+  "next_action": "DO_NOT_RESEND_VERIFIED_SNAPSHOT"
 }
