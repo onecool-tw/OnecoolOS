@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-30T04:21:19.938710+00:00",
+  "generated_at": "2026-12-30T06:59:28.960785+00:00",
   "taipei_date": "2026-12-30",
-  "status": "PARTIAL",
+  "status": "BLOCKED",
   "scope_status": {
     "morning": "PARTIAL",
-    "asia": "READY",
+    "asia": "BLOCKED",
     "weekly": "READY"
   },
   "report_delivery": {
@@ -30,7 +30,7 @@
       },
       {
         "report_id": "us",
-        "expected_report_date": "2026-12-29",
+        "expected_report_date": "2026-12-30",
         "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
@@ -45,9 +45,18 @@
       },
       {
         "report_id": "fund",
-        "expected_report_date": "2026-12-29",
-        "status": "UNKNOWN",
-        "reason": "Invalid or unverifiable receipt"
+        "expected_report_date": "2026-12-30",
+        "status": "PARTIAL",
+        "channels": {
+          "conversation": "UNKNOWN",
+          "artifact": "DELIVERED"
+        },
+        "unverified_channels": [
+          "conversation"
+        ],
+        "failed_channels": [],
+        "next_action": "Observe actual delivered message acknowledgement; do not resend solely because acknowledgement is unknown",
+        "reason": "Missing acknowledgement is unverified, not proof of failed delivery"
       },
       {
         "report_id": "home",
@@ -68,11 +77,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 19,
+    "ready": 18,
     "partial": 2,
-    "blocked": 0
+    "blocked": 1
   },
   "modules": [
     {
@@ -250,8 +259,8 @@
       "label": "Japan/Korea CTA freshness",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "both local-market CTAs current",
+      "status": "BLOCKED",
+      "reason": "1306 CURRENT as_of 2026-12-29 expected 2026-12-30; 069500 CURRENT as_of 2026-12-29 expected 2026-12-30",
       "observed_as_of": "2026-12-29",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -401,9 +410,26 @@
       "impacted_reports": [
         "台股日報"
       ]
+    },
+    {
+      "module_id": "asia_country_cta",
+      "label": "Japan/Korea CTA freshness",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "1306 CURRENT as_of 2026-12-29 expected 2026-12-30; 069500 CURRENT as_of 2026-12-29 expected 2026-12-30",
+      "observed_as_of": "2026-12-29",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報",
+        "基金週報"
+      ]
     }
   ],
-  "recovery_workflows": [],
-  "issue_fingerprint": "87fa4fa60c8b7493c2b64f749b2f7f55e12d14a264fe40480bf693f39dee2c99",
+  "recovery_workflows": [
+    "update-market-dashboard.yml"
+  ],
+  "issue_fingerprint": "b58dc7a68c75660b1b9d020f9c4e4405d5611339892a9dde050acdb80fd2f94c",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
