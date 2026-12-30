@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-30T10:05:18.282865+00:00",
+  "generated_at": "2026-12-30T10:57:33.849106+00:00",
   "taipei_date": "2026-12-30",
-  "status": "BLOCKED",
+  "status": "PARTIAL",
   "scope_status": {
     "morning": "PARTIAL",
     "asia": "READY",
@@ -77,11 +77,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
+  "action_readiness": "LIMITED",
   "counts": {
-    "ready": 19,
+    "ready": 20,
     "partial": 1,
-    "blocked": 1
+    "blocked": 0
   },
   "modules": [
     {
@@ -191,9 +191,9 @@
       "label": "Standalone Taiwan 0050/2330 CTA",
       "scope": "asia",
       "critical": false,
-      "status": "BLOCKED",
-      "reason": "standalone cutoff 2026-12-29; expected matching symbols in 2026-12-30 to 2026-12-30",
-      "observed_as_of": "2026-12-29",
+      "status": "READY",
+      "reason": "current standalone CTA cache",
+      "observed_as_of": "2026-12-30",
       "recovery_workflow": "update-taiwan-cta.yml",
       "retryable": true,
       "impacted_reports": []
@@ -396,23 +396,9 @@
       "impacted_reports": [
         "美股日報"
       ]
-    },
-    {
-      "module_id": "taiwan_standalone_cta",
-      "label": "Standalone Taiwan 0050/2330 CTA",
-      "scope": "asia",
-      "critical": false,
-      "status": "BLOCKED",
-      "reason": "standalone cutoff 2026-12-29; expected matching symbols in 2026-12-30 to 2026-12-30",
-      "observed_as_of": "2026-12-29",
-      "recovery_workflow": "update-taiwan-cta.yml",
-      "retryable": true,
-      "impacted_reports": []
     }
   ],
-  "recovery_workflows": [
-    "update-taiwan-cta.yml"
-  ],
-  "issue_fingerprint": "bb1aa42eeef07fb4937e5f05d24355663dd45703da4743dde79954b238215eba",
+  "recovery_workflows": [],
+  "issue_fingerprint": "606339d813713e1aac1089b7f89f2abd7a1d5c880754743b0299d3552d21555d",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
