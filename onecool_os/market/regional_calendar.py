@@ -26,6 +26,24 @@ _JPX_HOLIDAYS = {
     date(2026, 9, 21), date(2026, 9, 22), date(2026, 9, 23),
     date(2026, 10, 12), date(2026, 11, 3), date(2026, 11, 23),
     date(2026, 12, 31),
+    # JPX published 2027 cash-market holidays.
+    date(2027, 1, 1),
+    date(2027, 1, 11),
+    date(2027, 2, 11),
+    date(2027, 2, 23),
+    date(2027, 3, 22),
+    date(2027, 4, 29),
+    date(2027, 5, 3),
+    date(2027, 5, 4),
+    date(2027, 5, 5),
+    date(2027, 7, 19),
+    date(2027, 8, 11),
+    date(2027, 9, 20),
+    date(2027, 9, 23),
+    date(2027, 10, 11),
+    date(2027, 11, 3),
+    date(2027, 11, 23),
+    date(2027, 12, 31),
 }
 
 _KRX_HOLIDAYS = {
@@ -35,6 +53,8 @@ _KRX_HOLIDAYS = {
     date(2026, 5, 25), date(2026, 6, 3), date(2026, 8, 17),
     date(2026, 9, 24), date(2026, 9, 25), date(2026, 10, 5),
     date(2026, 10, 9), date(2026, 12, 25), date(2026, 12, 31),
+    # KRX year-end notice: first cash session is 2027-01-04.
+    date(2027, 1, 1),
 }
 
 _HOLIDAYS = {"JP": _JPX_HOLIDAYS, "KR": _KRX_HOLIDAYS}
@@ -45,10 +65,7 @@ def is_regional_session(market: str, day: date) -> bool:
 
     if market not in _HOLIDAYS:
         raise ValueError(f"Unsupported regional market: {market}")
-    # Outside the currently governed 2026 schedule, preserve the pre-existing
-    # weekday behaviour.  The final-delivery freshness gate still detects a
-    # missing open-day bar; annual holiday tables must be extended before that
-    # year's holiday can be treated as an excused lag.
+    # Unlisted weekdays remain expected sessions.
     return day.weekday() < 5 and day not in _HOLIDAYS[market]
 
 

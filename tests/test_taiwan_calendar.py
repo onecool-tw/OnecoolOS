@@ -31,3 +31,20 @@ def test_real_session_after_holiday_is_not_excused():
     assert is_twse_session(date(2026, 9, 29))
     assert latest_twse_session(date(2026, 9, 29)) == date(2026, 9, 29)
     assert twse_session_lag(date(2026, 9, 24), date(2026, 9, 29)) == 1
+
+
+def test_2027_new_year_uses_each_markets_last_session():
+    from onecool_os.market.regional_calendar import latest_regional_session
+
+    for day in (date(2027, 1, 1), date(2027, 1, 2)):
+        assert latest_twse_session(day) == date(2026, 12, 31)
+        for market in ("JP", "KR"):
+            assert latest_regional_session(market, day) == date(2026, 12, 30)
+    assert latest_twse_session(date(2027, 1, 4)) == date(2027, 1, 4)
+    for market in ("JP", "KR"):
+        assert latest_regional_session(market, date(2027, 1, 4)) == date(2027, 1, 4)
+
+
+def test_2027_settlement_only_days_are_not_sessions():
+    assert latest_twse_session(date(2027, 2, 10)) == date(2027, 2, 1)
+    assert latest_twse_session(date(2027, 2, 11)) == date(2027, 2, 11)
