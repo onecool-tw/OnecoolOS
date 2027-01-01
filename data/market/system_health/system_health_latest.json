@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2027-01-01T07:27:14.440092+00:00",
+  "generated_at": "2027-01-01T09:24:50.324379+00:00",
   "taipei_date": "2027-01-01",
   "status": "BLOCKED",
   "scope_status": {
@@ -79,9 +79,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 19,
+    "ready": 13,
     "partial": 1,
-    "blocked": 1
+    "blocked": 7
   },
   "modules": [
     {
@@ -177,8 +177,8 @@
       "label": "Taiwan 0050/2330 CTA",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "current Dashboard authority",
+      "status": "BLOCKED",
+      "reason": "0050 Dashboard date/CTA missing or invalid; expected 2027-01-01; 2330 Dashboard date/CTA missing or invalid; expected 2027-01-01",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -191,8 +191,8 @@
       "label": "Standalone Taiwan 0050/2330 CTA",
       "scope": "asia",
       "critical": false,
-      "status": "READY",
-      "reason": "current standalone CTA cache",
+      "status": "BLOCKED",
+      "reason": "standalone cutoff 2026-12-31; expected matching symbols in 2027-01-01 to 2027-01-01",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-taiwan-cta.yml",
       "retryable": true,
@@ -203,8 +203,8 @@
       "label": "Taiwan Stock Screen",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "data is stale",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
@@ -217,8 +217,8 @@
       "label": "Taiwan 200-stock CTA",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "200 stocks current",
+      "status": "BLOCKED",
+      "reason": "coverage incomplete or stale",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
@@ -231,8 +231,8 @@
       "label": "Taiwan Daily Context",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "data is stale",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
@@ -245,8 +245,8 @@
       "label": "Taiwan official pressure inputs",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "official input dates/statuses ready",
+      "status": "BLOCKED",
+      "reason": "pressure_inputs_wrong_requested_date; margin_not_current; volatility_not_current",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
@@ -260,7 +260,7 @@
       "scope": "asia",
       "critical": true,
       "status": "BLOCKED",
-      "reason": "1306 CURRENT as_of 2026-12-30 expected 2027-01-01; 069500 CURRENT as_of 2026-12-30 expected 2027-01-01",
+      "reason": "1306 STALE_LAST_KNOWN as_of 2026-12-30 expected 2027-01-01; 069500 STALE_LAST_KNOWN as_of 2026-12-30 expected 2027-01-01",
       "observed_as_of": "2026-12-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -398,12 +398,94 @@
       ]
     },
     {
+      "module_id": "taiwan_market_cta",
+      "label": "Taiwan 0050/2330 CTA",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "0050 Dashboard date/CTA missing or invalid; expected 2027-01-01; 2330 Dashboard date/CTA missing or invalid; expected 2027-01-01",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報"
+      ]
+    },
+    {
+      "module_id": "taiwan_standalone_cta",
+      "label": "Standalone Taiwan 0050/2330 CTA",
+      "scope": "asia",
+      "critical": false,
+      "status": "BLOCKED",
+      "reason": "standalone cutoff 2026-12-31; expected matching symbols in 2027-01-01 to 2027-01-01",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-taiwan-cta.yml",
+      "retryable": true,
+      "impacted_reports": []
+    },
+    {
+      "module_id": "taiwan_stock_screen",
+      "label": "Taiwan Stock Screen",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "data is stale",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-taiwan-stock-screen.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報"
+      ]
+    },
+    {
+      "module_id": "taiwan_candidate_cta",
+      "label": "Taiwan 200-stock CTA",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "coverage incomplete or stale",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-taiwan-stock-screen.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報"
+      ]
+    },
+    {
+      "module_id": "taiwan_daily_context",
+      "label": "Taiwan Daily Context",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "data is stale",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-taiwan-stock-screen.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報"
+      ]
+    },
+    {
+      "module_id": "taiwan_pressure_inputs",
+      "label": "Taiwan official pressure inputs",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "pressure_inputs_wrong_requested_date; margin_not_current; volatility_not_current",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-taiwan-stock-screen.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報"
+      ]
+    },
+    {
       "module_id": "asia_country_cta",
       "label": "Japan/Korea CTA freshness",
       "scope": "asia",
       "critical": true,
       "status": "BLOCKED",
-      "reason": "1306 CURRENT as_of 2026-12-30 expected 2027-01-01; 069500 CURRENT as_of 2026-12-30 expected 2027-01-01",
+      "reason": "1306 STALE_LAST_KNOWN as_of 2026-12-30 expected 2027-01-01; 069500 STALE_LAST_KNOWN as_of 2026-12-30 expected 2027-01-01",
       "observed_as_of": "2026-12-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -414,8 +496,10 @@
     }
   ],
   "recovery_workflows": [
-    "update-market-dashboard.yml"
+    "update-market-dashboard.yml",
+    "update-taiwan-cta.yml",
+    "update-taiwan-stock-screen.yml"
   ],
-  "issue_fingerprint": "e0f8181bba0f53f320e8b9db51630d84e240bb3c6d05fa1ad610947e40a37bfd",
+  "issue_fingerprint": "7ba20bbca8707be9f915023abc0218797bf99c9e427943928b8f2961f9a9e03a",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
