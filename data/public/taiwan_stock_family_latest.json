@@ -13,32 +13,32 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "eb901b3613793b0331de1776f51490f9b60c709d3a69559003d0021a6f5f95e8"
+      "sha256": "15b66de3babc5d5a8ae0b803369686090eab333100d463b15e99514e361ab2bb"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
-      "sha256": "f1d1fdf23f1bb83f073d66e753ea829cfbd73b8c000dcf60f0227a235e36dd17"
+      "sha256": "39b4a250cdeb59ac5e4867d90a491a6ef95c16045e3189a73b62fe33cb81eccd"
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "c179baea9fde591ea5765bb336f650249b9c4918351cc6c5d0f432ff9b16825e"
+      "sha256": "69927fdc189a2eb631f0e56fb99c28672a1e6ce1c661ab2363c64572cad3d8a0"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "bb0c08196a3e26e174754d20518643d0e4f06e2ae63cc78ef9f2330c4e3e83a9"
+      "sha256": "908bf02a91e1ae94aee35e3980f007cc3143f3550ccdc24258d66ff12f8418d0"
     }
   },
   "source_generated_at": {
-    "dashboard": "2027-01-01T11:04:36.940363+00:00",
+    "dashboard": "2027-01-01T17:38:27.964036+00:00",
     "screen": null,
-    "cta": "2027-01-01T15:50:17.099379+00:00",
-    "context": "2027-01-01T15:50:29.109963+00:00"
+    "cta": "2027-01-01T23:47:16.913429+00:00",
+    "context": "2027-01-01T23:47:20.505192+00:00"
   },
   "screen_as_of": "2026-12-31",
-  "display_status": "STALE",
+  "display_status": "CURRENT",
   "report_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "expected_as_of": "2027-01-01",
+    "status": "READY",
+    "expected_as_of": "2026-12-31",
     "screen_as_of": "2026-12-31",
     "taiwan_cta_dates": {
       "0050": "2026-12-31",
@@ -49,26 +49,12 @@
       "3036": "2026-12-31",
       "2317": "2026-12-31"
     },
-    "issues": [
-      "screen_not_current",
-      "dashboard_0050_not_current",
-      "dashboard_2330_not_current",
-      "2408_price_not_current",
-      "2408_cta_not_current",
-      "2603_price_not_current",
-      "2603_cta_not_current",
-      "2344_price_not_current",
-      "2344_cta_not_current",
-      "3036_price_not_current",
-      "3036_cta_not_current",
-      "2317_price_not_current",
-      "2317_cta_not_current"
-    ],
+    "issues": [],
     "scope": "TAIWAN_PRICE_VALUATION_AND_CTA_ONLY",
     "consumer_rule": "INCOMPLETE_MEANS_NO_NEW_EXPOSURE_AND_NO_UNCHANGED_RANKING_CLAIM",
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
-  "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+  "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "market_pressure": {
     "as_of": "2026-12-31",
     "status": "CURRENT",
@@ -103,19 +89,16 @@
     "data_quality": "READY"
   },
   "market_pressure_freshness": {
-    "expected_as_of": "2027-01-01",
+    "expected_as_of": "2026-12-31",
     "as_of": "2026-12-31",
     "source_status": "CURRENT",
-    "status": "STALE_LAST_KNOWN",
-    "same_day_current": false,
+    "status": "CURRENT",
+    "same_day_current": true,
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
     "status": "UPDATE_INCOMPLETE",
     "issues": [
-      "SCREEN_EXPECTED_AS_OF_MISMATCH",
-      "MARKET_PRESSURE_AS_OF_MISMATCH",
-      "REPORT_READINESS_NOT_READY",
       "MARKET_PRESSURE_INPUTS_NOT_READY",
       "ASIA_CTA_1306_NOT_CURRENT",
       "ASIA_CTA_069500_NOT_CURRENT"
@@ -138,10 +121,8 @@
   },
   "market_pressure_input_readiness": {
     "status": "UPDATE_INCOMPLETE",
-    "expected_as_of": "2027-01-01",
+    "expected_as_of": "2026-12-31",
     "issues": [
-      "margin_not_published",
-      "margin_not_current",
       "volatility_fetch_failed",
       "volatility_not_current"
     ],
@@ -150,21 +131,36 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2027-01-01T15:50:03.274663+00:00",
-    "requested_as_of": "2027-01-01",
+    "generated_at": "2027-01-01T23:47:07.602563+00:00",
+    "requested_as_of": "2026-12-31",
     "status": "UPDATE_INCOMPLETE",
     "attempts_used": 3,
     "issues": [
-      "margin:NOT_PUBLISHED",
       "volatility:FETCH_FAILED"
     ],
     "sources": {
       "margin": {
-        "status": "NOT_PUBLISHED",
-        "as_of": null,
-        "metrics": {},
-        "error": "REQUESTED_DATE_NOT_PRESENT",
-        "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20270101&selectType=MS&response=json"
+        "status": "VERIFIED",
+        "as_of": "2026-12-31",
+        "metrics": {
+          "融資(交易單位)": {
+            "previous": 8533190.0,
+            "current": 8546814.0,
+            "change": 13624.0
+          },
+          "融券(交易單位)": {
+            "previous": 211361.0,
+            "current": 211291.0,
+            "change": -70.0
+          },
+          "融資金額(仟元)": {
+            "previous": 420268850.0,
+            "current": 421880970.0,
+            "change": 1612120.0
+          }
+        },
+        "error": null,
+        "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261231&selectType=MS&response=json"
       },
       "volatility": {
         "status": "FETCH_FAILED",
@@ -172,7 +168,7 @@
         "value": null,
         "error": "HTTPError",
         "download_error": "HTTPError",
-        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20270101",
+        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261231",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
@@ -221,7 +217,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "NORMAL",
@@ -501,7 +497,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -784,7 +780,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -1066,7 +1062,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "WATCH_ONLY_FULL_WEAKNESS",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",
@@ -1345,7 +1341,7 @@
       "monthly_revenue_as_of": "2026-11",
       "price_basis": "official_unadjusted_close",
       "selection_status": "FORMAL",
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD",
       "financial_quality": {
         "version": "onecool_tw_financial_quality_v2",
         "status": "REVIEW",

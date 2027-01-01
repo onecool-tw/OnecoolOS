@@ -1,8 +1,8 @@
 {
   "schema_version": "1.5",
   "report_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "expected_as_of": "2027-01-01",
+    "status": "READY",
+    "expected_as_of": "2026-12-31",
     "screen_as_of": "2026-12-31",
     "taiwan_cta_dates": {
       "0050": "2026-12-31",
@@ -13,42 +13,26 @@
       "3036": "2026-12-31",
       "2317": "2026-12-31"
     },
-    "issues": [
-      "screen_not_current",
-      "dashboard_0050_not_current",
-      "dashboard_2330_not_current",
-      "2408_price_not_current",
-      "2408_cta_not_current",
-      "2603_price_not_current",
-      "2603_cta_not_current",
-      "2344_price_not_current",
-      "2344_cta_not_current",
-      "3036_price_not_current",
-      "3036_cta_not_current",
-      "2317_price_not_current",
-      "2317_cta_not_current"
-    ],
+    "issues": [],
     "scope": "TAIWAN_PRICE_VALUATION_AND_CTA_ONLY",
     "consumer_rule": "INCOMPLETE_MEANS_NO_NEW_EXPOSURE_AND_NO_UNCHANGED_RANKING_CLAIM",
     "asia_and_margin_policy": "KEEP_ACTUAL_LOCAL_SOURCE_DATES"
   },
   "market_pressure_input_readiness": {
     "status": "UPDATE_INCOMPLETE",
-    "expected_as_of": "2027-01-01",
+    "expected_as_of": "2026-12-31",
     "issues": [
-      "margin_not_published",
-      "margin_not_current",
       "volatility_fetch_failed",
       "volatility_not_current"
     ],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "module": "Onecool Taiwan Stock Daily Context",
-  "generated_at": "2027-01-01T18:29:44.893619+00:00",
+  "generated_at": "2027-01-01T23:47:20.505192+00:00",
   "source_policy": "LATEST_SUCCESSFUL_SCREEN_WITH_EXPLICIT_DATE",
   "screen_as_of": "2026-12-31",
-  "screen_business_day_lag": 1,
-  "display_status": "STALE",
+  "screen_business_day_lag": 0,
+  "display_status": "CURRENT",
   "screen_data_status": "READY",
   "0050_weekly_alignment": "GOLDEN",
   "market_pressure_gate": "FORMAL_FROM_DAILY_CONTEXT",
@@ -88,21 +72,36 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2027-01-01T18:29:26.155258+00:00",
-    "requested_as_of": "2027-01-01",
+    "generated_at": "2027-01-01T23:47:07.602563+00:00",
+    "requested_as_of": "2026-12-31",
     "status": "UPDATE_INCOMPLETE",
     "attempts_used": 3,
     "issues": [
-      "margin:NOT_PUBLISHED",
       "volatility:FETCH_FAILED"
     ],
     "sources": {
       "margin": {
-        "status": "NOT_PUBLISHED",
-        "as_of": null,
-        "metrics": {},
-        "error": "REQUESTED_DATE_NOT_PRESENT",
-        "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20270101&selectType=MS&response=json"
+        "status": "VERIFIED",
+        "as_of": "2026-12-31",
+        "metrics": {
+          "融資(交易單位)": {
+            "previous": 8533190.0,
+            "current": 8546814.0,
+            "change": 13624.0
+          },
+          "融券(交易單位)": {
+            "previous": 211361.0,
+            "current": 211291.0,
+            "change": -70.0
+          },
+          "融資金額(仟元)": {
+            "previous": 420268850.0,
+            "current": 421880970.0,
+            "change": 1612120.0
+          }
+        },
+        "error": null,
+        "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261231&selectType=MS&response=json"
       },
       "volatility": {
         "status": "FETCH_FAILED",
@@ -110,16 +109,16 @@
         "value": null,
         "error": "HTTPError",
         "download_error": "HTTPError",
-        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20270101",
+        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261231",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
     "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION"
   },
-  "candidate_action_gate": "WATCH_ONLY_STALE_OR_MISSING_SCREEN",
+  "candidate_action_gate": "REQUIRES_INDIVIDUAL_CTA_AND_PRESSURE_GREEN",
   "candidate_cta_cache": {
     "screen_as_of": "2026-12-31",
-    "generated_at": "2027-01-01T18:29:39.741809+00:00",
+    "generated_at": "2027-01-01T23:47:16.913429+00:00",
     "requested_count": 200,
     "coverage": {
       "current": 200,
@@ -456,10 +455,10 @@
           "spread_pct": 18.647662,
           "phase": "AGING"
         },
-        "last_attempt_at": "2027-01-01T18:29:39.741809+00:00",
+        "last_attempt_at": "2027-01-01T23:47:16.913429+00:00",
         "error": null
       },
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
+      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD"
     },
     {
       "symbol": "2603",
@@ -777,10 +776,10 @@
           "spread_pct": 8.484857,
           "phase": "ACTIVE"
         },
-        "last_attempt_at": "2027-01-01T18:29:39.741809+00:00",
+        "last_attempt_at": "2027-01-01T23:47:16.913429+00:00",
         "error": null
       },
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
+      "action_eligibility": "ELIGIBLE_IF_0050_BULLISH_AND_PRESSURE_GREEN"
     },
     {
       "symbol": "2344",
@@ -1097,10 +1096,10 @@
           "spread_pct": 14.222715,
           "phase": "AGING"
         },
-        "last_attempt_at": "2027-01-01T18:29:39.741809+00:00",
+        "last_attempt_at": "2027-01-01T23:47:16.913429+00:00",
         "error": null
       },
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
+      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD"
     },
     {
       "symbol": "3036",
@@ -1414,10 +1413,10 @@
           "spread_pct": -0.378585,
           "phase": "NEW"
         },
-        "last_attempt_at": "2027-01-01T18:29:39.741809+00:00",
+        "last_attempt_at": "2027-01-01T23:47:16.913429+00:00",
         "error": null
       },
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
+      "action_eligibility": "WATCH_ONLY_FULL_WEAKNESS"
     },
     {
       "symbol": "2317",
@@ -1729,10 +1728,10 @@
           "spread_pct": 4.035239,
           "phase": "AGING"
         },
-        "last_attempt_at": "2027-01-01T18:29:39.741809+00:00",
+        "last_attempt_at": "2027-01-01T23:47:16.913429+00:00",
         "error": null
       },
-      "action_eligibility": "WATCH_ONLY_STALE_OR_MISSING_SCREEN"
+      "action_eligibility": "HOLD_EXISTING_PAUSE_RIGHT_SIDE_ADD"
     }
   ],
   "authority_order": [
