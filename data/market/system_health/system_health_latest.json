@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2027-01-01T03:54:07.401386+00:00",
+  "generated_at": "2027-01-01T07:27:14.440092+00:00",
   "taipei_date": "2027-01-01",
-  "status": "PARTIAL",
+  "status": "BLOCKED",
   "scope_status": {
     "morning": "PARTIAL",
-    "asia": "READY",
+    "asia": "BLOCKED",
     "weekly": "READY"
   },
   "report_delivery": {
@@ -30,7 +30,7 @@
       },
       {
         "report_id": "us",
-        "expected_report_date": "2026-12-31",
+        "expected_report_date": "2027-01-01",
         "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
@@ -45,7 +45,7 @@
       },
       {
         "report_id": "fund",
-        "expected_report_date": "2026-12-31",
+        "expected_report_date": "2027-01-01",
         "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
@@ -77,11 +77,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 20,
+    "ready": 19,
     "partial": 1,
-    "blocked": 0
+    "blocked": 1
   },
   "modules": [
     {
@@ -259,8 +259,8 @@
       "label": "Japan/Korea CTA freshness",
       "scope": "asia",
       "critical": true,
-      "status": "READY",
-      "reason": "both local-market CTAs current",
+      "status": "BLOCKED",
+      "reason": "1306 CURRENT as_of 2026-12-30 expected 2027-01-01; 069500 CURRENT as_of 2026-12-30 expected 2027-01-01",
       "observed_as_of": "2026-12-30",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -396,9 +396,26 @@
       "impacted_reports": [
         "美股日報"
       ]
+    },
+    {
+      "module_id": "asia_country_cta",
+      "label": "Japan/Korea CTA freshness",
+      "scope": "asia",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "1306 CURRENT as_of 2026-12-30 expected 2027-01-01; 069500 CURRENT as_of 2026-12-30 expected 2027-01-01",
+      "observed_as_of": "2026-12-30",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "台股日報",
+        "基金週報"
+      ]
     }
   ],
-  "recovery_workflows": [],
-  "issue_fingerprint": "de51358a9e5ce7990eb05ad8c8582c02e9a5afc227db87f39d456e7d12d17b98",
+  "recovery_workflows": [
+    "update-market-dashboard.yml"
+  ],
+  "issue_fingerprint": "e0f8181bba0f53f320e8b9db51630d84e240bb3c6d05fa1ad610947e40a37bfd",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
