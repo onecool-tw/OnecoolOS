@@ -1,0 +1,62 @@
+{
+  "report_id": "taiwan",
+  "report_date": "2027-01-01",
+  "generated_at": "2027-01-01T18:03:43+08:00",
+  "execution_slot": "18:00_PRIMARY",
+  "execution_status": "PARTIAL",
+  "delivery_status": "UNKNOWN",
+  "writeback_status": "UNKNOWN",
+  "delivery_evidence_sha256": null,
+  "snapshot_sha256": "be06c2a1340727edbfc8c2a2b5a934c49478617bc695557255cc1ad2f66be936",
+  "previous_verified_snapshot_sha256": "577202d30b25d356fff7012d7c377ba86f42b479aec26ed118fd30253d9c860f",
+  "channels": {
+    "conversation": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "email": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    },
+    "artifact": {
+      "status": "UNKNOWN",
+      "observed_at": null,
+      "evidence_sha256": null
+    }
+  },
+  "data_as_of": {
+    "expected": "2026-12-31",
+    "system_expected": "2027-01-01",
+    "screen": "2026-12-31",
+    "pressure": "2026-12-31",
+    "spot": "2026-12-31",
+    "derivatives": "2026-12-31",
+    "volatility": "2026-12-31",
+    "pressure_margin": "2026-12-30",
+    "latest_verified_margin": "2026-12-31",
+    "japan": "2026-12-30",
+    "korea": "2026-12-30"
+  },
+  "completed_steps": [
+    "TWSE_AND_TAIFEX_HOLIDAY_CONFIRMED",
+    "PRIOR_SESSION_RED_PAUSE_PRESSURE_SSOT_READBACK_REUSED",
+    "DEC31_VERIFIED_MARGIN_BACKFILL_OBSERVED",
+    "LIVE_SNAPSHOT_HASH_DIFFERS_FROM_PRIOR_DELIVERY",
+    "NO_NEW_SESSION_NO_PRESSURE_REWRITE",
+    "QUIET_SLOT_NO_EMAIL"
+  ],
+  "failed_steps": [
+    "HEALTH_AND_CONTEXT_EXPECT_NONTRADING_DATE",
+    "SNAPSHOT_FINAL_DELIVERY_READINESS_UPDATE_INCOMPLETE",
+    "HOLIDAY_VOLATILITY_FETCH_NOT_APPLICABLE"
+  ],
+  "pending_steps": [
+    "RECHECK_HOLIDAY_EXPECTED_SESSION_AND_SNAPSHOT",
+    "VERIFY_PRIOR_ARTIFACT_IDENTITY_AND_DELIVERY_EVIDENCE",
+    "VERIFY_PRODUCER_JOB_STEPS_IF_FINALIZATION_POSSIBLE",
+    "DELIVER_ONCE_AT_RECOVERY_IF_UNFINISHED"
+  ],
+  "next_action": "REUSE_DEC31_PRESSURE; VERIFY_SNAPSHOT_AND_ARTIFACT_FOR_DEC31; IF_GATE_REMAINS_BLOCKED_DELIVER_INCOMPLETE_REPORT_WITHOUT_EMAIL"
+}
