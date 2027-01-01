@@ -21,18 +21,18 @@
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "c19c5e358ba199b991732abd736f91bd5a9d363d181a3429997230d13d25cb8c"
+      "sha256": "22e2253b5ff0de0e46419ead1fbc61944704cc26718fb999425ddac703323a7c"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "6b480ac6d6197e477f5d8969bb77223238b95c3076d0ef48a188d93eb57324fb"
+      "sha256": "13f53ec43c7c6008b43be3f6bb4114e665bca7f7d9e5271b3cf90b30ccdfff40"
     }
   },
   "source_generated_at": {
     "dashboard": "2027-01-01T09:24:09.308889+00:00",
     "screen": null,
-    "cta": "2027-01-01T03:52:28.782488+00:00",
-    "context": "2027-01-01T09:24:50.200919+00:00"
+    "cta": "2027-01-01T09:27:42.352172+00:00",
+    "context": "2027-01-01T09:27:46.572560+00:00"
   },
   "screen_as_of": "2026-12-31",
   "display_status": "STALE",
@@ -140,8 +140,7 @@
     "status": "UPDATE_INCOMPLETE",
     "expected_as_of": "2027-01-01",
     "issues": [
-      "pressure_inputs_wrong_requested_date",
-      "margin_not_current",
+      "volatility_fetch_failed",
       "volatility_not_current"
     ],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
@@ -149,11 +148,13 @@
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2027-01-01T03:52:16.775273+00:00",
-    "requested_as_of": "2026-12-31",
-    "status": "READY",
+    "generated_at": "2027-01-01T09:27:33.285897+00:00",
+    "requested_as_of": "2027-01-01",
+    "status": "UPDATE_INCOMPLETE",
     "attempts_used": 3,
-    "issues": [],
+    "issues": [
+      "volatility:FETCH_FAILED"
+    ],
     "sources": {
       "margin": {
         "status": "VERIFIED",
@@ -176,23 +177,22 @@
           }
         },
         "error": null,
+        "official_lag_accepted": true,
+        "availability_basis": "LATEST_OFFICIAL_BEFORE_SAME_DAY_PUBLICATION",
+        "requested_as_of": "2027-01-01",
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261231&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "VERIFIED",
-        "as_of": "2026-12-31",
-        "value": 37.67,
-        "value_basis": "LAST_1_MIN_AVG",
-        "error": null,
-        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261231",
+        "status": "FETCH_FAILED",
+        "as_of": null,
+        "value": null,
+        "error": "HTTPError",
+        "download_error": "HTTPError",
+        "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20270101",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
-    "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION",
-    "volatility_refresh": {
-      "status": "RETAINED_VERIFIED_CACHE",
-      "error": "HTTPError"
-    }
+    "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION"
   },
   "market_cta": {
     "0050": {
