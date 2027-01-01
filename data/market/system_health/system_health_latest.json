@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2026-12-31T18:04:39.668370+00:00",
+  "generated_at": "2027-01-01T03:03:15.784414+00:00",
   "taipei_date": "2027-01-01",
-  "status": "PARTIAL",
+  "status": "BLOCKED",
   "scope_status": {
-    "morning": "PARTIAL",
+    "morning": "BLOCKED",
     "asia": "READY",
     "weekly": "READY"
   },
@@ -77,11 +77,11 @@
     "policy": "Data readiness does not prove report delivery. Never infer email success from a generated draft."
   },
   "end_to_end_status": "NOT_FULLY_VERIFIED",
-  "action_readiness": "LIMITED",
+  "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 20,
+    "ready": 19,
     "partial": 1,
-    "blocked": 0
+    "blocked": 1
   },
   "modules": [
     {
@@ -91,7 +91,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-30",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -106,7 +106,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-30",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -121,7 +121,7 @@
       "critical": true,
       "status": "PARTIAL",
       "reason": "assessment complete 70/70; validated 40, rule-excluded 6, validation-failed 24",
-      "observed_as_of": "2026-12-30",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": false,
       "impacted_reports": [
@@ -135,7 +135,7 @@
       "critical": true,
       "status": "READY",
       "reason": "current",
-      "observed_as_of": "2026-12-30",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -149,7 +149,7 @@
       "critical": true,
       "status": "READY",
       "reason": "all symbols current",
-      "observed_as_of": "2026-12-30",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-etf-cta.yml",
       "retryable": true,
       "impacted_reports": [
@@ -162,11 +162,11 @@
       "label": "Fund NAV CTA",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
-      "observed_as_of": "2026-12-30",
+      "status": "BLOCKED",
+      "reason": "generation timestamp missing, invalid or older than scheduled date 2027-01-01",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": false,
+      "retryable": true,
       "impacted_reports": [
         "基金日報",
         "基金週報"
@@ -390,15 +390,32 @@
       "critical": true,
       "status": "PARTIAL",
       "reason": "assessment complete 70/70; validated 40, rule-excluded 6, validation-failed 24",
-      "observed_as_of": "2026-12-30",
+      "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": false,
       "impacted_reports": [
         "美股日報"
       ]
+    },
+    {
+      "module_id": "fund_nav_cta",
+      "label": "Fund NAV CTA",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "generation timestamp missing, invalid or older than scheduled date 2027-01-01",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-fund-nav-cta.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
     }
   ],
-  "recovery_workflows": [],
-  "issue_fingerprint": "de51358a9e5ce7990eb05ad8c8582c02e9a5afc227db87f39d456e7d12d17b98",
+  "recovery_workflows": [
+    "update-fund-nav-cta.yml"
+  ],
+  "issue_fingerprint": "a67e931cf4e60635a38de259e58fe042eacbbe14ade687513d03169d8f0cff98",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
