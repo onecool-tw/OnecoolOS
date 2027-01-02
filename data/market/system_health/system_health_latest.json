@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2027-01-02T00:49:39.006433+00:00",
+  "generated_at": "2027-01-02T02:37:00.688093+00:00",
   "taipei_date": "2027-01-02",
   "status": "BLOCKED",
   "scope_status": {
     "morning": "BLOCKED",
-    "asia": "BLOCKED",
+    "asia": "READY",
     "weekly": "READY"
   },
   "report_delivery": {
@@ -61,7 +61,7 @@
       },
       {
         "report_id": "home",
-        "expected_report_date": "2026-12-22",
+        "expected_report_date": "2027-01-02",
         "status": "PARTIAL",
         "channels": {
           "conversation": "UNKNOWN",
@@ -80,9 +80,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 18,
+    "ready": 19,
     "partial": 1,
-    "blocked": 2
+    "blocked": 1
   },
   "modules": [
     {
@@ -105,9 +105,9 @@
       "label": "Bitcoin completed UTC day",
       "scope": "morning",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2027-01-01 through 2027-01-01",
-      "observed_as_of": "2026-12-31",
+      "status": "READY",
+      "reason": "current",
+      "observed_as_of": "2027-01-01",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
       "impacted_reports": [
@@ -163,11 +163,11 @@
       "label": "Fund NAV CTA",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
-      "observed_as_of": "2026-12-31",
+      "status": "BLOCKED",
+      "reason": "generation timestamp missing, invalid or older than scheduled date 2027-01-02",
+      "observed_as_of": "2027-01-01",
       "recovery_workflow": "update-fund-nav-cta.yml",
-      "retryable": false,
+      "retryable": true,
       "impacted_reports": [
         "基金日報",
         "基金週報"
@@ -246,8 +246,8 @@
       "label": "Taiwan official pressure inputs",
       "scope": "asia",
       "critical": true,
-      "status": "BLOCKED",
-      "reason": "volatility_fetch_failed; volatility_not_current",
+      "status": "READY",
+      "reason": "official input dates/statuses ready",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-taiwan-stock-screen.yml",
       "retryable": true,
@@ -385,21 +385,6 @@
   ],
   "issues": [
     {
-      "module_id": "bitcoin_daily",
-      "label": "Bitcoin completed UTC day",
-      "scope": "morning",
-      "critical": true,
-      "status": "BLOCKED",
-      "reason": "BTC date/CTA missing or invalid; expected 2027-01-01 through 2027-01-01",
-      "observed_as_of": "2026-12-31",
-      "recovery_workflow": "update-market-dashboard.yml",
-      "retryable": true,
-      "impacted_reports": [
-        "基金日報",
-        "基金週報"
-      ]
-    },
-    {
       "module_id": "us_breakout_scan",
       "label": "US Breakout Scan",
       "scope": "morning",
@@ -414,24 +399,24 @@
       ]
     },
     {
-      "module_id": "taiwan_pressure_inputs",
-      "label": "Taiwan official pressure inputs",
-      "scope": "asia",
+      "module_id": "fund_nav_cta",
+      "label": "Fund NAV CTA",
+      "scope": "morning",
       "critical": true,
       "status": "BLOCKED",
-      "reason": "volatility_fetch_failed; volatility_not_current",
-      "observed_as_of": "2026-12-31",
-      "recovery_workflow": "update-taiwan-stock-screen.yml",
+      "reason": "generation timestamp missing, invalid or older than scheduled date 2027-01-02",
+      "observed_as_of": "2027-01-01",
+      "recovery_workflow": "update-fund-nav-cta.yml",
       "retryable": true,
       "impacted_reports": [
-        "台股日報"
+        "基金日報",
+        "基金週報"
       ]
     }
   ],
   "recovery_workflows": [
-    "update-market-dashboard.yml",
-    "update-taiwan-stock-screen.yml"
+    "update-fund-nav-cta.yml"
   ],
-  "issue_fingerprint": "bec8d702b99b9c2b117b5d8b9f2557bccd0ffd483fa8be61d28b54df7c4bb823",
+  "issue_fingerprint": "5e63388eee84b776746c87589d089917aaf4b1e2f7d126e4aaa7557a14c88c15",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
