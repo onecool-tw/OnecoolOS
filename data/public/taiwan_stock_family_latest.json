@@ -13,7 +13,7 @@
   "sources": {
     "dashboard": {
       "path": "data/market/dashboard/dashboard_latest.json",
-      "sha256": "e48385998598ff285645cc9271e9d530420e052a943e25666245877ea87f6119"
+      "sha256": "3dd58dce7bea5782ebaf3d66c1bcf8be9cbf3538c9671c427af583d4b6612776"
     },
     "screen": {
       "path": "data/market/taiwan_stock_intelligence/screen_latest.json",
@@ -21,18 +21,18 @@
     },
     "cta": {
       "path": "data/market/taiwan_stock_intelligence/cta/cta_latest.json",
-      "sha256": "69927fdc189a2eb631f0e56fb99c28672a1e6ce1c661ab2363c64572cad3d8a0"
+      "sha256": "4d0c537d2cede0e68eabc14c20dc6d398b522206b49fb907a6152fc39809948e"
     },
     "context": {
       "path": "data/market/taiwan_stock_intelligence/daily_context_latest.json",
-      "sha256": "908bf02a91e1ae94aee35e3980f007cc3143f3550ccdc24258d66ff12f8418d0"
+      "sha256": "8a8efc44e5aa0ce3c1241990b80a8f1c19f7832db35e4d579f3a9d2883ac3f6a"
     }
   },
   "source_generated_at": {
-    "dashboard": "2027-01-01T23:49:47.602169+00:00",
+    "dashboard": "2027-01-02T00:52:47.536437+00:00",
     "screen": null,
-    "cta": "2027-01-01T23:47:16.913429+00:00",
-    "context": "2027-01-01T23:47:20.505192+00:00"
+    "cta": "2027-01-02T00:52:38.865755+00:00",
+    "context": "2027-01-02T02:38:38.156197+00:00"
   },
   "screen_as_of": "2026-12-31",
   "display_status": "CURRENT",
@@ -97,10 +97,8 @@
     "consumer_action": "PAUSE_NEW_EXPOSURE"
   },
   "final_delivery_readiness": {
-    "status": "UPDATE_INCOMPLETE",
-    "issues": [
-      "MARKET_PRESSURE_INPUTS_NOT_READY"
-    ],
+    "status": "READY",
+    "issues": [],
     "rule": "EMAIL_REQUIRES_CURRENT_MARKET_PRESSURE_AND_CURRENT_LOCAL_MARKET_ASIA_CTA"
   },
   "asia_cta_readiness": {
@@ -118,59 +116,59 @@
     "consumer_rule": "STALE_OR_UNKNOWN_ASIA_CTA_BLOCKS_FINAL_EMAIL"
   },
   "market_pressure_input_readiness": {
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "expected_as_of": "2026-12-31",
-    "issues": [
-      "volatility_fetch_failed",
-      "volatility_not_current"
-    ],
+    "issues": [],
     "consumer_rule": "FINAL_EMAIL_REQUIRES_READY; MARGIN_MAY_USE_VERIFIED_OFFICIAL_LAG_BEFORE_21:30; NEVER_RECOMPUTE_PRESSURE_LIGHT"
   },
   "market_pressure_inputs": {
     "schema_version": "1.0",
     "module": "Onecool Taiwan Official Market Pressure Inputs",
-    "generated_at": "2027-01-01T23:47:07.602563+00:00",
+    "generated_at": "2027-01-02T00:52:23.090238+00:00",
     "requested_as_of": "2026-12-31",
-    "status": "UPDATE_INCOMPLETE",
+    "status": "READY",
     "attempts_used": 3,
-    "issues": [
-      "volatility:FETCH_FAILED"
-    ],
+    "issues": [],
     "sources": {
       "margin": {
         "status": "VERIFIED",
         "as_of": "2026-12-31",
         "metrics": {
           "融資(交易單位)": {
-            "previous": 8533190.0,
-            "current": 8546814.0,
-            "change": 13624.0
+            "previous": 8533190,
+            "current": 8546814,
+            "change": 13624
           },
           "融券(交易單位)": {
-            "previous": 211361.0,
-            "current": 211291.0,
-            "change": -70.0
+            "previous": 211361,
+            "current": 211291,
+            "change": -70
           },
           "融資金額(仟元)": {
-            "previous": 420268850.0,
-            "current": 421880970.0,
-            "change": 1612120.0
+            "previous": 420268850,
+            "current": 421880970,
+            "change": 1612120
           }
         },
         "error": null,
         "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261231&selectType=MS&response=json"
       },
       "volatility": {
-        "status": "FETCH_FAILED",
-        "as_of": null,
-        "value": null,
-        "error": "HTTPError",
-        "download_error": "HTTPError",
+        "status": "VERIFIED",
+        "as_of": "2026-12-31",
+        "value": 37.67,
+        "value_basis": "LAST_1_MIN_AVG",
+        "error": null,
         "download_url": "https://www.taifex.com.tw/cht/7/getVixData?filesname=20261231",
         "source_url": "https://www.taifex.com.tw/cht/7/vixMinNew"
       }
     },
-    "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION"
+    "authority": "OFFICIAL_INPUT_CACHE_ONLY_NO_PRESSURE_LIGHT_CALCULATION",
+    "volatility_refresh": {
+      "status": "RESTORED_VERIFIED_CACHE",
+      "source_commit": "5e656c1629dce46136d9d0438b8df7fde8c4fe43",
+      "error": "HTTPError"
+    }
   },
   "market_cta": {
     "0050": {
