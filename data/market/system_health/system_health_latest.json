@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "module": "Onecool Unified Schedule Health",
-  "generated_at": "2027-01-01T23:56:38.263472+00:00",
+  "generated_at": "2027-01-02T00:49:39.006433+00:00",
   "taipei_date": "2027-01-02",
   "status": "BLOCKED",
   "scope_status": {
-    "morning": "PARTIAL",
+    "morning": "BLOCKED",
     "asia": "BLOCKED",
     "weekly": "READY"
   },
@@ -80,9 +80,9 @@
   "end_to_end_status": "NOT_FULLY_VERIFIED",
   "action_readiness": "UNSAFE_FOR_AFFECTED_REPORTS",
   "counts": {
-    "ready": 19,
+    "ready": 18,
     "partial": 1,
-    "blocked": 1
+    "blocked": 2
   },
   "modules": [
     {
@@ -105,8 +105,8 @@
       "label": "Bitcoin completed UTC day",
       "scope": "morning",
       "critical": true,
-      "status": "READY",
-      "reason": "current",
+      "status": "BLOCKED",
+      "reason": "BTC date/CTA missing or invalid; expected 2027-01-01 through 2027-01-01",
       "observed_as_of": "2026-12-31",
       "recovery_workflow": "update-market-dashboard.yml",
       "retryable": true,
@@ -385,6 +385,21 @@
   ],
   "issues": [
     {
+      "module_id": "bitcoin_daily",
+      "label": "Bitcoin completed UTC day",
+      "scope": "morning",
+      "critical": true,
+      "status": "BLOCKED",
+      "reason": "BTC date/CTA missing or invalid; expected 2027-01-01 through 2027-01-01",
+      "observed_as_of": "2026-12-31",
+      "recovery_workflow": "update-market-dashboard.yml",
+      "retryable": true,
+      "impacted_reports": [
+        "基金日報",
+        "基金週報"
+      ]
+    },
+    {
       "module_id": "us_breakout_scan",
       "label": "US Breakout Scan",
       "scope": "morning",
@@ -414,8 +429,9 @@
     }
   ],
   "recovery_workflows": [
+    "update-market-dashboard.yml",
     "update-taiwan-stock-screen.yml"
   ],
-  "issue_fingerprint": "a655937ad2c90470db199962ed12545f91fedf6ad5eab64d045fd041fe7ec1eb",
+  "issue_fingerprint": "bec8d702b99b9c2b117b5d8b9f2557bccd0ffd483fa8be61d28b54df7c4bb823",
   "policy": "Health monitoring only; never changes CTA, rankings, or investment decisions."
 }
